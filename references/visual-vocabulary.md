@@ -109,6 +109,7 @@ Use **10 · Marker tabs**. Choose a control by the consequence of activation.
 | Term | What to inspect or change |
 | --- | --- |
 | Tabs · tablist · tabpanel · active indicator | Each peer view owns a panel. Keep one selected tab and one corresponding panel. The leading marker is visual. Expose selection with aria-selected. |
+| Current item · whole-row hit target · optical alignment | One selection covers the title and every visible supporting line. Align the marker with the first and last glyphs after reflow. Keep padding clickable and outside the marker. In the [record list](../lab/marker-list.html), aria-current identifies the record shown in the detail view. |
 | Segmented control · single selection | A segmented appearance can represent a setting or a view switch. Use radio semantics for one stored value and tabs for peer panels. Copy the appropriate behavior as well as the surface. |
 | Command button · toggle button · checkbox · radio group | Submit immediately with a named action. Use a pressed state for a persistent toggle, checkboxes for independent choices and radios for one choice awaiting confirmation. |
 | Hover · focus-visible · pressed · selected · disabled | Compare the item under the pointer, the keyboard target, the held control, the stored choice and unavailable actions. The blue marker denotes the current view even when the pointer passes over another. |

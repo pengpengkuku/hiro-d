@@ -26,7 +26,7 @@ const chapters = [
   ["awake", "3", "唤醒按键", "standards/06.md"],
   ["use", "3.1", "按键接入", "packages/awake/README.md"],
   ["check", "3.2", "装箱单与交接", "verification/awake.md"],
-  ["marker-tabs", "3.3", "等宽竖标按钮", "standards/10.md"],
+  ["marker-tabs", "3.3", "竖标按钮与多行列表", "standards/10.md"],
   ["crystal", "4", "水晶按钮", "packages/sapphire/README.md"],
   ["proof", "4.1", "首件验收", "verification/sapphire.md"],
   ["reading", "5", "设计审美选读", "research/reading.md"],

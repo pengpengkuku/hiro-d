@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白瓷展作品目錄 · HIRO D</title>
+<style>
+  * { box-sizing: border-box }
+  body {
+    --edge: 16px;
+    --blue: #002fa7;
+    margin: 0;
+    color: #07080a;
+    font: 14px/1.45 "Segoe UI","Microsoft JhengHei UI",system-ui,sans-serif;
+  }
+  header, .tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+  header { padding: var(--edge); border-bottom: 1px solid #e1e4e9 }
+  h1, h2, p, figure { margin: 0 }
+  h1 { font-size: 1.35em }
+  header span, .sub { color: #5b626d; font-size: .93em }
+  main { display: grid; grid-template-columns: clamp(265px,30vw,390px) minmax(0,1fr) }
+  aside, figure { padding: var(--edge) }
+  aside { background: #f7f8fa; border-right: 1px solid #e1e4e9 }
+  button { padding: 0; border: 0; color: var(--blue); background: transparent; font: inherit; cursor: pointer; min-height: 36px }
+  button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+  .tools { margin-bottom: 10px }
+  .record {
+    display: grid;
+    grid-template-columns: 3px minmax(0,1fr);
+    gap: 7px;
+    width: 100%;
+    margin-block: 2px;
+    padding: 11px 11px 12px;
+    text-align: start;
+    border-radius: 9px;
+    color: #414751;
+    transition: background-color 95ms ease-out, color 95ms ease-out, box-shadow 95ms ease-out;
+  }
+  .record::before {
+    content: "";
+    align-self: stretch;
+    margin-block: 4px 3px;
+    border-radius: 1px;
+    background: #bfc4cd;
+    transition: background-color 95ms ease-out;
+  }
+  .record b { font-size: 1.07em }
+  .sub, .detail { display: block; margin-top: 4px }
+  .detail { font-size: .93em }
+  [hidden] { display: none }
+  @media (hover: hover) { .record:hover { background: #ebeff5 } }
+  .record[aria-current="true"] {
+    color: #07080a;
+    background: white;
+    box-shadow: 0 1px 5px #2025371a, 0 0 0 1px #1a253309;
+  }
+  .record[aria-current="true"]::before { background: var(--blue) }
+  img { display: block; width: 100%; height: auto }
+  figcaption { margin-top: var(--edge) }
+  h2 { font-size: 1.5em }
+  p { margin-top: 8px; font-size: 1.1em; line-height: 1.75; max-width: 38em }
+  @media (max-width: 680px) {
+    body { --edge: 12px }
+    main { grid-template-columns: 1fr }
+    aside { border: 0 }
+  }
+  @media (pointer: coarse) { button { min-height: 44px } }
+  @media (prefers-reduced-motion: reduce) { .record, .record::before { transition: none } }
+  @media (forced-colors: active) {
+    .record::before { forced-color-adjust: none; background: GrayText }
+    .record[aria-current="true"] { outline: 1px solid Highlight }
+    .record[aria-current="true"]::before { background: Highlight }
+    button:focus-visible { outline: 2px dashed ButtonText; outline-offset: 2px }
+  }
+</style>
+<header><h1>白瓷展作品目錄</h1><span>HIRO D · 試樣 10</span></header>
+<main>
+  <aside aria-label="作品細讀">
+    <div class="tools"><strong>海報細讀</strong><button id="more" aria-controls="records" aria-expanded="false">展開說明</button></div>
+    <div id="records">
+      <button class="record" aria-current="true" aria-controls="caption">
+        <span><b>01　碗口</b><span class="detail" hidden>細白的線繞到背面，慢慢消失在同樣明亮的背景裡。</span><span class="sub">輪廓與亮度</span></span>
+      </button>
+      <button class="record" aria-current="false" aria-controls="caption">
+        <span><b>02　圈足</b><span class="detail" hidden>碗底的一小片深灰，托住整只碗。</span><span class="sub">接觸陰影</span></span>
+      </button>
+      <button class="record" aria-current="false" aria-controls="caption">
+        <span><b>03　展名</b><span class="detail" hidden>三個字沿著碗的中軸展開，讓目光從展名自然落向碗心。</span><span class="sub">中軸與字距</span></span>
+      </button>
+    </div>
+  </aside>
+  <figure>
+    <img src="../assets/white-porcelain.png" alt="白瓷展海報，白碗置於淺灰的桌面上">
+    <figcaption id="caption" aria-live="polite" aria-atomic="true"><h2></h2><p></p></figcaption>
+  </figure>
+</main>
+<script>
+  const rows = document.querySelectorAll(".record");
+  function select(row) {
+    for (const item of rows) item.setAttribute("aria-current", String(item === row));
+    document.querySelector("h2").textContent = row.querySelector("b").textContent;
+    document.querySelector("p").textContent = row.querySelector(".detail").textContent;
+  }
+  for (const row of rows) row.addEventListener("click", () => select(row));
+  select(rows[0]);
+  const more = document.getElementById("more");
+  more.addEventListener("click", () => {
+    const expand = more.getAttribute("aria-expanded") === "false";
+    more.setAttribute("aria-expanded", String(expand));
+    more.textContent = expand ? "收起說明" : "展開說明";
+    for (const detail of document.querySelectorAll(".detail")) detail.hidden = !expand;
+  });
+</script>
+</html>
