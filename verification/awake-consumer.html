@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出货单 SH-012 · 装箱核对</title>
+  <script defer src="../packages/awake/awake.js"></script>
+  <style>
+    body {
+      margin: 0;
+      color: #191b21;
+      background: #fafbfc;
+      font: 1rem/1.6 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      max-width: 32rem;
+      margin: clamp(2rem, 12vh, 8rem) auto;
+      padding-inline: clamp(1rem, 6vw, 3rem);
+    }
+    header { border-bottom: 1px solid #d6d9e0; padding-bottom: 1rem; }
+    header p { margin: 0; color: #555d70; }
+    h1 { margin: .4rem 0 0; font-size: 1.65rem; }
+    .count { margin: 1.5rem 0 .25rem; font-size: 1.15rem; }
+    strong { display: block; font-size: 2.45rem; letter-spacing: -.02em; }
+    #status { color: #002fa7; margin: 1rem 0 1.5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>出货单 SH-012　·　合成数据</p>
+      <h1>银色键盘</h1>
+    </header>
+    <p class="count">12 盒 × 每盒 8 件<strong>共 96 件</strong></p>
+    <p id="status" role="status">出货单 · 计划发货 96 件</p>
+    <hd-awake>
+      <button type="button" id="review" aria-controls="status">核对装箱单</button>
+    </hd-awake>
+  </main>
+  <script>
+    const review = document.getElementById('review');
+    const feedback = document.getElementById('status');
+    let reviewing = false;
+    review.addEventListener('click', () => {
+      reviewing = !reviewing;
+      feedback.textContent = reviewing
+        ? '装箱单 · 实装数量 96 件'
+        : '出货单 · 计划发货 96 件';
+      review.textContent = reviewing ? '返回' : '核对装箱单';
+    });
+  </script>
+</body>
+</html>

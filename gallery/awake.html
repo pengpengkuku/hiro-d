@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>唤醒按键 · HIRO D</title>
+  <link rel="stylesheet" href="awake.css" />
+  <script defer src="../packages/awake/awake.js"></script>
+  <script defer src="awake.js"></script>
+  <header><b>HIRO D</b><a href="../packages/awake/README.md">使用说明 ↗</a></header>
+  <main>
+    <section aria-labelledby="title" class="demo">
+      <div class="heading">
+        <h1 id="title">唤醒按键</h1>
+        <span lang="en">Awake</span>
+      </div>
+      <div id="stage">
+        <hd-awake><button type="button">HIRO</button></hd-awake>
+      </div>
+      <div class="tools">
+        <button id="play" type="button">试播一次</button>
+        <label><input type="checkbox" id="slow" />慢放 4 倍</label>
+        <label><input type="checkbox" id="pin" />保持唤醒</label>
+        <label><input type="checkbox" id="strip" checked />下缘光带</label>
+      </div>
+      <p>慢慢靠近，再移开。退光到一半时折返，看看光从哪里接上。</p>
+    </section>
+    <section aria-labelledby="adjust">
+      <div class="heading">
+        <h2 id="adjust">调校</h2>
+        <button type="button" id="reset">恢复定稿</button>
+      </div>
+      <p>试着只把「熄灭柔和度」从 55% 降至 0%，重播一次。留意光刚开始暗下来的瞬间。</p>
+      <div id="panel"></div>
+      <details>
+        <summary>查看当前参数</summary>
+        <textarea id="raw" aria-label="当前参数" rows="12" readonly></textarea>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <a href="../verification/awake-consumer.html">装箱单实例 ↗</a
+    ><a href="../verification/awake-check.html">运行检查 ↗</a>
+  </footer>
+</html>

@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>HIRO D · 设计工作室</title>
+    <link rel="stylesheet" href="../packages/markdown/markdown.css" />
+    <style>
+      :root {
+        --rail: clamp(254px, 21vw, 302px);
+        --paper: light-dark(white, #171a23);
+        --nav: light-dark(#f8f9fa, #1e2330);
+        --muted: light-dark(#575e68, #b4bbcd);
+        --tint: light-dark(#002fa7, #98baff);
+        --rule: light-dark(#e9ecf0, #343b4e);
+        --hd-reading-offset: 78px;
+        color-scheme: var(--hd-reading-scheme, light dark);
+        background: var(--paper);
+        font:
+          100% system-ui,
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      body {
+        margin: 0;
+      }
+      #contents {
+        margin: 0;
+        padding: 0;
+        border: none;
+        background: var(--nav);
+        color: inherit;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: var(--rail);
+        max-width: 86vw;
+        height: 100dvh;
+        max-height: none;
+        overflow: auto;
+      }
+      #contents[open] ~ .sheet {
+        margin-left: var(--rail);
+      }
+      #contents::backdrop {
+        background: rgb(9 17 32 / 0.24);
+      }
+      #contents header,
+      .bar {
+        height: 56px;
+        display: flex;
+        align-items: center;
+      }
+      #contents header {
+        justify-content: space-between;
+        padding: 0 12px 0 26px;
+      }
+      #contents header a {
+        color: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-decoration: none;
+      }
+      nav {
+        padding: 24px 16px 36px;
+      }
+      nav a {
+        display: block;
+        padding: 9px 10px;
+        font-size: 15px;
+        text-decoration: none;
+        color: inherit;
+        line-height: 1.5;
+      }
+      nav .sub {
+        font-size: 14px;
+        color: var(--muted);
+        padding: 8px 10px 8px 28px;
+      }
+      nav a:not(.sub) {
+        font-weight: 600;
+        margin-top: 6px;
+      }
+      nav a:first-child {
+        margin-top: 0;
+      }
+      nav a[aria-current],
+      nav a:hover {
+        color: var(--tint);
+      }
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--paper);
+        padding: 0 clamp(12px, 2vw, 32px);
+        color: var(--muted);
+        justify-content: space-between;
+      }
+      .bar strong {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 17px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      button,
+      .download,
+      .theme {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 42px;
+        height: 42px;
+        border: 0;
+        padding: 0;
+        background: none;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      button:hover,
+      .download:hover,
+      .theme:hover {
+        color: var(--tint);
+      }
+      .theme {
+        position: relative;
+      }
+      .theme svg {
+        position: absolute;
+        left: 8px;
+        pointer-events: none;
+      }
+      select {
+        color: inherit;
+        font: 500 14px system-ui;
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        padding: 0 0 0 32px;
+        height: 42px;
+      }
+      option {
+        color: CanvasText;
+        background: Canvas;
+      }
+      :focus-visible {
+        outline: 2px solid var(--tint);
+        outline-offset: 1px;
+      }
+      main {
+        padding: clamp(20px, 2.4vw, 36px) clamp(20px, 5vw, 64px) 12vh;
+      }
+      .hd-markdown :is(h1, h2, h3):focus {
+        outline: none;
+      }
+      @media (min-width: 1041px) {
+        #close {
+          display: none;
+        }
+      }
+      @media (max-width: 1040px) {
+        #contents[open] ~ .sheet {
+          margin-left: 0;
+        }
+        body:has(#contents[open]) {
+          overflow: hidden;
+        }
+      }
+      @media (max-width: 540px) {
+        .shortcuts {
+          display: grid;
+          gap: .35em;
+        }
+        .shortcuts > .divider {
+          display: none;
+        }
+        .shortcuts a {
+          display: inline-block;
+          padding-block: .25em;
+        }
+        .shortcuts a:first-child {
+          min-inline-size: 6em;
+        }
+      }
+      @media (max-width: 520px) {
+        .bar strong {
+          display: none;
+        }
+        .actions {
+          gap: 2px;
+        }
+      }
+      @media print {
+        #contents,
+        .bar {
+          display: none;
+        }
+        #contents[open] ~ .sheet {
+          margin: 0;
+        }
+        main {
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <dialog id="contents" aria-label="文章目录">
+      <header>
+        <a href="#hiro-d">HIRO D</a>
+        <button id="close" aria-label="关闭目录">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6" /></svg>
+        </button>
+      </header>
+      <nav aria-label="本篇章节"></nav>
+    </dialog>
+    <div class="sheet">
+      <header class="bar">
+        <button id="toggle" aria-controls="contents" title="切换目录" aria-label="切换目录">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
+        </button>
+        <strong>设计工作室</strong>
+        <div class="actions">
+          <label class="theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z" />
+            </svg>
+            <select id="theme" aria-label="阅读主题" title="Auto 跟随系统">
+              <option value="light dark">Auto</option>
+              <option value="light">浅色</option>
+              <option value="dark">深色</option>
+            </select>
+          </label>
+          <a
+            class="download"
+            href="../packages/markdown/markdown.css"
+            download="markdown.css"
+            aria-label="下载正文样式 CSS"
+            title="下载正文样式 CSS"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+          ></a>
+        </div>
+      </header>
+      <main>
+        <!-- Static rendering of README.md (SHA-256 f4c170351e8c4e917f22ffa9c7a32fe4f67e495ad114ee5a66a5c588da521c3d). -->
+        <article class="hd-markdown">
+          <h1 id="hiro-d">HIRO D</h1>
+          <p><strong>By pengpengkuku &amp; Codex</strong>　·　<a href="../CONTRIBUTORS.md">Contributors</a></p>
+          <p class="shortcuts">
+            <span><a href="../gallery/awake.html">体验唤醒按键</a>　·　<a href="../packages/awake/README.md">直接使用</a></span><span class="divider">　·　</span><span><a href="../CATALOG.md">产物目录</a>　·　<a href="../PRODUCTION.md">生产流程</a></span>
+          </p>
+          <p><strong>An Agent-Native Design Studio</strong></p>
+          <p>一座由人类审美主导、由 Agent 持续探索与实现的数字设计工作室。</p>
+          <blockquote>
+            <p>
+              We study beauty. We understand perception. We craft experience.<br />我们研究美，理解感知，雕琢体验。
+            </p>
+          </blockquote>
+          <p>项目定位与品牌设计理念已由创意总监确认（PM-CONFIRMED）。</p>
+          <p>
+            我们研究美如何产生，人如何感知，以及如何用代码把这些感受准确地表达出来。我们希望下一位
+            Agent
+            接手时，既能直接使用一件成熟的作品，也能理解当初为什么这样做，知道换了场景该重新判断什么。
+          </p>
+          <p>HIRO 是第一个重要的应用场景。这套能力也将服务于其他软件、网站、品牌、海报与动画。</p>
+          <h2 id="使用视觉总监技能">使用视觉总监技能</h2>
+          <p>下载或克隆整个仓库，保留目录结构。让 Agent 阅读根目录的 <a href="../SKILL.md">SKILL.md</a>。如果工具按目录发现技能，把整个仓库放在它的技能目录下，文件夹命名为 visual-director。已有同名技能时请另存，避免覆盖自己的版本。</p>
+          <p>试着问「请用 $visual-director 评审这两组图说。读完第一段，眼睛会停在哪里？」打开<a href="../lab/space-book.html">可调书页</a>，隐藏间距、交换左右，再读<a href="../standards/09.md">分组与垂直节奏</a>。下载后可直接在浏览器中打开 HTML。</p>
+          <h2 id="品牌设计理念">品牌设计理念</h2>
+          <blockquote>
+            <p>靜態時，擁有書籍的永恆感。<br />互動時，擁有精密機械的生命感。</p>
+          </blockquote>
+          <p><strong>靜止時，秩序井然。喚醒時，富有生命。</strong></p>
+          <ul>
+            <li><strong>秩序</strong>让每个元素各有归属。同一行的标题共用基线，同一列的数字沿右边缘或小数点排齐。</li>
+            <li><strong>精密</strong>经得起凝视。按键里的图标与文字看起来齐平，抽屉展开后，两侧工具栏的下沿仍连成一线。</li>
+            <li><strong>克制</strong>让必要的内容自然显现。指针靠近<a href="../gallery/awake.html">唤醒按键</a>时，光亮起。移开后，光退去，目光回到正文。</li>
+            <li><strong>平衡</strong>让眼睛有安静的落点。碗可以偏右，水平的天光仍应看起来水平。</li>
+          </ul>
+          <p>在<a href="../lab/space-ui.html">同一排工具栏</a>中打开横纵参考线，再关掉它们。沿着<a href="../lab/space-light.html">同一条顶线</a>比较原光与匀光。两次都用眼睛看，也用尺量。见<a href="../standards/08.md">空间平衡与光学对齐</a>。</p>
+          <p><a href="../assets/white-porcelain.png">《白瓷展》</a>是我们的<a href="../standards/07.md">审美初版</a>。碗口的一道亮线让人看见薄，圈足下的一小片灰让人感到重。与<a href="../assets/after-rain.png">《雨后》</a>并看，试着找出两张作品共同保留的关系。</p>
+          <h2 id="我们研究什么">我们研究什么</h2>
+          <h3 id="aesthetics-审美">Aesthetics · 审美</h3>
+          <p>
+            从绘画、摄影、建筑、电影、工业设计与数字作品中培养独立的鉴赏力。看克莱因的蓝、北斋的浪和
+            James Turrell
+            的光，试着分辨打动我们的究竟是色彩的浓度、明暗的层次，还是光在空间里的深度。
+          </p>
+          <h3 id="perception-感知">Perception · 感知</h3>
+          <p>
+            研究人的视线、注意力、记忆和动作。借助视觉心理学、认知科学、人体工学、光学和物理学解释体验，再通过实际操作检验判断。一个人刚读到哪里，手停在哪里，下一刻想做什么，都会改变设计。
+          </p>
+          <h3 id="craft-工艺">Craft · 工艺</h3>
+          <p>
+            把判断落实到字体、排版、比例、色彩、材质、光照、动效与交互。让人能亲手按下按钮、打断转场、切换窗口，感受作品在第一次接触和反复使用时的差别。
+          </p>
+          <h3 id="intelligence-设计智能">Intelligence · 设计智能</h3>
+          <p>
+            让 Agent
+            能理解、继承、运用并发展这些能力。保留值得复用的代码、可运行的样本、人的评价，以及那些让我们改变判断的失败尝试。
+          </p>
+          <h2 id="从一件作品开始">从一件作品开始</h2>
+          <p>
+            在 FBA 配送费试算中，用户盯着“每盒省 €0.37”，切换到 1,000 盒。回过神来，原处已是
+            €370.00。眼睛不用重新寻找数字，手边的按钮也没有挪动。
+          </p>
+          <p>
+            我们把这种感受叫作 <strong>“眨眼间，仍在原处”</strong>。换到
+            HIRO，问题随之改变。读到报告中的“银色键盘”，打开附件核对，再关掉预览，人还能接着读那一句吗？
+          </p>
+          <p>
+            两件作品可以有不同的布局和动效。值得传承的是对阅读位置与操作连续性的照顾。至于一次淡换该用多少毫秒，仍要看具体内容和实测结果。
+          </p>
+          <h2 id="我们希望积累什么">我们希望积累什么</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>成果</th>
+                <th>留给下一件作品的价值</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>设计哲学 · Design Philosophy</td>
+                <td>如何判断美，如何在表达与日常使用之间取舍</td>
+              </tr>
+              <tr>
+                <td>设计语言 · Design Language</td>
+                <td>能让人辨认出我们的字体、构图、色彩和节奏</td>
+              </tr>
+              <tr>
+                <td>设计系统 · Design System</td>
+                <td>可直接使用的基础样式、设计参数和组件</td>
+              </tr>
+              <tr>
+                <td>交互库 · Interaction Library</td>
+                <td>从操作、反馈到中断、撤回与恢复的完整行为</td>
+              </tr>
+              <tr>
+                <td>材质库 · Materials Library</td>
+                <td>可调节、可复现的光照、玻璃、水晶与其他材质</td>
+              </tr>
+              <tr>
+                <td>动效库 · Motion Library</td>
+                <td>说明运动从哪里开始、如何响应人、在哪里停下的实例</td>
+              </tr>
+              <tr>
+                <td>设计智能 · Design Intelligence</td>
+                <td>Agent 能理解和验证的判断依据、适用条件与反例</td>
+              </tr>
+              <tr>
+                <td>作品集 · Gallery</td>
+                <td>经过认可、可以回看和体验的代表作</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>这些是长期建设方向。具体成果随着作品逐步积累。</p>
+          <h2 id="我们怎样工作">我们怎样工作</h2>
+          <p><strong>欣赏 → 理解 → 实验 → 感受 → 评审 → 提炼 → 传承</strong></p>
+          <p>
+            创意总监由用户担任，拥有最终审美决定权。视觉总监负责研究、探索、建立体系与督查品质。参与项目的
+            Agent 可以从字体、动效、材质、交互、感知研究和设计工程等不同角度贡献判断。
+          </p>
+          <p>
+            我们喜欢蓝色、水晶内部透出的微光，也喜欢克制、呼吸感、精准和科幻的想象力。一张海报可以容纳整片霓虹，一张每天核对的报表也许只需要一处深蓝。
+          </p>
+          <p><strong>让审美先于规范成长，让规范从优秀的作品中诞生。</strong></p>
+          <p>参与项目的 Agent 请继续阅读 <a href=".././AGENTS.md">AGENTS.md</a>。</p>
+          <h2 id="署名与许可">署名与许可</h2>
+          <p>pengpengkuku 负责创意方向与最终审美，Codex 参与研究、设计、实现与验证。商品、编号、价格和运费仅供界面演示。</p>
+          <p>本项目的原创内容按 <a href="../LICENSE">MIT + NO CLAUDE（MITNC-1.0）</a> 公开源代码。该许可对 Anthropic 及相关方设有限制，属于 source-available。第三方软件和字体各自沿用<a href="../packages/streamdown/THIRD-PARTY.txt">软件许可</a>与<a href="../packages/streamdown/fonts/OPEN-SANS-LICENSE.txt">字体许可</a>。外部参考作品的权利归各自权利人。</p>
+        </article>
+      </main>
+    </div>
+    <script>
+      const menu = document.querySelector("#contents");
+      const toggle = document.querySelector("#toggle");
+      const narrow = matchMedia("(max-width:1040px)");
+      const theme = document.querySelector("#theme");
+      const headings = [...document.querySelectorAll("article :is(h1,h2,h3)")];
+      const links = headings.map((heading) => {
+        heading.tabIndex = -1;
+        const a = document.createElement("a");
+        a.href = "#" + heading.id;
+        if (heading.tagName === "H3") a.className = "sub";
+        a.textContent =
+          heading.tagName === "H1" ? "关于 " + heading.textContent : heading.textContent;
+        menu.querySelector("nav").append(a);
+        return a;
+      });
+      function highlight() {
+        const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+        const index = atEnd
+          ? links.length - 1
+          : Math.max(
+              0,
+              headings.findLastIndex((h) => h.getBoundingClientRect().top <= 90),
+            );
+        if (links[index].hasAttribute("aria-current")) return;
+        for (const a of links) a.removeAttribute("aria-current");
+        links[index].setAttribute("aria-current", "location");
+      }
+      function setMenu(open) {
+        if (menu.open) menu.close();
+        if (open) {
+          if (narrow.matches) menu.showModal();
+          else menu.setAttribute("open", "");
+        }
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+      function adapt() {
+        setMenu(!narrow.matches);
+        highlight();
+      }
+      toggle.onclick = () => {
+        const current = headings[links.findIndex((a) => a.hasAttribute("aria-current"))];
+        const top = current?.getBoundingClientRect().top;
+        setMenu(!menu.open);
+        if (current && !narrow.matches)
+          window.scrollBy(0, current.getBoundingClientRect().top - top);
+        highlight();
+      };
+      menu.addEventListener("close", () => toggle.setAttribute("aria-expanded", String(menu.open)));
+      document.querySelector("#close").onclick = () => setMenu(false);
+      menu.addEventListener("click", (e) => {
+        if (e.target.closest("a") && narrow.matches) setMenu(false);
+        else if (e.target === menu && e.clientX > menu.getBoundingClientRect().right)
+          setMenu(false);
+      });
+      theme.onchange = () =>
+        document.documentElement.style.setProperty("--hd-reading-scheme", theme.value);
+      narrow.addEventListener("change", adapt);
+      window.addEventListener("scroll", highlight, { passive: true });
+      window.addEventListener("resize", highlight);
+      adapt();
+    </script>
+  </body>
+</html>

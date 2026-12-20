@@ -1,0 +1,107 @@
+/* HIRO D · Sapphire. Use on one native button. No reset or parent theme required. */
+button.hd-sapphire {
+  --hd-blue: #002fa7;
+  --hd-beam: 65.62%;
+  --hd-flux: .74;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: center;
+  gap: .48em;
+  min-block-size: 46px;
+  max-inline-size: 100%;
+  padding: .68em 1.48em;
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  color: white;
+  background-color: var(--hd-blue);
+  background-image: linear-gradient(108deg, #00185c, var(--hd-blue) 41%, #002b9f 68%, #00145a);
+  box-shadow: 0 0 0 .7px #0011394d, 0 2px 3px #07163e21, 0 7px 13px -7px #05286959;
+  font: inherit;
+  font-weight: 630;
+  line-height: 1.36;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  user-select: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: box-shadow 130ms ease-out, background-color 130ms ease-out;
+}
+
+/* A shallow facet across the top and a low, narrow caustic. The text layer never moves. */
+button.hd-sapphire::before, button.hd-sapphire::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+button.hd-sapphire::before {
+  background:
+    radial-gradient(ellipse 12% 9% at var(--hd-beam) 99%, white, #7ae6fe 28%, transparent 100%),
+    radial-gradient(ellipse 31% 32% at var(--hd-beam) 106%, #7ae6fe, #0395ff 40%, #006eff8c 70%, transparent),
+    radial-gradient(ellipse 56% 67% at var(--hd-beam) 123%, #014ef9 35%, #014ef9a1 63%, transparent);
+  opacity: var(--hd-flux);
+  transform-origin: var(--hd-beam) 100%;
+  transition: opacity 130ms ease-out, transform 130ms ease-out;
+}
+button.hd-sapphire::after {
+  background:
+    linear-gradient(155deg, #72b5ff57, #5495ff0c 32%, transparent 32.6%),
+    linear-gradient(114deg, transparent 65%, #78caff22 65.5%, #568aff08 73%, transparent 73.5%);
+  box-shadow: inset 0 1px 0 #e5f7ffac, inset 0 2px 3px #477dff70, inset 0 -1px 1px #abefff8a,
+    inset 1px 0 1px #95dcff69, inset -1px 0 2px #00104165;
+}
+/* Both labels contribute to layout. Only one is visible or announced. */
+.hd-sapphire > .hd-labels { display: grid; min-inline-size: 0; place-items: center; }
+.hd-sapphire > .hd-labels > span { grid-area: 1 / 1; }
+.hd-sapphire[aria-pressed="true"] > .hd-labels > span:first-child,
+.hd-sapphire:not([aria-pressed="true"]) > .hd-labels > span:last-child {
+  visibility: hidden;
+}
+button.hd-sapphire:focus-visible {
+  outline: 3px solid var(--hd-blue);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  button.hd-sapphire:enabled:hover::before { opacity: min(1, calc(var(--hd-flux) + .055)); }
+}
+button.hd-sapphire:enabled:active {
+  background-color: #001968;
+  box-shadow: inset 0 2px 5px #000e4266, 0 1px 2px #07163e26;
+  transition-duration: 45ms;
+}
+button.hd-sapphire:enabled:active::before {
+  opacity: calc(var(--hd-flux) * .57);
+  transform: scale(.78, .72);
+  transition-duration: 45ms;
+}
+button.hd-sapphire:disabled {
+  background: #e5e8ef;
+  color: #535967;
+  cursor: default;
+  box-shadow: none;
+}
+button.hd-sapphire:disabled::before, button.hd-sapphire:disabled::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  button.hd-sapphire, button.hd-sapphire::before { transition: none; }
+  button.hd-sapphire:enabled:active::before { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  button.hd-sapphire { background-image: none; box-shadow: none; }
+  button.hd-sapphire::before, button.hd-sapphire::after { display: none; }
+  button.hd-sapphire:enabled:active { box-shadow: none; }
+}
+@media (forced-colors: active) {
+  button.hd-sapphire { border: 1px solid ButtonText; color: ButtonText; background: ButtonFace; }
+  button.hd-sapphire:focus-visible { outline-color: Highlight; }
+  button.hd-sapphire:enabled:active { color: HighlightText; background: Highlight; }
+  button.hd-sapphire:disabled { color: GrayText; border-color: GrayText; }
+}

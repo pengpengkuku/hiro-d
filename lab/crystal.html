@@ -1,0 +1,470 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>切面反光 · 歷史動效試樣</title><style>body{margin:24px auto;max-width:960px;font-family:system-ui,sans-serif}</style><body>
+<div id="blue-crystal-study" lang="zh-Hant">
+  <div class="c-scene">
+    <div class="c-angle" aria-hidden="true">
+      <svg width="52" height="29" viewBox="0 0 52 29" fill="none">
+        <path d="M3 24A23 23 0 0 1 49 24 M26 1V5" stroke="#a5b9d6" stroke-width="1.15"/>
+        <g class="c-needle" stroke="#002fa7" stroke-width="1.55" stroke-linecap="round" transform="rotate(22 26 24)">
+          <path d="M26 24V4"/><circle cx="26" cy="1.5" r="1.9" fill="#0395ff" stroke="#0395ff"/>
+        </g>
+        <circle cx="26" cy="24" r="2.2" fill="#002fa7"/>
+      </svg>
+      <span>相對光位<b>+22°</b></span>
+    </div>
+    <button type="button" class="c-stage cursor-interaction" aria-label="按住水晶，鬆手看切面反光">
+      <canvas width="960" height="600" aria-hidden="true"></canvas>
+    </button>
+    <div class="c-tools">
+      <button type="button" class="c-touch cursor-interaction" aria-label="按住試試">按住試試</button>
+      <button type="button" class="c-play cursor-interaction" aria-label="慢放一次">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.4 4.5Q5.4 2.9 6.9 3.7L16.2 9.1Q17.7 10 16.2 10.9L6.9 16.3Q5.4 17.1 5.4 15.5Z" fill="currentColor"/></svg>
+        <span>慢放一次</span>
+      </button>
+    </div>
+  </div>
+  <div aria-live="polite" class="sr-only" id="crystal-phase">內潤，正 22 度</div>
+</div>
+<style>
+#blue-crystal-study{color-scheme:light;isolation:isolate;--c-ink:#163560;--c-blue:#002fa7;--c-sky:#0395ff;--c-ice:#7ae6fe;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI","PingFang TC","Microsoft JhengHei UI",system-ui,sans-serif}
+#blue-crystal-study .c-scene{background:linear-gradient(155deg,#f6f9ff 0%,#fff 39%,#f1f6fd 82%,#f7faff);border-radius:24px;position:relative;container-type:inline-size;overflow:hidden;isolation:isolate}
+#blue-crystal-study button{border:none;margin:0;padding:0;font:inherit;background:none;color:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#blue-crystal-study .c-stage{display:block;width:100%;height:clamp(312px,57cqw,426px);outline-offset:-5px;border-radius:inherit;touch-action:pan-y;overflow:hidden}
+#blue-crystal-study canvas{width:100%;height:100%;display:block}
+#blue-crystal-study .c-tools{display:flex;align-items:center;justify-content:center;padding:2px 12px 22px;gap:clamp(10px,3cqw,22px);color:var(--c-ink)}
+#blue-crystal-study .c-tools button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:99px;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:.012em;gap:5px}
+#blue-crystal-study .c-tools .c-touch{position:relative;isolation:isolate;overflow:hidden;color:#fff;min-width:124px;padding:0 21px;background:linear-gradient(115deg,#001763,var(--c-blue) 47%,#002999 77%,#001865);box-shadow:0 0 0 .65px #00165b55,inset 0 1px 1px #cbecffbe,inset 0 -1px 1px #83d2ffad,0 3px 6px -3px #08276455;transform:translateY(var(--travel,0px))}
+#blue-crystal-study .c-touch:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 16% 13% at var(--spot,64%) 101%,#fff,var(--c-ice) 33%,transparent),radial-gradient(ellipse 40% 40% at var(--spot,64%) 110%,var(--c-ice),var(--c-sky) 37%,#0056ffb0 66%,transparent),linear-gradient(151deg,#5a9bff96,transparent 38%);opacity:var(--flux,.78)}
+#blue-crystal-study .c-touch:after{content:"";position:absolute;inset:0;z-index:-1;background:#000d48;opacity:var(--press,0)}
+#blue-crystal-study .c-play{padding:0 13px 0 10px;color:var(--c-blue);font-weight:540}
+#blue-crystal-study .c-play:hover,#blue-crystal-study .c-play:active{background:#0746ad0b}
+@media (forced-colors:active){#blue-crystal-study .c-tools button{border:1px solid ButtonText}#blue-crystal-study .c-tools .c-touch:before,#blue-crystal-study .c-tools .c-touch:after{display:none}}
+#blue-crystal-study .c-angle{position:absolute;top:20px;left:clamp(16px,3.5cqw,30px);display:flex;align-items:center;gap:9px;pointer-events:none;z-index:1;font-size:12px;color:#536982}
+#blue-crystal-study .c-angle b{display:block;color:#132d55;font:575 19px/1.15 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#blue-crystal-study .c-angle svg{overflow:visible}
+@container (max-width:410px){#blue-crystal-study .c-angle{top:17px;display:grid;gap:4px;text-align:center}}
+</style>
+<script>
+(()=>{
+'use strict'
+const root=document.getElementById('blue-crystal-study')
+const stage=root.querySelector('.c-stage')
+const press=root.querySelector('.c-touch')
+const play=root.querySelector('.c-play')
+const phase=root.querySelector('#crystal-phase')
+const dial=root.querySelector('.c-needle')
+const readout=root.querySelector('.c-angle b')
+const lightAngle=(depth,pulse)=>-36*depth+(22-32*pulse)*(1-depth)
+const surface=root.querySelector('canvas')
+const ctx=surface.getContext('2d')
+const stone=document.createElement('canvas')
+stone.width=356
+stone.height=620
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const renderGem=prepareCrystal(stone)
+const clamp=x=>Math.max(0,Math.min(1,x))
+const smooth=x=>clamp(x)**2*(3-2*clamp(x))
+const sq=x=>x*x
+const pi=Math.PI
+
+// Orthographic ray tracing of a convex cut. Cache optical paths so dragging only moves the light.
+function prepareCrystal(canvas) {
+  const points = [
+    [.57,-1.85,.02],[.77,-.74,.02],[-.38,1.86,.015],[-.84,.40,-.01],
+    [-.52,-.44,.08],[.28,-1.03,.37],[.46,-.59,.42],[-.04,.67,.44],
+    [-.46,.39,.45],[-.36,1.37,.18],[.39,.41,.13],[-.6,.6,.15],
+    [.54,-1.03,-.22],[.14,-.96,-.35],[.47,-.54,-.39],[.095,.60,-.47],
+    [-.46,.48,-.47],[-.34,1.2,-.21],[-.54,-.28,-.16],[-.65,.52,-.24]
+  ]
+  const facets=[]
+  const faces=[]
+  const edgeLine=(u,v)=>{
+    const ax=u[1]-v[1],ay=v[0]-u[0]
+    const length=Math.hypot(ax,ay)||1
+    return [ax/length,ay/length,-(ax*u[0]+ay*u[1])/length]
+  }
+  const sub=(a,b)=>a.map((v,i)=>v-b[i])
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+  const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
+  for(let i=0;i<points.length;i++)for(let j=0;j<i;j++)for(let k=0;k<j;k++){
+    const a=points[i], n=cross(sub(points[j],a),sub(points[k],a))
+    const size=Math.hypot(...n)
+    if(size<1e-6) continue
+    const normal=n.map(t=>t/size)
+    const ds=points.map(p=>dot(sub(p,a),normal))
+    if(Math.min(...ds)<-1e-6 && Math.max(...ds)>1e-6)continue
+    const v=Math.max(...ds)>1e-6?normal.map(s=>-s):normal
+    const b=points[j],c=points[k]
+    const f=[v[0],v[1],v[2],dot(a,v)]
+    facets.push([edgeLine(a,b),edgeLine(b,c),edgeLine(c,a)])
+    faces.push(f)
+  }
+  const w=canvas.width,h=canvas.height
+  const ctx=canvas.getContext('2d',{alpha:true})
+  const pixels=ctx.createImageData(w,h)
+  const data=pixels.data
+  const path=new Float32Array(w*h*14)
+  let end=0
+  const index=1.61
+  const critical=1-1/(index*index)
+  for(let iy=0;iy<h;iy++)for(let ix=0;ix<w;ix++){
+    const X=(ix+.5-w/2)*3.95/h-.035,Y=(iy+.5-h/2)*3.95/h
+    let upper=9,lower=-9,face
+    for (const f of faces){
+      const bound=(f[3]-f[0]*X-f[1]*Y)/f[2]
+      if(f[2]>0&&bound<upper){upper=bound;face=f}
+      if(f[2]<0&&bound>lower)lower=bound
+    }
+    if(upper<lower || !face)continue
+    let x=X,y=Y,z=upper
+    const cosine=face[2]
+    const r=cosine/index-Math.sqrt(1-(1-cosine*cosine)/(index*index))
+    let dx=r*face[0],dy=r*face[1],dz=r*cosine-1/index,dist=0
+    // Find the next plane crossed. Above the critical angle, the ray reflects inside.
+    let facet=face
+    for(let bounce=0;bounce<8;bounce++){
+      let len=100,next,c
+      for(const f of faces){
+        if(f===facet)continue
+        const q=f[0]*dx+f[1]*dy+f[2]*dz
+        if(q<=1e-7)continue
+        const t=(f[3]-x*f[0]-y*f[1]-z*f[2])/q
+        if(t>=-1e-7&&t<len){len=t;next=f;c=q}
+      }
+      if(!next)break
+      x+=dx*len;y+=dy*len;z+=dz*len;dist+=len
+      facet=next
+      if(c*c>=critical){
+        const bend=Math.sqrt(1-index*index*(1-c*c))-index*c
+        dx=dx*index+bend*facet[0];dy=dy*index+bend*facet[1];dz=dz*index+bend*facet[2]
+        break
+      }
+      dx-=2*c*facet[0];dy-=2*c*facet[1];dz-=2*c*facet[2]
+    }
+    const fresnel=.055+.945*(1-cosine)**5
+    path[end++]=4*(iy*w+ix)
+    path[end++]=X;path[end++]=Y
+    path[end++]=dx*1.14+.23*x+.44*dz
+    path[end++]=dy*1.36+.28*y-.21*dz
+    path[end++]=Math.min(1,dist*.46)
+    path[end++]=face[0]*2*cosine+X*.24
+    path[end++]=face[1]
+    let edgeDistance=100
+    for(const e of facets[faces.indexOf(face)])edgeDistance=Math.min(edgeDistance,Math.abs(e[0]*X+e[1]*Y+e[2]))
+    path[end++]=1/(1+(edgeDistance*250)**2)*2*cosine+Y*.19
+    path[end++]=fresnel
+    path[end++]=Math.min(1,Math.max(0,1-(upper-lower)*30))
+    path[end++]=dz
+    path[end++]=face[0]
+    path[end++]=face[1]
+  }
+
+  const beam=v=>1/(1+v*v)
+  return (depth,pulse,travel)=>{
+    const shift=lightAngle(depth,pulse)/55
+    const power=.986-.48*depth+.074*pulse
+    const frontY=1.72-travel*2.57
+    for(let i=0;i<end;i+=14){
+      const p=path[i],x=path[i+1],y=path[i+2]
+      const u=path[i+3]-.83*shift,v=path[i+4]+shift*.21
+      const length=path[i+5],rx=path[i+6]-.57*shift,ry=path[i+7],f=path[i+8],edge=path[i+9]
+      const nx=path[i+11],ny=path[i+12],polish=path[i+13]
+      const w1=u+.37*v
+      const windowLight=.78*beam(3.5*(w1+.5))+.96*beam(22*(w1+.22))+.77*beam(10*(u-.54*v-1))
+      const neon=beam(12*(u-.3*v-.24))+.45*beam(27*(v+.4*u+.4))
+      const sky=.12+.32*(1-Math.min(1,Math.max(0,(v+.45)*.65)))+.16*path[i+10]
+      const surface=rx+.52*ry-.19
+      const gleam=beam(18*surface)*.95+.49*beam(7*(ry-.33*rx+.63))+.58*beam(5*(rx+.79))
+      const glow=beam((x+.24*y-.085*shift)*(5.1+2*depth))*beam((y-.92+.18*depth)*1.78)
+      const a=power*(windowLight*.67+neon*.62+sky+.44*glow)
+      const density=.23+.92*length+.15*Math.max(0,y)
+      const clear=Math.min(1,Math.max(0,(.78-y)*.8))
+      const white=power*Math.min(1,gleam*gleam*(.10+.53*clear+f*.74)+f*.04+edge*.54)
+      const core=beam((15+9*depth)*(x+.21*y-.11*shift-.026))*(.12+1.2*beam(2.75*(y-1.02)))
+      const split=beam(38*(u-.48*v+.125))*power
+      const seam=beam(70*(ry-.31*rx-.42))*power
+      const caustic=power*glow*(.38*windowLight+.73*neon+.57*core)
+      const shine=power*glow*(beam(72*(x+.205*y-.042*shift-.034))*.31+.25*beam(41*(u+.135*v+.34)))
+      const pure=power*(.27*glow+.21*neon+.04+.37*core*glow)
+      const icy=clear*beam(21*(rx+ry*.38+.51))*power
+      const base=a*.67+pure+.23*split+.065*seam
+      const ridge=y>.67?-.04-(y-.67)*.34/1.19:(.50/1.26)*(.67-y)-.04
+      const ribbon=beam((x-ridge)*28)
+      const cut=beam((y-frontY)*8)
+      const run=pulse*(.3+1.7*cut)*ribbon
+      const rim=polish*(.11+.14*gleam+cut*pulse*.56)
+      const glint=run*(.5+polish+.24*Math.max(0,nx))
+      const stria=u+.33*v-.29*x+.09*y
+      const facetLight=clear*(.31*beam((stria-.17)*11)+.35*beam((stria-.26)*80)+.30*beam((stria-.19)*110)+.12*beam((stria-.8)*29))
+      const plane=power*clear*beam(10*(x+.58*y+.20+ny*.55-shift*.38))*(nx<0 ? .35 : .095)
+      const cold=plane+.76*facetLight+.075*power*beam((u+v*.53+.17)*30)
+      data[p]=2+249*Math.min(1,white+Math.max(0,a-density*.58-.22)*.93*clear+.38*shine+.75*icy+.39*split+.55*seam+rim+glint+.70*cold)
+      data[p+1]=14+238*Math.min(1,white+base*(.40+.44*clear)/(1+density*2.76)+caustic*.38+shine*.59+.33*Math.max(0,a-.75)+.67*icy+.64*split+.75*seam+.14*clear*gleam+rim+run*.93+cold*.88)
+      data[p+2]=36+219*Math.min(1,white+base*1.11/(.75+.4*density)+caustic*.76+shine+icy*.36+seam*.65+rim+run+cold)
+      data[p+3]=255
+    }
+    ctx.putImageData(pixels,0,0)
+  }
+}
+
+// A reflection of the current facets, sampled along the surface of the water.
+function spot(x,y,rx,ry,tint){
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.scale(rx,ry)
+  const g=ctx.createRadialGradient(0,0,0,0,0,1)
+  g.addColorStop(0,tint)
+  const clear=tint==='#fff'?'rgba(255,255,255,0)':tint.slice(0,tint.lastIndexOf(',')+1)+'0)'
+  g.addColorStop(1,clear)
+  ctx.fillStyle=g
+  ctx.fillRect(-1,-1,2,2)
+  ctx.restore()
+}
+function water(w,h,left,top,gw,gh,tip,floor,depth,pulse,wave,strength){
+  const wake=wave>0 && wave<1?strength*Math.max(0,Math.sin(pi*Math.sqrt(wave)))**1.1:0
+  const radius=gh*(.026+.76*(1-(1-wave)**1.45))
+  const W=surface.width
+  const scale=W/w
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(0,floor-.073*h,w,h*.28)
+  ctx.clip()
+  const tint=ctx.createLinearGradient(0,floor-h*.073,0,h)
+  tint.addColorStop(0,'rgba(169,205,253,0)')
+  tint.addColorStop(.29,'rgba(143,187,241,.14)')
+  tint.addColorStop(.42,'rgba(155,204,255,.19)')
+  tint.addColorStop(1,'rgba(206,231,255,0)')
+  ctx.fillStyle=tint
+  ctx.fillRect(0,0,w,h)
+  spot(tip,floor-1,h*.55,h*.038,'rgba(41,100,188,.13)')
+  spot(tip,floor,h*.39,h*.061,'rgba(48,135,255,.18)')
+  spot(tip,floor,h*.28,h*.012,'rgba(14,79,180,.23)')
+  const rows=Math.ceil((h-floor)*scale)
+  const gap=floor-(top+gh*.971)
+  for(let r=0;r<rows;r++){
+    const d=r/scale
+    const z=d/gh
+    const ripple=Math.sin(d*1.6+.86*Math.sin(d*2.7))+.65*Math.sin(d*4.4+.58)+.51*Math.sin(d*7.43)
+    const wavelet=Math.cos(300*z-44*wave)*wake*Math.exp(-sq((d-radius*.139)/(gh*.024)))
+    const distortion=(.36+z*11)*ripple+wavelet*3
+    const sy=(1-(d*1.36-gap+distortion)/gh-.029)*stone.height
+    if(sy<0||sy>=stone.height-1)continue
+    ctx.globalAlpha=(.58+.23*pulse-.13*depth)*sq(1-d/(h-floor))*(.75+.21*Math.sin(2.7*d+2.5*ripple))
+    ctx.drawImage(stone,0,sy,stone.width,1,left+distortion*1.94,floor+d,gw,1.25/scale)
+  }
+  ctx.globalAlpha=1
+  for(let k=0;k<4;k++){
+    const size=gh*(.09+.054*k)
+    ctx.beginPath()
+    ctx.ellipse(tip,floor+.55*k,size,size*.135,0,0,pi*2)
+    ctx.strokeStyle='rgba(220,246,255,'+(.69-.13*k)+')'
+    ctx.lineWidth=.9
+    ctx.stroke()
+  }
+  if(wake>.002)for(let k=0;k<2;k++){
+    const a=radius-k*gh*.064
+    if(a<1) continue
+    const fade=wake*(1-k*.65)
+    for(const side of [-1,1]){
+      ctx.beginPath()
+      ctx.ellipse(tip,floor+side*1.05,a,a*.137,0,.025,pi*1.975)
+      ctx.lineWidth=side>0?1.4:.95
+      ctx.strokeStyle=side>0?'rgba(32,131,230,'+(.34*fade)+')':'rgba(253,255,255,'+(.98*fade)+')'
+      ctx.stroke()
+    }
+  }
+  const intensity=1-.65*depth+.72*pulse+.22*wake
+  spot(tip,floor,gh*.232,gh*.043,'rgba(0,100,255,'+.34*intensity+')')
+  spot(tip,floor,gh*.13,gh*.016,'rgba(0,164,255,'+.51*intensity+')')
+  spot(tip,floor,gh*.057,gh*.01,'rgba(202,250,255,'+Math.min(1,.76*intensity)+')')
+  ctx.restore()
+}
+function diamond(x,y,amount){
+  if(amount<.015)return
+  ctx.save()
+  ctx.globalAlpha=Math.min(1,amount)
+  ctx.translate(x,y)
+  ctx.rotate(-.21)
+  spot(0,0,15,15,'rgba(143,223,255,.65)')
+  spot(0,0,6,6,'#fff')
+  ctx.fillStyle='#ffffffed'
+  for(let i=0;i<2;i++){
+    ctx.rotate(pi*.5)
+    ctx.beginPath()
+    ctx.moveTo(-.45,0)
+    ctx.lineTo(0,-(i?15:9))
+    ctx.lineTo(.56,0)
+    ctx.lineTo(0,i?12:9)
+    ctx.fill()
+  }
+  ctx.restore()
+}
+let prevOptics=''
+function paint(pose){
+  const {depth,pulse,travel,wave}=pose
+  const w=surface.clientWidth,h=surface.clientHeight
+  if(!w||!h)return
+  const scale=Math.min(2,Math.max(1.5,devicePixelRatio||1))
+  if(surface.width!==Math.round(w*scale)||surface.height!==Math.round(h*scale)){
+    surface.width=Math.round(w*scale)
+    surface.height=Math.round(h*scale)
+  }
+  ctx.setTransform(surface.width/w,0,0,surface.height/h,0,0)
+  ctx.clearRect(0,0,w,h)
+  const signature=[depth,pulse,pulse?travel:0].join(',')
+  if(prevOptics!==signature){
+    renderGem(depth,pulse,travel)
+    prevOptics=signature
+  }
+  const move=reduce.matches?0:depth*4.8-pulse*1.05
+  const gh=h*.797,gw=gh*stone.width/stone.height
+  const left=w*.5-gw/2+.021*gh,top=h*.022+move
+  const floor=h*.818
+  const X=x=>left+gw/2+(x+.035)*gh/3.95
+  const Y=y=>top+gh/2+y*gh/3.95
+  const tip=X(-.38)
+  spot(w*.51,h*.46,h*.51,h*.452,'rgba(198,222,255,.42)')
+  spot(w*.51,h*.46,h*.39,h*.395,'rgba(255,255,255,.96)')
+  water(w,h,left,top,gw,gh,tip,floor,depth,pulse,wave,pose.strength??1)
+  ctx.imageSmoothingQuality='high'
+  ctx.drawImage(stone,left,top,gw,gh)
+  const front=1.72-travel*2.57
+  if(!reduce.matches||mode==='slow'){
+    diamond(X(-.04),Y(.67),pulse*Math.exp(-sq((front-.67)/.31)))
+    diamond(X(.46),Y(-.59),pulse*.93*Math.exp(-sq((front+.59)/.34)))
+  }
+  const a=lightAngle(depth,pulse)
+  const degree=Math.round(a)
+  readout.textContent=(degree>0?'+':degree<0?'−':'')+Math.abs(degree)+'°'
+  dial.setAttribute('transform','rotate('+a+' 26 24)')
+  press.style.setProperty('--spot',(50+.71*a)+'%')
+  press.style.setProperty('--flux',Math.min(1,.78-.40*depth+.30*pulse))
+  press.style.setProperty('--travel',(reduce.matches?0:1.7*depth)+'px')
+  press.style.setProperty('--press',depth*.35)
+}
+
+
+// One short press completes the downstroke. A held press sleeps until release.
+const still={depth:0,pulse:0,travel:0,wave:0}
+const pressed={...still,depth:1}
+const fall=210,release=1480,hold=240
+let pose=still,startPose=still,mode='rest',origin=0,frame=0,owner=null,incoming=false
+function setMode(next){
+  if(mode===next)return
+  mode=next
+  const slow=mode==='slow'
+  const text=slow?'停止慢放':'慢放一次'
+  play.querySelector('span').textContent=text
+  play.setAttribute('aria-label',text)
+  phase.textContent=slow?'慢放一次':mode==='down'?'幽深，負 36 度':mode==='up'?'璀璨，負 10 度':'內潤，正 22 度'
+}
+function ease(from,t){
+  const f=1-sq(1-clamp(t))
+  return {depth:from.depth+(1-from.depth)*f,pulse:from.pulse*(1-f),travel:from.travel,wave:from.wave,strength:(1-f)*(from.strength??1)}
+}
+function light(t){
+  const damp=Math.max(0,t)/96
+  return {depth:(1+damp)*Math.exp(-damp)*(1-smooth((t-185)/125)),
+    pulse:smooth(t/313)*(1-smooth((t-423)/465)),
+    travel:smooth((t-44)/640),wave:clamp((t-185)/(release-185))}
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(tick)}
+function settle(){
+  cancelAnimationFrame(frame)
+  frame=0
+  owner=null
+  incoming=false
+  setMode('rest')
+  paint(pose=still)
+}
+function tick(now){
+  frame=0
+  const t=Math.max(0,now-origin)
+  if(mode==='slow'){
+    const q=t/3
+    if(q>=fall+hold+release)return settle()
+    pose=q<fall?ease(still,q/fall):q<fall+hold?pressed:light(q-fall-hold)
+    // A deliberate slow replay shows the entire path of the light.
+  }else if(mode==='down'){
+    pose=ease(startPose,t/fall)
+    if(t>=fall){
+      if(!incoming){paint(pose=pressed);return}
+      setMode('up')
+      origin=now
+    }
+  }else if(mode==='up'){
+    if(t>=(reduce.matches?888:release))return settle()
+    pose=light(t)
+    if(reduce.matches){
+      pose.wave=0
+      pose.travel=.41
+    }
+  }else return
+  paint(pose)
+  schedule()
+}
+function begin(target,key){
+  if(owner)return
+  owner={target,key}
+  incoming=false
+  startPose=pose
+  origin=performance.now()
+  setMode('down')
+  schedule()
+}
+function end(target,key){
+  if(!owner||owner.target!==target||owner.key!==key)return
+  owner=null
+  incoming=true
+  if(performance.now()-origin>=fall){
+    setMode('up')
+    origin=performance.now()
+  }
+  schedule()
+}
+for(const target of [stage,press]){
+  target.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!e.isPrimary||owner)return
+    target.setPointerCapture(e.pointerId)
+    begin(target,e.pointerId)
+  })
+  target.addEventListener('pointerup',e=>{
+    if(owner?.key!==e.pointerId)return
+    const r=target.getBoundingClientRect()
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)settle()
+    else end(target,e.pointerId)
+  })
+  for(const event of ['pointercancel','lostpointercapture'])target.addEventListener(event,e=>{if(owner?.key===e.pointerId)settle()})
+  target.addEventListener('contextmenu',e=>e.preventDefault())
+  target.addEventListener('keydown',e=>{
+    if(![' ','Enter'].includes(e.key))return
+    e.preventDefault()
+    if(!e.repeat)begin(target,e.key)
+  })
+  target.addEventListener('keyup',e=>{
+    if(![' ','Enter'].includes(e.key))return
+    e.preventDefault()
+    end(target,e.key)
+  })
+  target.addEventListener('click',e=>{
+    if(e.detail===0&&!owner&&mode==='rest'){begin(target,'assist');end(target,'assist')}
+  })
+  target.addEventListener('blur',()=>{if(owner?.target===target)settle()})
+}
+play.addEventListener('click',()=>{
+  const replay=mode!=='slow'
+  settle()
+  if(replay){
+    origin=performance.now()
+    setMode('slow')
+    schedule()
+  }
+})
+window.addEventListener('blur',settle)
+window.addEventListener('keydown',e=>{if(e.key==='Escape')settle()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)settle()})
+reduce.addEventListener('change',settle)
+new ResizeObserver(()=>paint(pose)).observe(stage)
+paint(pose)
+})()
+</script>
+</body></html>

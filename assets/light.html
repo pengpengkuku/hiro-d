@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>內潤的藍 · 品牌風格 02</title>
+<link rel="stylesheet" href="sapphire.css">
+<link rel="stylesheet" href="light.css">
+</head>
+<body>
+<header><nav class="rail" aria-label="品牌風格">
+ <a href="#cover" class="wordmark"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M18 1 5 17 9 29 21 10Z" fill="#002fa7"/><path d="M18 1 15 13 5 17Z" fill="#468cff"/><path d="M15 13 5 17 9 29Z" fill="#0395ff"/><path d="M15 13 12 18 9 29Z" fill="#7ae6fe"/></svg>品牌風格 <span>02</span></a>
+ <div><a href="#origin">取色</a><a href="#studio">調光</a><a href="#app">應用</a></div>
+</nav></header>
+<main>
+ <section class="hero" id="cover">
+  <img id="original" src="after-rain.png" width="1672" height="941" alt="雨後的高架廢墟，一顆藍水晶懸在水面，橋下一道霓虹映入水中。">
+  <div class="rail"><div>
+   <h1>內潤的藍</h1>
+   <p>雨停了。橋下的燈還亮著。</p>
+   <a href="#origin" class="enter">看水晶的下半部 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
+  </div></div>
+ </section>
+ <section id="origin" class="rail spread">
+  <div class="loupe" aria-label="原畫局部放大"><img alt="晶體下半部的內部光色與深藍切面" id="enlarged"><i aria-hidden="true" id="pin"></i></div>
+  <div class="notes">
+   <h2>從深處透出來。</h2>
+   <p>看最亮的藍旁邊，還藏著一小片近乎墨色的切面。選一個顏色，回到它在原畫裡的位置。</p>
+   <div class="samples" role="group" aria-label="晶體取色"></div>
+   <div id="pixel" aria-live="polite"></div>
+   <p class="fine">取自 1672 × 941 原圖。座標從左上角的零點起算。</p>
+  </div>
+ </section>
+ <section id="studio">
+  <div class="rail spread">
+   <div class="optics">
+    <canvas id="gem" width="400" height="694" role="img" aria-label="可用下方滑桿調整光位與亮度的藍色水晶切面"></canvas>
+    <i class="reflection" aria-hidden="true"></i>
+   </div>
+   <div class="notes">
+    <h2>把光移一點。</h2>
+    <p>左右拖動水晶，讓光穿過不同的切面。停在你喜歡的位置，再看看同一束光落在按鈕上的樣子。</p>
+    <div class="presets" role="group" aria-label="三種光感">
+     <button data-choice="0">幽深</button><button data-choice="1" aria-pressed="true">內潤</button><button data-choice="2">璀璨</button>
+    </div>
+    <label for="angle">光位 <output id="deg" for="angle"></output></label>
+    <input type="range" id="angle" min="-55" max="55" value="22" step="1">
+    <label for="power">入光強度 <output id="pct" for="power"></output></label>
+    <input type="range" id="power" min="20" max="100" value="74" step="1">
+    <div class="actions">
+     <button class="sapphire" id="keep" aria-haspopup="dialog">記下這束光</button>
+     <button class="link" id="reset">還原</button>
+    </div>
+    <a class="next" href="#app">看它在日常介面裡的樣子 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
+   </div>
+  </div>
+ </section>
+ <section class="rail" id="app">
+   <div class="summary"><h2>回到白天。</h2><p>藍光收進主要操作的下緣。價格、單位和文字保留乾淨的輪廓。</p></div>
+   <div class="fee">
+    <h3>德國站 · 每盒配送費</h3>
+    <div class="fees" aria-live="polite" aria-atomic="true">
+     <div><h4>中歐計劃</h4><p><small>€</small><span id="one">2.47</span></p></div>
+     <div><h4>只存德國</h4><p><small>€</small><span id="two">2.73</span></p></div>
+    </div>
+    <div class="bottom">
+     <div class="dims"><strong id="version">試裝</strong><p>30.7 × 16.3 × <span id="measure">2.50</span> cm · 380 g</p></div>
+     <button class="sapphire" id="swap">看原包裝</button>
+    </div>
+   </div>
+   <div class="after">
+    <p class="fine">FBA 離線樣例　·　兩種包裝每盒相差 €0.37</p>
+    <a href="#studio" class="link">繼續調光</a>
+   </div>
+ </section>
+</main>
+<footer class="rail"><p>品牌風格 02　·　共同試樣</p><a href="#cover">回到原畫 ↑</a></footer>
+<dialog aria-labelledby="save-title">
+ <h3 id="save-title">記下這束光</h3>
+ <p>把這一行留給下一輪設計，就能重現你的選擇。</p>
+ <input id="recipe" readonly aria-label="我的光色設定">
+ <div class="actions"><button class="sapphire" id="copy">複製設定</button><button class="link" id="close">完成</button></div>
+ <p id="copy-result" role="status"></p>
+</dialog>
+<script src="crystal.js"></script>
+<script src="light.js"></script>
+</body></html>

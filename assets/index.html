@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>品牌风格 · 05　眨眼间，仍在原处</title>
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="specimen.css">
+</head>
+<body class="brand">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+      <symbol id="cube" viewBox="0 0 24 24"><path d="M2.5 6.8 12 2l9.5 4.8v10.4L12 22l-9.5-4.8zM2.5 6.8 12 12l9.5-5.2M12 12v10M7 4.5l10 5.1v4"/></symbol>
+      <symbol id="stock" viewBox="0 0 24 24"><path d="M3 21V11h4v10zm7 0V3h4v18zm7 0V7h4v14z"/></symbol>
+      <symbol id="type" viewBox="0 0 24 24"><path d="M3 8V4h18v4M12 4v16m-4 0h8"/></symbol>
+      <symbol id="motion" viewBox="0 0 24 24"><circle cx="15" cy="12" r="7"/><path d="M8 5c-5 2-5 12 0 14M3 6c-3 4-3 8 0 12"/></symbol>
+      <symbol id="eye" viewBox="0 0 24 24"><path d="M1.4 12S5 4.3 12 4.3 22.6 12 22.6 12 19 19.7 12 19.7 1.4 12 1.4 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+      <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M11 11h1v6m-1.5 0h3M12 7.4V8"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5L9 20l-6 1zM13 6l5 5M4 15l5 5"/></symbol>
+    </defs>
+  </svg>
+  <aside class="rail">
+    <div class="mast"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span>品牌风格</span></div>
+    <nav aria-label="品牌风格">
+      <button data-page="fee" aria-label="配送费对照" title="配送费对照" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span>配送费对照</span></button>
+      <button data-page="supply" aria-label="补货试算" title="补货试算"><svg class="icon" aria-hidden="true"><use href="#stock"/></svg><span>补货试算</span></button>
+      <button data-page="type" aria-label="文字与颜色" title="文字与颜色"><svg class="icon" aria-hidden="true"><use href="#type"/></svg><span>文字与颜色</span></button>
+      <button data-page="motion" aria-label="材质与动效" title="材质与动效"><svg class="icon" aria-hidden="true"><use href="#motion"/></svg><span>材质与动效</span></button>
+    </nav>
+    <span class="edition">05　视觉连续性</span>
+  </aside>
+
+  <main class="reading">
+    <section id="workspace" aria-labelledby="title">
+      <header class="head">
+        <h1 id="title" class="title">FBA 配送费</h1>
+        <div class="context" id="country"><span class="flag" aria-hidden="true"></span>德国站（DE）<span class="date">2026-12-16 出库</span></div>
+        <span id="trial" hidden>跨产品试例　·　模拟数据</span>
+      </header>
+      <div class="identity">
+        <div>
+          <h2 class="subject">SAMPLE 银色有线键盘<span>德语布局</span></h2>
+          <p class="annotation">ASIN <code>DEMO000001</code>　银色</p>
+        </div>
+        <button id="about" class="link">样本说明 <svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+      <div class="options">
+        <span id="scope" class="label">每盒配送费　·　EUR</span>
+        <div id="units">
+          <label class="picker"><span>尺寸</span><select id="size"><option value="cm">厘米 cm</option><option value="in">英寸 in</option></select><svg class="icon" aria-hidden="true"><use href="#down"/></svg></label>
+          <label class="picker"><span>实重</span><select id="mass"><option value="g">克 g</option><option value="kg">千克 kg</option><option value="lb">磅 lb</option><option value="oz">盎司 oz</option></select><svg class="icon" aria-hidden="true"><use href="#down"/></svg></label>
+        </div>
+        <button class="link" id="reset" hidden>还原示例</button>
+      </div>
+      <div class="hero">
+        <dl class="pair" aria-live="polite" aria-atomic="true">
+          <div>
+            <dt>中欧计划</dt>
+            <dd class="amount"><small>€</small><span class="slot"><span id="first"></span></span></dd>
+            <dd class="annotation" id="note1"></dd>
+          </div>
+          <div>
+            <dt>只存德国</dt>
+            <dd class="amount"><small>€</small><span class="slot"><span id="second"></span></span></dd>
+            <dd class="annotation" id="note2"></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="story">
+        <p class="sentence"><strong id="lead"></strong><span class="slot"><span id="finding"></span></span></p>
+        <button class="link" id="action"><span></span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+      <div id="fields" class="fields"></div>
+      <div id="dock" class="dock glass">
+        <button class="compare" id="compare" aria-pressed="false" aria-keyshortcuts="M">
+          <span class="base"><span id="base-name"></span><small id="base-readings"></small></span>
+          <span class="gesture"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg><span id="compare-label">对照一下</span><kbd>M</kbd></span>
+        </button>
+        <button id="detail" class="details"><svg class="icon" aria-hidden="true"><use href="#info"/></svg><span>费用明细</span></button>
+      </div>
+      <span class="sr" id="notice" role="status"></span>
+    </section>
+
+    <section id="typography" hidden>
+      <h1 class="title">文字与颜色</h1>
+      <div class="type-sample">
+        <p class="subject">中欧计划</p>
+        <p class="amount"><small>€</small>2.47</p>
+        <p class="annotation">原包装 €2.84　每盒节省 €0.37</p>
+      </div>
+      <dl class="scale">
+        <div class="scale-heading"><dt>当前窗口</dt><dd>字号　字重</dd></div>
+        <div><dt class="title">页面标题</dt><dd>34 px　710</dd></div>
+        <div><dt class="subject">同级入口</dt><dd>21 px　640</dd></div>
+        <div><dt class="measure">2.50 <small>cm</small></dt><dd>21–34 px　570</dd></div>
+        <div><dt class="label">盒高</dt><dd>14–18 px</dd></div>
+      </dl>
+      <div class="colors">
+        <div class="color-head"><h2 class="subject">颜色</h2><span id="copy-status" role="status">点按色值即可复制</span></div>
+        <div id="swatches"></div>
+      </div>
+      <p class="fine">采用系统字体和等宽数字。费用读数随可用空间变化，桌面为 58–132 px，货币符号为数字的 58%。</p>
+    </section>
+
+    <section id="movement" hidden>
+      <h1 class="title">材质与动效</h1>
+      <div class="controls">
+        <label><input id="flat" type="checkbox">实色控件</label>
+        <label><input id="reduce" type="checkbox">减少动态效果</label>
+      </div>
+      <div class="live">
+        <div class="sample-heading">
+          <p class="subject">中欧计划</p>
+          <div role="group" class="quantities" aria-label="配送数量">
+            <button data-count="1" aria-pressed="true">每盒</button>
+            <button data-count="1000" aria-pressed="false">1,000 盒</button>
+          </div>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="amount"><small>€</small><span class="slot" data-reserve="2,840.00"><span id="sample-value">2.47</span></span></p>
+          <p class="annotation"><span class="slot" data-reserve="原包装　2.90 cm"><span id="sample-caption">试装　2.50 cm</span></span>　<span id="sample-scope">每盒配送费</span></p>
+        </div>
+        <div class="glass dock" id="sample-dock">
+          <button class="compare" id="sample-compare" aria-pressed="false" aria-keyshortcuts="M">
+            <span class="base">原包装<small>30.7 × 16.3 × 2.90 cm · 380 g</small></span>
+            <span class="gesture"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg><span id="sample-label">对照一下</span><kbd>M</kbd></span>
+          </button>
+        </div>
+      </div>
+      <dl class="notes">
+        <div><dt>靠近</dt><dd>光沿控件边缘移动。文字和点击位置保持不动。</dd></div>
+        <div><dt>按下</dt><dd>按下时原位加深，松手后恢复。文字和按钮都不移位。</dd></div>
+        <div><dt>改数</dt><dd>切换每盒和 1,000 盒，金额在原处轻淡换。本例用 120 ms。<button class="link" id="pulse">试一下 <svg class="icon" aria-hidden="true"><use href="#next"/></svg></button></dd></div>
+        <div><dt>对照</dt><dd>原数值停留 1.9 秒，试算值在原处恢复。再按一次或按 Esc 立即返回。</dd></div>
+      </dl>
+      <p class="fine">开启减少动态效果后，保留 2.5 秒的阅读时间，直接切换数值。此处的选项只影响这本样册。</p>
+    </section>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <h2 class="subject" id="sheet-title"></h2>
+    <div class="inside"></div>
+    <form method="dialog"><button class="primary" autofocus>完成</button></form>
+  </dialog>
+  <script src="brand.js"></script>
+  <script src="specimen.js"></script>
+</body>
+</html>

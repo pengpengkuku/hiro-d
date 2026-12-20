@@ -1,0 +1,4 @@
+interface:
+  display_name: "視覺總監 · 品牌風格"
+  short_description: "以 HIRO D 的秩序、精密、克制與平衡，設計與評審介面、視覺和動效"
+  default_prompt: "請用 $visual-director 評審這件作品，從靜止到互動找出最值得保留的關係，指出影響視線或操作的具體細節，說明取捨與改判條件。"

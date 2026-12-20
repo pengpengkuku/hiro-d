@@ -1,0 +1,188 @@
+/* HIRO D · Markdown. Apply to the container of already-rendered Markdown. */
+.hd-markdown {
+  color-scheme: var(--hd-reading-scheme, light dark);
+  --hd-paper: light-dark(#fff, #171a23);
+  --hd-ink: light-dark(#000, #d6d9e5);
+  --hd-link: light-dark(#164f9e, #93beff);
+  --hd-rule: light-dark(#dce2e8, #3a4050);
+  --hd-wash: light-dark(#f2f7fa, #222838);
+  --hd-code: light-dark(#f5f6f8, #252b39);
+
+  box-sizing: border-box;
+  max-inline-size: var(--hd-reading-width, 750px);
+  min-inline-size: 0;
+  margin-inline: auto;
+  background: #fff;
+  color: #000;
+  background: var(--hd-paper);
+  color: var(--hd-ink);
+  font:
+    1rem/1.65 "Open Sans",
+    system-ui,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  overflow-wrap: anywhere;
+  text-align: start;
+  display: flow-root;
+}
+
+.hd-markdown :where(h1, h2, h3, h4, h5, h6) {
+  color: inherit;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-block: 2em 0.75em;
+  scroll-margin-block-start: var(--hd-reading-offset, 1rem);
+  text-wrap: pretty;
+  break-after: avoid;
+}
+.hd-markdown :where(h1) {
+  font-size: 2em;
+  margin-block: 1em 0.67em;
+}
+.hd-markdown :where(h2) {
+  font-size: 1.5em;
+  margin-block-start: 2.5em;
+}
+.hd-markdown :where(h3) {
+  font-size: 1.2em;
+  margin-block-start: 2.5em;
+}
+.hd-markdown :where(h4) {
+  font-size: 1.0625em;
+}
+.hd-markdown :where(h5, h6) {
+  font-size: 1em;
+}
+.hd-markdown :where(h6) {
+  font-weight: 600;
+}
+.hd-markdown :where(h1, h2, h3, h4, h5) + :where(h2, h3, h4, h5, h6) {
+  margin-block-start: 1em;
+}
+.hd-markdown :where(p, ul, ol, dl, pre, table) {
+  margin-block: 1em;
+}
+.hd-markdown :where(ul, ol) {
+  padding-inline-start: 1.7em;
+}
+.hd-markdown :where(li) > :where(ul, ol) {
+  margin-block: 0.25em;
+}
+.hd-markdown :where(li + li) {
+  margin-block-start: 0.3em;
+}
+.hd-markdown :where(strong, dt) {
+  font-weight: 700;
+}
+.hd-markdown :where(a) {
+  color: var(--hd-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+.hd-markdown :where(a:hover) {
+  text-decoration-color: currentColor;
+}
+.hd-markdown :where(:focus-visible) {
+  outline: 2px solid var(--hd-link);
+  outline-offset: 3px;
+}
+.hd-markdown :where(blockquote) {
+  margin: 1.25em 0;
+  padding: 0.95em 1.25em;
+  border-block: 1px solid var(--hd-rule);
+  background: var(--hd-wash);
+  color: inherit;
+}
+.hd-markdown :where(blockquote) > :first-child {
+  margin-block-start: 0;
+}
+.hd-markdown :where(blockquote) > :last-child {
+  margin-block-end: 0;
+}
+.hd-markdown :where(code, kbd, samp, pre) {
+  font:
+    0.875em/1.55 ui-monospace,
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+  background: var(--hd-code);
+  padding: 0.12em 0.32em;
+  border-radius: 3px;
+}
+.hd-markdown :where(pre) {
+  padding: 1em 1.2em;
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 4;
+}
+.hd-markdown :where(pre code) {
+  background: none;
+  padding: 0;
+  font: inherit;
+}
+.hd-markdown :where(table) {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9375em;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.hd-markdown :where(th, td) {
+  padding: 0.52em 0.85em;
+  vertical-align: top;
+  border: 1px solid var(--hd-rule);
+}
+.hd-markdown :where(th) {
+  background: var(--hd-wash);
+  text-align: start;
+}
+.hd-markdown :where(tr:nth-child(even) td) {
+  background: var(--hd-code);
+}
+.hd-markdown :where(hr) {
+  border: none;
+  border-block-start: 1px solid var(--hd-rule);
+  margin: 2em 0;
+}
+.hd-markdown :where(img, video) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+.hd-markdown :where(figure) {
+  margin: 1.5em 0;
+}
+.hd-markdown > :first-child {
+  margin-block-start: 0;
+}
+.hd-markdown > :last-child {
+  margin-block-end: 0;
+}
+
+@media (max-width: 38rem) {
+  .hd-markdown :where(h1) {
+    font-size: 1.8em;
+  }
+  .hd-markdown :where(h2) {
+    margin-block-start: 2em;
+  }
+  .hd-markdown :where(th, td) {
+    padding: 0.48em 0.6em;
+  }
+  .hd-markdown :where(blockquote) {
+    padding: 0.8em 1em;
+  }
+}
+@media print {
+  .hd-markdown {
+    color-scheme: light;
+    max-inline-size: none;
+  }
+  .hd-markdown :where(tr, blockquote) {
+    break-inside: avoid;
+  }
+  .hd-markdown :where(pre) {
+    white-space: pre-wrap;
+  }
+}

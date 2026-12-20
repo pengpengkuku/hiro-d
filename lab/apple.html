@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple 設計研讀 · 從 4 毫米開始</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d1d1f;--soft:#5b5b63;--blue:#002fa7;--rule:#dedee3;--fill:#f6f6f8;--margin:clamp(24px,6.2vw,110px);--anchor:54px;color-scheme:light;scroll-padding-top:var(--anchor);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI","PingFang TC","Microsoft JhengHei UI","Microsoft YaHei UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:white;line-height:1.56}
+body,p,h1,h2,h3,figure,dl,dd{margin:0}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+::selection{color:var(--ink);background:#d7e5ff}
+button,input{font:inherit;cursor:pointer;margin:0;color:inherit;accent-color:var(--blue);font-variant-numeric:inherit}
+button{background:none;line-height:1.3;font-weight:600;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #3364d6;outline-offset:4px}
+button svg{width:1.22em;height:1.22em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;flex:none}
+.wrap{width:min(calc(100% - 2 * var(--margin)),1100px);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;border-bottom:1px solid #11112216;background:#ffffffed;backdrop-filter:saturate(1.2) blur(17px)}
+.bar,nav,.labcontrols,.range,.seg,.lens,.dock,.dock button,.reduce{display:flex;align-items:center}
+.bar{height:var(--anchor);justify-content:space-between}
+nav{gap:clamp(19px,3vw,38px);height:100%}
+header a{color:var(--ink);font-size:14px;display:flex;align-items:center;height:100%}
+header a:hover{text-decoration:none;color:var(--blue)}
+header .name{font-size:21px;letter-spacing:-.03em;font-weight:690}
+nav [aria-current]{box-shadow:inset 0 -2px var(--ink);font-weight:610}
+section,footer{padding-block:clamp(58px,7vw,106px)}
+.wash{background:var(--fill)}
+h2{font-size:clamp(34px,4vw,56px);font-weight:720;letter-spacing:-.036em;line-height:1.2;text-wrap:balance}
+h3,.explain h2{font-size:clamp(22px,2.25vw,30px);line-height:1.32;font-weight:675;letter-spacing:-.021em;text-wrap:balance}
+.deck{font-size:clamp(18px,1.65vw,22px);color:var(--soft);max-width:34em;line-height:1.55;margin-top:16px;text-wrap:pretty}
+.explain{display:grid;grid-template-columns:.82fr 1.64fr;gap:6%;border-top:1px solid var(--rule);padding-block:30px 0;margin-top:clamp(38px,4vw,62px);font-size:17px;line-height:1.67;text-align:start}
+p+p{margin-top:12px}
+.source,.caption{color:var(--soft);font-size:14px;line-height:1.55}
+.intro{padding-top:0;text-align:center}
+.stages{display:grid}
+.stages .focus{grid-area:1/1;min-width:0}
+.stages .focus[aria-hidden=true]{visibility:hidden}
+.focus{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(450px,66svh,684px);padding-block:40px 26px}
+.kicker{font-size:clamp(21px,2.05vw,29px);font-weight:640;letter-spacing:-.01em;line-height:1.24}
+.statement{font-size:clamp(62px,7.4vw,110px);line-height:1.2;font-weight:700;letter-spacing:-.045em;margin-top:5px}
+.unit{font-size:.64em;font-weight:525;vertical-align:baseline;margin-right:.07em;letter-spacing:-.03em}
+.pack{display:block;width:min(100%,920px,108svh);margin-block:clamp(5px,1.5svh,22px) 0}
+.focus .caption{font-size:clamp(15px,1.5vw,19px);font-weight:510;letter-spacing:-.012em}
+#desk{width:100%;text-align:start}
+.work{width:min(100%,840px)}
+.secondary{font-size:.73em;color:var(--soft);font-weight:450;margin-left:.32em}
+.figures{display:grid;grid-template-columns:1fr 1fr;margin-block:clamp(26px,4vw,52px) 30px}
+.figures dt{font-size:clamp(20px,2.15vw,30px);font-weight:640;line-height:1.25}
+.figures dd:first-of-type{font-size:clamp(58px,8.3vw,114px);font-weight:590;letter-spacing:-.04em;line-height:1.24}
+.figures dd:last-child,.conclusion{font-size:clamp(16px,1.5vw,20px);color:var(--soft)}
+.conclusion{border-top:1px solid var(--rule);padding-top:24px}
+strong{color:var(--ink)}
+.seg{background:#7474861a;border-radius:40px;width:max-content;padding:4px;gap:2px}
+.intro>.seg{margin-inline:auto}
+.seg button{padding:9px clamp(16px,1.8vw,26px);font-size:15px;min-height:42px;border-radius:40px;font-weight:535;white-space:nowrap;transition:color 130ms,background-color 150ms,box-shadow 160ms,transform 180ms cubic-bezier(.2,.9,.34,1.22)}
+.seg button:hover{color:var(--blue);background-color:#ffffff60}
+.seg button[aria-pressed="true"]{background:white;color:var(--ink);box-shadow:0 0 0 .6px #19192513,0 2px 4px #15152814;font-weight:650}
+.seg button:active{transform:scale(.97);transition-duration:60ms}
+.measurements,.test,.motionstage,.sample{margin-top:clamp(32px,4vw,58px)}
+.measurements{background:white;border-radius:26px;padding:clamp(20px,3.5vw,46px)}
+figcaption{font-size:21px;font-weight:630}
+figcaption small{margin-inline-start:.7em;color:var(--soft);font-size:14px;font-weight:440}
+.screens{display:grid;gap:22px;margin-block:32px}
+.screens>div{display:grid;align-items:center;grid-template-columns:4ch minmax(0,1fr) 6.8ch;gap:clamp(14px,2.2vw,30px);font-size:clamp(15px,1.5vw,19px)}
+.screens b{text-align:right;font-weight:590}
+.screens output{text-align:right;color:var(--soft);white-space:nowrap}
+.screens>div>div{width:var(--length);display:flex;align-items:stretch;height:clamp(32px,4vw,50px);border-radius:5px;background:linear-gradient(to right,#dadbe0 var(--side),#f2f2f5 var(--side));overflow:hidden}
+.screens span{flex:0 0 var(--left)}
+.screens i{flex:0 0 var(--cover);margin-right:1%;background:#002fa710;border-radius:2px}
+.screens i:first-of-type{background:var(--blue)}
+.labcontrols{justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:26px}
+.sample{position:relative;isolation:isolate;overflow:hidden;height:clamp(220px,26vw,325px);display:grid;place-items:center;border-radius:28px;background:#eef1fb}
+.scenery{position:absolute;inset:0 auto 0 0;display:flex;width:200%;translate:calc(var(--pan,36) * -.5%) 0;pointer-events:none}
+.scenery>div{width:50%}
+.art{background:radial-gradient(ellipse 41% 152% at 88% 143%,#f2f8ff 5%,#d3efff 50%,#9edeff 54%,#7ec6fa 54.2%,transparent 54.6%),radial-gradient(ellipse 66% 138% at 96% 130%,#b3edff 28%,#5295ff 64%,#255cde 65%,#0d4bd3 66%,transparent 66.5%),radial-gradient(ellipse 86% 185% at 95% 142%,#3968fa 30%,#002caa 68%,#0c3ed3 69%,#8bb6ff 69.3%,#d3ebff 75%,#edf5ff 100%)}
+.page{background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding-inline:4%;font-size:clamp(13px,1.6vw,21px);white-space:nowrap}
+.page strong{font-size:clamp(54px,8.6vw,122px);line-height:1.05;letter-spacing:-.04em;font-weight:625}
+.lens{position:relative;gap:9px;min-height:62px;justify-content:center;padding:0 29px;font-size:19px;letter-spacing:-.01em;font-weight:620;border-radius:48px;
+background:radial-gradient(ellipse 50% 65% at var(--x,26%) 0,#fff9,transparent),#ffffffe8;
+backdrop-filter:blur(14px) saturate(1.23);box-shadow:inset 0 1.2px 1px #fff,inset 0 -1.2px 1.2px #30345029,0 0 0 .65px #19214130,0 2px 4px #0b193015,0 8px 16px -6px #152a6630;transition:scale 180ms cubic-bezier(.2,.9,.34,1.22)}
+.lens:active{scale:.975;transition-duration:60ms}
+.sample[data-material=thin] .lens{background:radial-gradient(ellipse 47% 45% at var(--x,26%) 0,#fff9,transparent),#ffffff65;backdrop-filter:blur(1px)}
+.sample[data-material=flat] .lens{background:#fff;backdrop-filter:none;box-shadow:0 0 0 1px #6e6e73}
+.range{gap:14px;font-size:15px;width:min(400px,45%);white-space:nowrap;color:var(--soft)}
+.range input{min-width:20px;flex:1;min-height:44px}
+.test{padding:clamp(20px,3vw,40px);border-radius:28px;background:white;container-type:inline-size}
+.fields,.paths{display:grid;grid-template-columns:repeat(4,1fr);padding-inline:0 7%}
+.fields div{text-align:center}
+.fields dt{font-size:clamp(14px,1.8cqw,18px);color:var(--soft)}
+.fields dd{font-size:clamp(20px,3.65cqw,37px);line-height:1.35;font-weight:600;letter-spacing:-.025em;white-space:nowrap}
+.fields small{font-weight:470;font-size:.6em}
+.paths{height:clamp(58px,9vw,110px)}
+.paths i{position:relative;justify-self:center;width:1px;background:#c9c9d1;z-index:1;pointer-events:none;margin-block:9px 4px;color:#a8a8af}
+.paths i::after{content:"";position:absolute;bottom:0;left:-3px;width:7px;height:7px;background:currentColor;border-radius:100%}
+.paths i.hit{color:var(--blue);background:#002fa7a0}
+.dock{gap:4px;position:relative;padding:5px;border-radius:60px;box-shadow:0 0 0 .65px #20203320,0 2px 4px -1px #1a1a2913,0 6px 12px -6px #1b1d3216;background:radial-gradient(ellipse 30% 41% at 19% 0,#ffe7be44,transparent),linear-gradient(116deg,#fff2,#fff0 27%,#e4edff12 68%,#fff2)}
+.dock button{border-radius:50px;justify-content:center;gap:7px;padding:0 13px;min-height:52px;font-size:clamp(15px,1.8cqw,18px);white-space:nowrap}
+.dock button:focus-visible{outline-offset:-1px}
+.dock .more{font-weight:495}
+.pressarea{position:relative;min-width:0;flex:1;display:flex;align-items:center}
+.base{position:absolute;left:2.2%;font-weight:600;font-size:clamp(14px,1.7cqw,18px);pointer-events:none}
+.base small{font-weight:420;color:var(--soft);font-size:.92em}
+#compare{color:var(--blue);width:100%;padding:0}
+#compare:hover,.more:hover{background-color:#002fa70c}
+#compare:active,.more:active{background-color:#002fa718}
+#compare[aria-pressed=true]{color:#002285;text-decoration:underline;text-underline-offset:5px}
+.test[data-hit=narrow] #compare{width:max-content;padding:0 7px;margin:auto}
+.test .caption{text-align:center;margin-top:22px}
+#score{font-size:18px;font-weight:590;color:var(--blue)}
+.motionstage{min-height:clamp(226px,26vw,290px);border-radius:26px;background:var(--fill);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:19px}
+.lozenge{width:min(78%,420px);display:flex;border-radius:80px;padding:6px;position:relative;isolation:isolate;background:#1515240b;box-shadow:inset 0 1px 2px #0000000e;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stop{width:50%;height:clamp(48px,5.5vw,64px);font-size:clamp(16px,1.8vw,22px);border-radius:60px}
+.stop[aria-pressed=false]{font-weight:475;color:var(--soft)}
+#thumb{pointer-events:none;position:absolute;inset:6px auto 6px 6px;width:calc(50% - 6px);background:white;border-radius:50px;box-shadow:0 0 0 .65px #20203314,0 2px 4px #15152812,0 5px 15px -6px #22253c21;z-index:-1;will-change:transform}
+#cost{color:var(--soft);font-size:18px;margin-top:0}
+.reduce{gap:9px;cursor:pointer;min-height:44px}
+.reduce input{width:18px;height:18px}
+dialog{width:min(440px,92%);padding:25px 27px;background:#fff;color:var(--ink);border:none;border-radius:25px;box-shadow:0 15px 65px #0002}
+dialog::backdrop{background:#19192c35}
+dialog h2{font-size:25px}
+dialog p{margin-top:15px;font-size:17px}
+dialog form{text-align:right;margin-top:25px}
+dialog button{min-height:44px;padding:9px 28px;border-radius:40px;background:var(--blue);color:white}
+footer .deck{margin-bottom:34px}
+footer .caption{margin-top:18px}
+@container(max-width:785px){.base small{display:block}.more span{display:none}.dock .more{min-width:52px}.fields,.paths{padding-right:10%}}
+@container(max-width:520px){.base{display:none}.fields,.paths{padding-right:55px;padding-left:5px}.fields small{display:block;font-size:14px}.dock button{min-height:46px}.dock .more{min-width:46px;padding:0 8px}.dock button svg{width:18px}.test .caption{font-size:13px;text-wrap:balance}}
+@media(max-width:860px){
+ .labcontrols{justify-content:center;flex-direction:column}
+ .range{width:min(100%,450px)}
+ .explain{display:block;font-size:16px}
+ .explain h2,.explain h3{margin-bottom:15px}
+ .seg button{font-size:15px;padding:10px 18px}
+}
+@media(max-width:650px){
+ :root{--anchor:84px;--margin:20px}
+ .bar{flex-direction:column;align-items:start;justify-content:center}
+ header .name{font-size:19px;height:40px}
+ nav{width:100%;height:44px;justify-content:space-between;gap:0}
+ nav a{font-size:14px;min-width:42px;justify-content:center}
+ .focus{min-height:clamp(368px,56svh,490px);padding:38px 0 30px}
+ .pack{width:108%;max-width:calc(100vw - 3px);margin:18px 0}
+ .statement{font-size:clamp(42px,11.5vw,66px);margin-top:10px}
+ .kicker{font-size:19px}
+ .focus .caption{font-size:14px}
+ .figures dt{font-size:18px}
+ .figures dd:first-of-type{font-size:clamp(44px,11vw,66px)}
+ .figures dd:last-child{font-size:14px}
+ .conclusion{font-size:16px}
+ .test{padding:24px 12px}
+ .seg button{padding:9px 13px;font-size:14px;min-height:44px}
+ .screens>div{grid-template-columns:4ch minmax(0,1fr) 6ch;font-size:13px;gap:9px}
+ figcaption{font-size:17px}
+ .measurements{padding:22px 16px}
+ .screens i{margin-right:2%}
+ .explain{padding-top:23px}
+ .range input{width:100px}
+ .lozenge{width:90%}
+ h2{font-size:32px;line-height:1.3}
+ .page strong{font-size:64px}
+ .deck{font-size:17px}
+ #score{font-size:16px}
+ .lens{min-height:55px;font-size:17px}
+}
+@media(max-width:360px){.seg button{padding-inline:10px}.statement{font-size:39px}.screens>div{font-size:12px}.test{padding-inline:8px}figcaption small{display:block;margin:6px 0 0}.fields dd{font-size:18px}.source{overflow-wrap:anywhere}}
+.still{margin-top:25px}
+.still>div{display:flex;align-items:center;gap:20px;font-size:14px;margin-top:12px}
+.still h3{font-size:18px;margin-bottom:6px}
+.trace{flex:1;max-width:520px;height:25px;position:relative;margin-right:8px;background:linear-gradient(#c9c9ce,#c9c9ce) 0 50% / 100% 1px no-repeat}
+.trace span{width:10px;height:10px;background:var(--blue);border:1px solid white;position:absolute;top:50%;translate:-50% -50%;border-radius:50%}
+.trace span:first-child{background:#73737c}
+@media(min-width:861px) and (max-height:840px){
+  section:not(.intro){padding-top:clamp(34px,6vh,50px)}
+  .test,.measurements,.sample,.motionstage{margin-top:29px}
+  .sample{height:clamp(214px,36vh,300px)}
+  .test{padding-block:23px}
+  .paths{height:clamp(45px,9vh,76px)}
+  .labcontrols{margin-top:20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.lens:active,.seg button:active{scale:1;transform:none}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){header,.sample .lens,.sample[data-material] .lens{background:white;backdrop-filter:none;box-shadow:0 0 0 1px var(--soft)}}
+@media(forced-colors:active){.lens,.dock,.seg button[aria-pressed=true],.lozenge,#thumb{border:1px solid ButtonText}.paths i{background:ButtonText}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a href="#story" class="name">Apple 設計研讀</a>
+  <nav aria-label="研究章節"><a href="#story">構圖</a><a href="#layout">版面</a><a href="#glass">材質</a><a href="#target">指向</a><a href="#motion">動效</a></nav>
+ </div>
+</header>
+<main>
+<section class="intro wrap" id="story">
+ <h1 class="sr">同一份資料，如何呈現與核對</h1>
+ <div class="stages"><div class="focus" id="poster">
+  <p class="kicker">盒高減少 4 毫米</p>
+  <p class="statement">每盒省 <span class="unit">€</span>0.37</p>
+  <svg viewBox="0 0 1000 286" role="img" aria-label="同一件商品的淺色紙盒，盒高從 2.90 cm 變為 2.50 cm" class="pack">
+   <defs>
+    <linearGradient id="lid" x2=".14" y2=".94"><stop stop-color="#e4e4e7"/><stop offset=".38" stop-color="#f5f5f7"/><stop offset="1" stop-color="#eeeeef"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d3d3d4"/><stop offset=".32" stop-color="#e1e0df"/><stop offset=".96" stop-color="#d9d9db"/><stop offset="1" stop-color="#c2c2c5"/></linearGradient>
+    <linearGradient id="fall"><stop stop-color="#a4a19a" stop-opacity=".18"/><stop offset=".33" stop-color="white" stop-opacity=".4"/><stop offset=".84" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#777" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="side" x2="1" y2=".15"><stop stop-color="#858586"/><stop offset=".04" stop-color="#b0b0b2"/><stop offset=".48" stop-color="#c4c4c6"/><stop offset="1" stop-color="#adadb1"/></linearGradient>
+    <filter id="broad" x="-40%" width="180%" y="-90%" height="300%"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="close" x="-40%" width="180%" y="-90%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".69" numOctaves="3" stitchTiles="stitch" seed="11"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <path id="face" d="M96 130L743 153L743 213Q742 216 739 216L101 191Q96 191 96 187Z"/>
+    <path id="top" d="M96 130L237 36Q239 34 244 34L888 51Q896 51 892 54L745 154Z"/>
+   </defs>
+   <path d="M102 185 304 116 936 105 775 228Z" fill="#343445" opacity=".20" filter="url(#broad)"/>
+   <path d="M97 187 236 86 891 115 747 218Z" opacity=".24" filter="url(#close)"/>
+   <use href="#face" fill="url(#front)"/><use href="#face" fill="url(#fall)"/>
+   <path d="M743 153 893 53 893 111Q893 114 891 116L743 215Z" fill="url(#side)"/>
+   <path d="M96 160L743 184 893 84" fill="none" stroke="#000" opacity=".21" stroke-width="2"/>
+   <path d="M96 161.1L743 185 893 85" fill="none" stroke="#fff" opacity=".52" stroke-width=".9"/>
+   <path d="M741 154V214" stroke="white" stroke-width="1.3" opacity=".73"/>
+   <use href="#top" fill="url(#lid)"/><path d="M97 130 742 153 892 53" fill="none" stroke="white" stroke-width="1.8"/>
+   <path d="M96 130 237 36Q239 34 244 34L888 51Q896 51 893 54V113L743 215 96 190Z" filter="url(#paper)" opacity=".09"/>
+  </svg>
+  <p class="caption">2.90 cm <span aria-hidden="true">→</span> 2.50 cm　·　實重 380 g</p>
+ </div>
+ <div id="desk" class="focus wrap" aria-hidden="true">
+  <div class="work">
+   <p class="kicker">每盒配送費 <span class="secondary">· 德國站</span></p>
+   <dl class="figures">
+    <div><dt>中歐計劃</dt><dd><span class="unit">€</span>2.47</dd><dd>原包裝 €2.84</dd></div>
+    <div><dt>只存德國</dt><dd><span class="unit">€</span>2.73</dd><dd>原包裝 €3.10</dd></div>
+   </dl>
+   <p class="conclusion"><strong>標準信封</strong>　盒高從 2.90 降至 2.50 cm，兩種方案每盒各省 €0.37。</p>
+  </div>
+ </div></div>
+ <div class="seg" role="group" aria-label="選擇閱讀目的">
+  <button data-purpose="poster" aria-pressed="true">看結論</button><button data-purpose="desk" aria-pressed="false">核對費用</button>
+ </div>
+ <div class="explain">
+  <h2>視線要停在哪裡？</h2>
+  <div><p id="why">發表時，觀眾只需要記住一件事。把差額放在正中，旁邊的資訊都用來解釋這個數字。切到「核對費用」，看看同一份資料怎麼重新排列。</p>
+  <p class="source">觀察自 <a href="https://www.apple.com/os/ios/">iOS 發表頁</a>、<a href="https://www.apple.com/health/">Apple 健康</a> 和 <a href="https://developer.apple.com/videos/play/wwdc2022/110342/">Apple 的圖表設計示範</a>。</p></div>
+ </div>
+</section>
+
+<section class="wash" id="layout">
+ <div class="wrap">
+  <h2>視窗變了，標題還是 34 px。</h2>
+  <p class="deck">實測 Apple Podcasts 中國區網頁版。從窄窗到寬螢幕的三個取樣點，頁標題、段標題和單集名稱的字級一直保持 34、17、15 px。</p>
+  <figure class="measurements">
+   <figcaption>三個視窗中的內容起點 <small>等比例縮圖</small></figcaption>
+   <div class="screens">
+    <div style="--length:20.398%;--left:6.41%;--side:0%;--cover:36.92%" class="phone"><b>390</b><div><span></span><i></i><i></i><i></i></div><output>25 px</output></div>
+    <div style="--length:66.946%;--left:23.4375%;--side:20.3125%;--cover:13.4375%"><b>1280</b><div><span></span><i></i><i></i><i></i><i></i><i></i></div><output>300 px</output></div>
+    <div style="--length:100%;--left:15.6904%;--side:13.5983%;--cover:12.8312%"><b>1912</b><div><span></span><i></i><i></i><i></i><i></i><i></i><i></i></div><output>300 px</output></div>
+   </div>
+   <p class="caption">左側為視窗寬度，右側為標題距視窗左緣的距離。灰色代表側欄，藍色代表內容從哪裡開始。</p>
+  </figure>
+  <div class="explain">
+    <h3>讓同類資訊從同一處開始。</h3>
+    <div><p>節目靠封面辨識，單集靠標題選擇。桌面從 1280 加寬到 1912 px，第一張封面約從 172 增到 245 px，單集標題依然從 x = 408 px 起讀。窄窗則把側欄換成頂端選單。</p>
+    <p>放回我們的工作頁，盒高、數值、換算共用起筆線。更寬的畫面可以多放一組可比較的資訊。控制項仍要留在手邊。</p>
+    <p class="source">原頁 <a href="https://podcasts.apple.com/cn/charts">Apple Podcasts 排行榜</a>。此處記錄網頁 CSS 像素。<a href="https://developer.apple.com/design/human-interface-guidelines/layout">版面指引</a>說明了重排時要維持的功能。</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="glass" class="wrap">
+ <h2>玻璃上的字，要一眼看清。</h2>
+ <p class="deck">拖動下方滑桿，讓背景從顏色滑到密集的字。留意前景小字的邊緣，也看看什麼時候需要多遮住一點背景。</p>
+ <div class="sample">
+  <div class="scenery" aria-hidden="true"><div class="art"></div><div class="page"><span>試裝紀錄</span><strong>€2.47</strong><span>實重 380 g　 ·　 標準信封</span><strong>€2.73</strong></div></div>
+  <button class="lens" id="show" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v6M11 17h3M12 7v.4"/></svg>費用明細</button>
+ </div>
+ <div class="labcontrols">
+   <label class="range"><span>色彩</span><input type="range" min="0" max="100" value="36" aria-label="背景位置"><span>文字</span></label>
+   <div class="seg" role="group" aria-label="選擇材質"><button data-material="thin" aria-pressed="false">高透光</button><button data-material="normal" aria-pressed="true">保護對比</button><button data-material="flat" aria-pressed="false">實色</button></div>
+ </div>
+ <div class="explain">
+  <h3>光交代邊界，字負責可讀。</h3>
+  <div><p>Apple 將 Liquid Glass 放在導覽與操作層。一般材質會調整後方的光與細節。更通透的 Clear 主要留給照片、影片等背景，必要時要局部壓暗。文字表格可以直接留在純色底上。</p>
+  <p>WWDC26 進一步處理複雜背景的干擾，也加強 Mac 工具列的連貫性。我們在白底用短陰影勾出控件，讓反光停在邊緣，讀數和控制文字始終保持銳利。</p>
+  <p class="source">本例以 CSS 比較遮蔽程度，不模擬原生光學或 HDR。參照 <a href="https://developer.apple.com/design/human-interface-guidelines/materials">材質指引</a>、<a href="https://developer.apple.com/videos/play/wwdc2025/219/?time=631">Liquid Glass 材質選擇</a> 與 <a href="https://developer.apple.com/videos/play/wwdc2026/101/?time=304">WWDC26 發表會</a>。</p></div>
+ </div>
+</section>
+
+<section class="wash" id="target">
+ <div class="wrap">
+ <h2>滑鼠往下，會按到哪裡？</h2>
+ <p class="deck">換一種點按範圍。每條線都從一個參數中央向下，落在能開啟對照的地方才會變藍。你也可以直接點按底欄。</p>
+ <div class="test" id="hit" data-hit="wide">
+  <dl class="fields">
+    <div><dt>長度</dt><dd>30.7 <small>cm</small></dd></div>
+    <div><dt>寬度</dt><dd>16.3 <small>cm</small></dd></div>
+    <div><dt>盒高</dt><dd><span id="boxHeight">2.50</span> <small>cm</small></dd></div>
+    <div><dt>實重</dt><dd>380 <small>g</small></dd></div>
+  </dl>
+  <div class="paths" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="dock">
+   <div class="pressarea"><span class="base">原包裝 <small>2.90 cm</small></span><button id="compare" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12C7 2 17 2 23 12C17 22 7 22 1 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><span>對照一下</span></button></div>
+   <button class="more" aria-haspopup="dialog" aria-label="費用明細"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><path d="M11 11h1v6M11 17h3M12 7v.4"/></svg><span>費用明細</span></button>
+  </div>
+  <p class="caption" id="read" aria-live="polite">試裝　30.7 × 16.3 × 2.50 cm · 380 g　每盒 €2.47</p>
+ </div>
+ <div class="labcontrols">
+  <div class="seg" role="group" aria-label="對照命中範圍"><button data-zone="narrow" aria-pressed="false">只點文字</button><button data-zone="wide" aria-pressed="true">整區可按</button></div>
+  <output id="score" aria-live="polite"></output>
+ </div>
+ <div class="explain">
+  <h3>游標跟手，高亮跟著目標。</h3>
+  <div><p>早期 iPad 的指標有吸附與磁性。iPadOS 26 改用一比一追蹤，高亮在控件之間移動。加大按鈕的有效面積，和改變游標的移動方式，是兩個可以分開決定的問題。</p>
+  <p>這裡把原包裝文字與留白交給同一顆對照按鈕，保留明細的獨立邊界。數字由當前畫面逐點檢查，只表示幾何命中，不代表操作速度或真人成功率。點按可固定原包裝，再按一次或 Esc 返回。</p>
+  <p class="source">對照 <a href="https://developer.apple.com/videos/play/wwdc2020/10640/">WWDC20 指標設計</a> 與 <a href="https://developer.apple.com/videos/play/wwdc2025/208/?time=520">WWDC25 指標示範</a>。<a href="https://developer.apple.com/design/human-interface-guidelines/accessibility">輔助使用指引</a>也區分不同平台的尺寸和間隔。</p></div>
+ </div>
+ </div>
+</section>
+
+<section class="wrap" id="motion">
+ <h2>手改了主意，畫面跟得上嗎？</h2>
+ <p class="deck" id="motionIntro">按住選取區左右拖動，鬆手後立刻反向點按。位置相同，接手的速度不同。試試快速來回，再試一次慢慢放開。</p>
+ <div class="motionstage">
+  <div class="lozenge">
+    <div id="thumb"></div>
+    <button class="stop" aria-pressed="true">原包裝</button><button class="stop" aria-pressed="false">試裝</button>
+  </div>
+  <p id="cost" aria-live="polite">2.90 cm　·　每盒 €2.84</p>
+ </div>
+ <div class="labcontrols">
+  <div role="group" aria-label="動作銜接" class="seg" id="switchSpeed"><button data-mode="restart" aria-pressed="false">速度歸零</button><button data-mode="carry" aria-pressed="true">承接速度</button></div>
+  <label class="reduce"><input id="reduce" type="checkbox">減少動態效果</label>
+ </div>
+ <div class="still" hidden>
+  <h3>逐格看鬆手後的第一段路</h3>
+  <p class="caption">兩次從同一點鬆手，圓點從左到右代表 0、60、120、240 毫秒時的位置。在第 60 毫秒，承接速度的圓點已走完剩餘路程的 43%，速度歸零的走了 23%。</p>
+  <div>速度歸零 <div class="trace"></div></div>
+  <div>承接速度 <div class="trace"></div></div>
+ </div>
+ <div class="explain">
+  <h3>順手，要經得起打斷。</h3>
+  <div><p>手還在移動時，下一段動作可以從此刻的位置和速度繼續。這份試驗用同一個彈簧模型，只改接手的初速。鬆手時立即交代結果，動畫仍在移動也能再選。</p>
+  <p>反覆輸入時，保留游標和焦點更重要。減少動態效果後，選中狀態和金額仍要完整可讀。按 Tab 鍵移到選項，也能用左右鍵切換。</p>
+  <p class="source">依據 <a href="https://developer.apple.com/videos/play/wwdc2023/10158/?time=96">Animate with springs</a> 和 <a href="https://developer.apple.com/design/human-interface-guidelines/motion">動效指引</a>。演示使用自訂參數。</p></div>
+ </div>
+</section>
+<footer class="wash">
+ <div class="wrap">
+ <h2>什麼值得成為我們的習慣？</h2>
+ <p class="deck">讓讀數的位置穩定，讓手能接著做下一步，讓人隨時能改變主意。把巧思留給最有價值的那個動作。</p>
+ <p>研究參照　<a href="https://developer.apple.com/videos/play/wwdc2026/250/">Apple 的設計原則</a>　<a href="https://developer.apple.com/videos/play/wwdc2026/251/">品牌識別</a>　<a href="https://developer.apple.com/videos/play/wwdc2025/356/?time=126">幾何與結構</a></p>
+ <p class="caption">2026 年 12 月　·　獨立設計研究　·　PROVISIONAL</p>
+ <p class="caption">數字來自 FBA 定稿的德國站離線樣例。包裝圖為構圖示意。兩個已知狀態之間的差額不能推算其他盒高的費用。所有試驗獨立於原產品，並非 Apple 製作或認可。</p>
+ </div>
+</footer>
+</main>
+<dialog aria-labelledby="sheetTitle">
+ <h2 id="sheetTitle">費用明細</h2>
+ <div id="summary"></div>
+ <form method="dialog"><button autofocus>完成</button></form>
+</dialog>
+<script>
+const $ = s => document.querySelector(s)
+const $$ = s => Array.from(document.querySelectorAll(s))
+function exclusive(key, handler) {
+  const buttons = $$('[data-' + key + ']')
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      for (const other of buttons) other.setAttribute('aria-pressed',String(other===btn))
+      handler(btn.dataset[key])
+    })
+  }
+}
+exclusive('purpose', value => {
+  const pitch=value==='poster'
+  $('#poster').setAttribute('aria-hidden',String(!pitch))
+  $('#desk').setAttribute('aria-hidden',String(pitch))
+  $('#why').textContent=pitch
+    ? '發表時，觀眾只需要記住一件事。把差額放在正中，旁邊的資訊都用來解釋這個數字。切到「核對費用」，看看同一份資料怎麼重新排列。'
+    : '核對時，兩個方案同等重要。各自的名稱、金額和原價從同一條線開始，跨欄的數字保持同一基線。Apple 健康也會先說出趨勢，再用讀數支撐判斷。'
+})
+const sample=$('.sample')
+exclusive('material', v=> sample.dataset.material=v)
+$('.range input').oninput = e => sample.style.setProperty('--pan',e.target.value)
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)')
+const lens=$('.lens')
+lens.onpointermove=e=>{
+  if(motionPreference.matches||e.pointerType==='touch')return
+  const rect=lens.getBoundingClientRect()
+  lens.style.setProperty('--x',(e.clientX-rect.left)*100/rect.width+'%')
+}
+lens.onpointerleave=()=>lens.style.removeProperty('--x')
+const dialog=$('dialog')
+function detail(original){
+  $('#sheetTitle').textContent=(original?'原包裝':'試裝')+' · 每盒費用'
+  const lines = original ? ['30.7 × 16.3 × 2.90 cm · 380 g','中歐計劃　€2.78 + €0.06 = €2.84','只存德國　€3.04 + €0.06 = €3.10']
+                        : ['30.7 × 16.3 × 2.50 cm · 380 g','中歐計劃　€2.42 + €0.05 = €2.47','只存德國　€2.68 + €0.05 = €2.73']
+  $('#summary').replaceChildren(...lines.map(s=>{const p=document.createElement('p');p.textContent=s;return p}))
+  dialog.showModal()
+}
+lens.onclick=()=>detail(false)
+const comparator=$('#compare')
+let original=false
+function showOriginal(value){
+  original=value
+  comparator.setAttribute('aria-pressed',String(value))
+  $('#compare span').textContent=value?'回到試裝':'對照一下'
+  $('#boxHeight').textContent=value?'2.90':'2.50'
+  $('#read').textContent=value?'原包裝　30.7 × 16.3 × 2.90 cm · 380 g　每盒 €2.84':'試裝　30.7 × 16.3 × 2.50 cm · 380 g　每盒 €2.47'
+  probe()
+}
+comparator.onclick=()=>showOriginal(!original)
+$('.more').onclick=()=>detail(original)
+document.addEventListener('keydown',e=>{
+ if(!dialog.open&&e.key==='Escape'&&original)showOriginal(false)
+})
+const probes=$$('.paths i')
+function probe(){
+  const box=comparator.getBoundingClientRect()
+  const y=box.top+box.height/2
+  if(y<=$('header').offsetHeight||y>=innerHeight||dialog.open)return
+  let count=0
+  probes.forEach(el=>{
+    const r=el.getBoundingClientRect()
+    const hit=document.elementFromPoint(r.left+r.width/2,y)?.closest('button')===comparator
+    el.classList.toggle('hit',hit)
+    if(hit)count++
+  })
+  const text=count+' / '+probes.length+' 個落點可以直接對照'
+  if($('#score').textContent!==text)$('#score').textContent=text
+}
+exclusive('zone',v=>{$('#hit').dataset.hit=v;probe()})
+dialog.addEventListener('close',probe)
+const nav=$$('nav a').map(a=>[a,$(a.hash)])
+let pending=false
+function sync(){
+  pending=false
+  probe()
+  const line=$('header').offsetHeight+innerHeight*.24
+  let current=nav[0][0]
+  for(const [a,section] of nav) if(section.getBoundingClientRect().top<=line)current=a
+  for(const [a] of nav) {
+    if(a===current)a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  }
+}
+function schedule(){if(!pending){requestAnimationFrame(sync);pending=true}}
+addEventListener('scroll',schedule,{passive:true})
+addEventListener('resize',schedule)
+document.fonts.ready.then(schedule)
+sync()
+
+// The two modes use the same critically damped spring with different release velocity.
+const track=$('.lozenge'),knob=$('#thumb'),stops=$$('.stop')
+const reduce=$('#reduce')
+let at=0, target=0, velocity=0, drag=null, mode='carry', frame=0, last=0
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v))
+const draw=()=>{knob.style.transform='translateX('+(100*at)+'%)'}
+function rest(){
+  cancelAnimationFrame(frame)
+  at=target
+  velocity=0
+  draw()
+}
+function spring(x,v,destination,dt) {
+  const omega=15
+  const offset=x-destination
+  const k=v+omega*offset
+  const decay=Math.exp(-omega*dt)
+  return [clamp(destination+(offset+k*dt)*decay,-.013,1.013),(v-k*omega*dt)*decay]
+}
+function tick(t){
+  const dt=clamp((t-last)/1000,0,.12)
+  last=t
+  const next=spring(at,velocity,target,dt)
+  at=next[0]
+  velocity=next[1]
+  if (Math.abs(at-target)<.0006 && Math.abs(velocity)<.015) rest()
+  else {draw();frame=requestAnimationFrame(tick)}
+}
+function settle(v){
+  cancelAnimationFrame(frame)
+  target=v
+  stops.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===v)))
+  $('#cost').textContent=v?'2.50 cm　·　每盒 €2.47':'2.90 cm　·　每盒 €2.84'
+  if(reduce.checked){rest();return}
+  velocity=mode==='carry'?clamp(velocity,-6,6):0
+  last=performance.now()
+  frame=requestAnimationFrame(tick)
+}
+track.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  const rect=track.getBoundingClientRect()
+  cancelAnimationFrame(frame)
+  drag={id:e.pointerId,x:e.clientX,at,t:e.timeStamp,side:e.clientX>=rect.left+rect.width/2?1:0,width:knob.offsetWidth,moved:false}
+  track.setPointerCapture(e.pointerId)
+}
+track.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const dx=e.clientX-drag.x
+  if(!drag.moved&&Math.abs(dx)<4)return
+  drag.moved=true
+  const next=clamp(drag.at+dx/drag.width)
+  const dt=Math.max(3,e.timeStamp-drag.t)
+  velocity=.34*velocity+.66*(next-at)*1000/dt
+  drag.t=e.timeStamp
+  at=next
+  draw()
+}
+track.onpointerup=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  if(e.timeStamp-drag.t>90) velocity=0
+  const v=drag.moved ? Number(at>=.5) : drag.side
+  drag=null
+  settle(v)
+}
+track.onlostpointercapture=track.onpointercancel=e=>{
+  if(drag&&drag.id===e.pointerId){drag=null;settle(target)}
+}
+stops.forEach((btn,i)=>{
+ btn.onclick=e=>{if(e.detail===0)settle(i)}
+ btn.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+   e.preventDefault()
+   const to=Number(e.key==='ArrowRight')
+   stops[to].focus({preventScroll:true})
+   settle(to)
+ }
+})
+exclusive('mode',v=>{mode=v;rest()})
+$$('.trace').forEach((row,i)=>{
+  for(const time of [0,60,120,240]){
+    const mark=document.createElement('span')
+    const [x]=spring(.52,i===0?0:4,1,time/1000)
+    mark.style.left=((x-.52)/.48*100)+'%'
+    mark.title=time+' ms'
+    row.append(mark)
+  }
+})
+const gestureText=$('#motionIntro').textContent
+function reduceMotion(){
+  rest()
+  $('.still').hidden=!reduce.checked
+  $('#switchSpeed').hidden=reduce.checked
+  $('#motionIntro').textContent=reduce.checked?'已減少動態效果。點選兩種包裝，讀數立刻切換。下方的逐格圖保留了鬆手那一刻的差別。':gestureText
+}
+function systemMotion(){
+  reduce.checked=reduce.disabled=motionPreference.matches
+  reduceMotion()
+}
+reduce.onchange=reduceMotion
+motionPreference.addEventListener('change',systemMotion)
+systemMotion()
+</script></body></html>

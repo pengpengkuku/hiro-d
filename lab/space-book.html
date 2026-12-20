@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>白瓷展・兩次停頓 ｜ HIRO D</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #fbfaf6;
+      color: #080808;
+      font:
+        17px/1.75 system-ui,
+        "Microsoft JhengHei",
+        sans-serif;
+    }
+    main {
+      width: min(90%, 1060px);
+      margin: 0 auto;
+      padding-block: clamp(22px, 5vh, 58px);
+    }
+    header,
+    footer,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header {
+      font-size: 14px;
+      letter-spacing: 0.045em;
+      color: #46474b;
+    }
+    header b {
+      font-size: 18px;
+      color: #000;
+      letter-spacing: 0.07em;
+    }
+    h1 {
+      margin: 0;
+      font-size: inherit;
+      font-weight: 500;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-block: clamp(52px, 12vh, 116px) 10px;
+      position: relative;
+    }
+    section::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 50%;
+      border-left: 1px solid #1515151f;
+    }
+    article {
+      width: min(87%, 344px);
+      margin: 0 auto auto;
+      display: grid;
+      padding-block: 14px;
+      position: relative;
+    }
+    h2,
+    p {
+      margin: 0;
+    }
+    h2 {
+      font-size: 1.32em;
+      line-height: 1.35;
+      font-weight: 650;
+    }
+    p {
+      margin-top: var(--gap);
+    }
+    h2 + p + h2 {
+      margin-top: var(--middle);
+    }
+
+    output {
+      color: #002fa7;
+      font: 14px/24px system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    article output {
+      position: absolute;
+      inset: 17px 0 auto auto;
+    }
+    main:not(.reveal) article output,
+    [hidden],
+    main.solo article:not(.grouped),
+    main.solo section::after,
+    main.solo #swap,
+    main:not(.solo) #restore,
+    main.solo h1 {
+      display: none;
+    }
+    main.solo section {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      letter-spacing: normal;
+    }
+    input {
+      width: clamp(84px, 18vw, 190px);
+      accent-color: #002fa7;
+      height: 30px;
+      margin: 0;
+      cursor: pointer;
+    }
+    label output {
+      width: 5ch;
+      text-align: right;
+      white-space: nowrap;
+    }
+    footer {
+      border-top: 1px solid #1515151f;
+      padding-top: 10px;
+      color: #444;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    nav {
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: none;
+      border: 0;
+      min-height: 44px;
+      color: #002fa7;
+      font: inherit;
+      cursor: pointer;
+      padding: 0 12px;
+      border-radius: 7px;
+    }
+    button:hover,
+    button[aria-pressed="true"] {
+      background: #002fa70b;
+    }
+    button:focus-visible {
+      outline: 2px solid #002fa7;
+      outline-offset: 2px;
+    }
+    @media (max-width: 760px) {
+      main {
+        width: 94%;
+      }
+      article {
+        width: 92%;
+      }
+      body {
+        font-size: 16px;
+      }
+    }
+    @media (max-width: 630px) {
+      section {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        margin: 28px 0 20px;
+      }
+      section::after {
+        display: none;
+      }
+      main {
+        width: 89%;
+        padding-block: 18px;
+      }
+      header {
+        font-size: 12px;
+        flex-wrap: wrap;
+        min-height: 30px;
+      }
+      header b {
+        font-size: 15px;
+      }
+      article {
+        width: 100%;
+        padding: 0;
+      }
+      article output {
+        top: 2px;
+      }
+      footer span {
+        display: none;
+      }
+      nav {
+        width: 100%;
+      }
+      button {
+        padding: 0 6px;
+      }
+    }
+  </style>
+  <main class="solo reveal">
+    <header>
+      <b>HIRO D</b>
+      <h1>空間研究　02　／　白瓷展</h1>
+      <label
+        >組間距<input type="range" min="16" max="64" value="26" step="2" id="middle" /><output
+          for="middle"
+          >26 px</output
+        ></label
+      >
+    </header>
+    <section aria-label="單獨調整組間距">
+      <article>
+        <h2>碗口</h2>
+        <p>細白的線繞到背面，漸漸融進光裡。</p>
+        <h2>圈足</h2>
+        <p>碗底一小片深灰，托住了整只碗。</p>
+        <output></output>
+      </article>
+    </section>
+    <footer>
+      <span>兩次停頓</span>
+      <nav>
+        <button id="swap">交換位置</button><button id="reveal" aria-pressed="true">隱藏間距</button
+        ><button id="restore">復原組距</button><button id="tune">返回比較</button>
+      </nav>
+    </footer>
+  </main>
+  <script>
+    const main = document.querySelector("main"),
+      first = document.querySelector("article");
+    first.after(first.cloneNode(true));
+    const samples = document.querySelectorAll("article");
+    const gaps = [24, 10];
+    const middle = document.querySelector("#middle");
+    function draw() {
+      samples.forEach((column, index) => {
+        const gap = gaps[index];
+        const groupGap = gap === 10 ? Number(middle.value) : 24;
+        column.classList.toggle("grouped", gap === 10);
+        column.style.setProperty("--gap", gap + "px");
+        column.style.setProperty("--middle", groupGap + "px");
+        column.querySelector("output").textContent =
+          [gap, groupGap, gap].join(" · ") + " px　共 " + (gap * 2 + groupGap) + " px";
+      });
+      document.querySelector("label output").value = middle.value + " px";
+    }
+    middle.oninput = draw;
+    document.querySelector("#restore").onclick = () => {
+      middle.value = middle.defaultValue;
+      draw();
+    };
+    document.querySelector("#tune").onclick = (event) => {
+      const solo = main.classList.toggle("solo");
+      document.querySelector("label").hidden = !solo;
+      document
+        .querySelector("section")
+        .setAttribute("aria-label", solo ? "單獨調整組間距" : "同一段文字的兩種間距");
+      event.currentTarget.textContent = solo ? "返回比較" : "調整組距";
+      if (solo) middle.focus({ preventScroll: true });
+    };
+    document.getElementById("swap").onclick = () => {
+      gaps.reverse();
+      draw();
+    };
+    document.getElementById("reveal").onclick = (event) => {
+      const visible = main.classList.toggle("reveal");
+      event.currentTarget.setAttribute("aria-pressed", String(visible));
+      event.currentTarget.textContent = visible ? "隱藏間距" : "顯示間距";
+    };
+    draw();
+  </script>
+</html>

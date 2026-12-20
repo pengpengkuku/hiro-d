@@ -1,0 +1,64 @@
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 1352px; padding: 0 clamp(20px, 6vw, 84px); color: #171920; font: 16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-variant-numeric: tabular-nums }
+header, footer, nav, .identity, .trial, .examples, .readout, form { display:flex; align-items:center }
+header, footer, .readout, form { justify-content:space-between }
+header { padding: 20px 0; border-bottom:1px solid #e5e7ec }
+.identity { gap: 9px; font-size: 21px; font-weight: 680; letter-spacing:-.045em }
+nav { gap: clamp(14px,2vw,32px) }
+a,button { color:#002fa7; font:inherit; cursor:pointer; text-decoration:none }
+a { display:inline-flex; min-height:44px; align-items:center; font-weight:550 }
+nav a { color:inherit; font-size:14px }
+a:hover { color:#002fa7; text-decoration:underline; text-underline-offset:5px }
+button { border:0; background:none }
+:focus-visible { outline:3px solid #002fa7; outline-offset:3px }
+.hero,.block { display:grid; grid-template-columns: 36% minmax(0,1fr); gap:4%; align-items:center; padding: clamp(40px,5vw,76px) 0 }
+.hero img { display:block; width:100%; height:auto; aspect-ratio:1.67; object-fit:cover; object-position:68% center; border-radius:22px }
+.kicker { color:#002fa7; font-size:13px; font-weight:660; letter-spacing:.12em }
+h1,h2,p { margin:0 }
+h1 { margin:.24em 0 .27em; font-size:clamp(44px,5.4vw,80px); letter-spacing:-.055em; line-height:1.18; font-weight:690 }
+h2 { line-height:1.25; font-size:clamp(25px,2.15vw,34px); letter-spacing:-.035em; margin-bottom:.45em }
+p,.muted,.measure,footer,.readout { color:#585e69 }
+.intro p { font-size:clamp(16px,1.26vw,19px); line-height:1.72; margin-bottom:1.6em }
+.block,footer { border-top:1px solid #e3e6ec }
+.block { align-items:start; padding:clamp(38px,4vw,62px) 0; scroll-margin:12px }
+.trial,.examples,.readout { gap:16px; flex-wrap:wrap }
+.trial { gap:clamp(30px,5vw,76px) }
+.trial [role="status"] { min-inline-size:min(14em,100%) }
+.lab,.source { min-width:0 }
+.money { font:600 clamp(52px,5vw,78px)/1.16 "Segoe UI",system-ui,sans-serif; font-variant-numeric:tabular-nums; letter-spacing:-.055em; margin:3px 0 7px }
+.money small { font-size:.62em; margin-right:.12em; font-weight:500 }
+.measure,.readout,footer { font-size:14px }
+.control { display:inline-flex; padding:3px; background:#eff1f5; border-radius:14px; gap:2px }
+.control button { padding:0 18px; height:40px; border-radius:11px; color:inherit; font-size:15px }
+.control button[aria-pressed=true] { color:#002fa7; background:white; font-weight:600; box-shadow:0 1px 5px #141a3021 }
+.stage { display:grid; grid-template-columns:minmax(0,1fr); place-items:center; padding:48px 0; font-size:clamp(28px,3vw,42px) }
+#large[data-look=plain] { background-image:none; box-shadow:none }
+#large[data-look=plain]::before,#large[data-look=plain]::after { display:none }
+#large[data-look=middle] { --hd-beam:50% }
+.examples { margin-top:24px; padding-top:26px; border-top:1px solid #e3e6ec }
+.source a { margin-right:20px }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.7 Consolas,monospace; background:#f6f7f9; border-radius:12px; padding:1.2em }
+.source p { font-size:14px }
+footer { padding:24px 0 }
+dialog { border:0; padding:0; border-radius:16px; max-width:94vw; max-height:94dvh }
+dialog img { display:block; width:100%; max-height:78dvh; object-fit:contain }
+dialog::backdrop { background:#0a142b99 }
+form { padding:6px 12px; font-weight:600 }
+form button { padding:10px 16px }
+@media(max-width:760px){
+  header { padding:10px 0 }
+  .hero,.block { display:flex; flex-direction:column; align-items:stretch; gap:24px; padding:31px 0 }
+  .hero img { order:-1; aspect-ratio:1.84; border-radius:16px }
+  h1 { font-size:42px }
+  .intro p { margin-bottom:18px }
+  .trial { gap:22px }
+  .control button { min-height:44px }
+  .stage { padding:38px 0 }
+  .source a { margin-right:14px; font-size:15px }
+}
+@media(max-width:370px){
+  .identity { font-size:17px; gap:4px }
+  nav { gap:9px }
+  .control button { padding:0 12px }
+}
+@media(forced-colors:active){.control button[aria-pressed=true]{outline:2px solid Highlight}}

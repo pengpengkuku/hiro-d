@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>银色键盘补货建议 · 仓储周报</title>
+  <link rel="stylesheet" href="../packages/sapphire/sapphire.css">
+</head>
+<body>
+  <main>
+    <p>仓储周报　／　第 12 期　·　合成数据</p>
+    <h1>银色键盘补货建议</h1>
+    <p>建议本周补货 <strong>120 台</strong>，备足未来三周的用量。</p>
+    <p>仓库有 240 台可用库存，近四周平均每周售出 120 台。按这个速度，现货还能卖两周，目前没有在途补货。</p>
+    <button type="button" class="hd-sapphire" id="save" aria-label="收藏报告" aria-pressed="false" aria-describedby="feedback" disabled>
+      <span class="hd-labels"><span>收藏报告</span><span>已收藏</span></span>
+    </button>
+    <p id="feedback" role="status">正在读取本机收藏记录…</p>
+  </main>
+  <script>
+    const key = 'hiro-d:favorite:warehouse-12-silver-keyboard';
+    const button = document.getElementById('save');
+    const feedback = document.getElementById('feedback');
+
+    function refresh() {
+      try {
+        const saved = localStorage.getItem(key) === '1';
+        button.setAttribute('aria-pressed', String(saved));
+        button.disabled = false;
+        feedback.textContent = saved
+          ? '已保存在本机浏览器中。再次点击可取消收藏。'
+          : '收藏记录仅保存在本机浏览器中。';
+      } catch {
+        button.disabled = true;
+        feedback.textContent = '浏览器无法读取本机收藏记录。请允许本地存储后刷新页面。';
+      }
+    }
+
+    button.addEventListener('click', () => {
+      try {
+        if (button.getAttribute('aria-pressed') === 'true') {
+          localStorage.removeItem(key);
+        } else {
+          localStorage.setItem(key, '1');
+        }
+        refresh();
+      } catch {
+        feedback.textContent = '未能更新收藏记录。请检查本地存储权限和剩余空间后重试。';
+      }
+    });
+    window.addEventListener('storage', refresh);
+    window.addEventListener('pageshow', refresh);
+    refresh();
+  </script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同一筆配送費的三種排版</title><style>body{margin:24px auto;max-width:960px;font-family:system-ui,sans-serif}section{margin-block:32px}section:before{content:attr(data-variant);display:block;padding:1em;color:#002fa7;font-weight:600}</style><body>
+<div id="fee-typography" class="viz-carousel" aria-label="同一筆配送費的三種排版" data-previous-label="上一版" data-next-label="下一版">
+  <section data-variant="先看節省" aria-label="先看節省">
+    <article class="ft-sheet ft-save" lang="zh-Hant">
+      <div class="ft-focus">
+        <h2 class="ft-result"><span class="ft-verb"><span class="ft-unit">每盒</span>省</span> <span class="ft-number"><small>€</small><span data-money="37">0.37</span></span></h2>
+        <p class="ft-note">盒高減少 <b>4 mm</b>，兩個方案皆適用。</p>
+      </div>
+      <div class="ft-fares" aria-label="兩個方案的費用變化">
+        <div><strong>中歐計劃</strong><span class="ft-before" data-rate="284">€2.84</span><span class="ft-arrow" aria-label="降至">→</span><b data-rate="247">€2.47</b></div>
+        <div><strong>只存德國</strong><span class="ft-before" data-rate="310">€3.10</span><span class="ft-arrow" aria-label="降至">→</span><b data-rate="273">€2.73</b></div>
+      </div>
+    </article>
+  </section>
+  <section data-variant="雙欄看費用" aria-label="雙欄看費用">
+    <article class="ft-sheet ft-pair" lang="zh-Hant">
+      <div class="ft-focus">
+        <p class="ft-label ft-scope">試裝後<span class="ft-unit">每盒</span>配送費</p>
+        <div class="ft-columns">
+          <div><h2>中歐計劃</h2><p class="ft-number"><small>€</small><span data-money="247">2.47</span></p><p class="ft-old">原包裝 <span data-rate="284">€2.84</span></p></div>
+          <div><h2>只存德國</h2><p class="ft-number"><small>€</small><span data-money="273">2.73</span></p><p class="ft-old">原包裝 <span data-rate="310">€3.10</span></p></div>
+        </div>
+      </div>
+      <p class="ft-note ft-ending">盒高減少 <b>4 mm</b>，<span class="ft-sum">每個方案<span class="ft-verb"><span class="ft-unit">每盒</span>省</span> <span class="ft-saving"><span><b data-rate="37">€0.37</b>。</span></span></span></p>
+    </article>
+  </section>
+  <section data-variant="逐項核對" aria-label="逐項核對">
+    <article class="ft-sheet ft-list" lang="zh-Hant">
+      <div class="ft-focus">
+        <table aria-label="包裝前後的規格與費用">
+          <thead><tr><th scope="col">核對項目</th><th scope="col">原包裝</th><th scope="col">試裝</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">盒高</th><td>2.90 <small>cm</small></td><td>2.50 <small>cm</small></td></tr>
+            <tr><th scope="row">實重</th><td>380 <small>g</small></td><td>380 <small>g</small></td></tr>
+            <tr class="ft-fee"><th scope="row">中歐計劃</th><td data-rate="284">€2.84</td><td data-rate="247">€2.47</td></tr>
+            <tr class="ft-fee"><th scope="row">只存德國</th><td data-rate="310">€3.10</td><td data-rate="273">€2.73</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ft-note ft-ending">盒高減少 <b>4 mm</b>，<span class="ft-sum">每個方案<span class="ft-verb"><span class="ft-unit">每盒</span>省</span> <span class="ft-saving"><span><b data-rate="37">€0.37</b>。</span></span></span></p>
+    </article>
+  </section>
+</div>
+<template id="type-identity">
+  <div class="ft-heading">
+    <div class="ft-context">FBA 配送費<span aria-hidden="true">·</span>德國站<span aria-hidden="true">·</span>試算樣例</div>
+    <h1>SAMPLE 有線鍵盤</h1>
+    <div class="ft-meta"><span class="ft-id">DEMO000001</span><span class="ft-price"><small>售價</small> €25.00 <small>EUR</small></span><span class="ft-spec"><i aria-hidden="true"></i>銀色<span>德語佈局</span></span></div>
+    <div class="ft-choice" role="group" aria-label="費用顯示數量">
+      <button type="button" class="cursor-interaction" data-count="1" aria-pressed="true">每盒</button>
+      <button type="button" class="cursor-interaction" data-count="1000" aria-pressed="false">1,000 盒</button>
+    </div>
+  </div>
+  <span class="ft-live sr-only" role="status"></span>
+</template>
+<style>
+#fee-typography{container-type:inline-size;--ft-gap:1;--ft-figure:600;--ft-zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei UI";--ft-face:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",var(--ft-zh),system-ui,sans-serif}
+#fee-typography .ft-sheet{--ft-muted:#5c606b;--ft-hair:#e3e6ec;--ft-action:#002fa7;--ft-space:calc(clamp(22px,4.8cqi,38px)*var(--ft-gap));--ft-in:calc(8px*var(--ft-gap));--ft-height:clamp(435px,68cqi,494px);box-sizing:border-box;min-height:var(--ft-height);padding:clamp(20px,4.5cqi,36px) clamp(18px,5.2cqi,42px);font:400 16px/1.5 var(--ft-face);font-variant-numeric:tabular-nums lining-nums;color:#1d1d1f;background:#fff;color-scheme:light;text-align:left}
+#fee-typography .ft-sheet :is(h1,h2,p){margin:0;font:inherit}
+#fee-typography .ft-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px}
+#fee-typography .ft-context{display:flex;align-items:baseline;gap:8px;color:var(--ft-muted);font-size:14px;line-height:20px;font-weight:450;grid-column:1/-1}
+#fee-typography .ft-sheet h1{font-size:clamp(22px,4.15cqi,30px);line-height:1.25;font-weight:660;margin-top:calc(12px*var(--ft-gap));letter-spacing:0;text-wrap:balance}
+#fee-typography .ft-meta{grid-column:1;display:flex;gap:5px 14px;align-items:baseline;flex-wrap:wrap;margin-top:var(--ft-in);font-size:15px;line-height:22px}
+#fee-typography .ft-id{font:600 14px/1.5 "Cascadia Mono",Consolas,ui-monospace,monospace;user-select:all;letter-spacing:.01em}
+#fee-typography .ft-price{font-weight:620;white-space:nowrap;font-size:17px}
+#fee-typography .ft-price small{font-size:14px;font-weight:450;color:var(--ft-muted)}
+#fee-typography .ft-spec{color:var(--ft-muted);white-space:nowrap;display:inline-flex;align-items:center}
+#fee-typography .ft-spec i{flex:none;width:13px;height:13px;background:#c0c0c0;border-radius:50%;margin-right:6px}
+#fee-typography .ft-spec span{margin-left:12px}
+#fee-typography .ft-choice{grid-row:2/4;grid-column:2;display:flex;align-items:center;gap:3px;border-radius:36px;padding:3px;background:#f2f3f6}
+#fee-typography .ft-choice button{font:600 14px/20px var(--ft-face);border-radius:40px;padding:8px 14px;border:none;white-space:nowrap;color:#3a3e47;background:none}
+#fee-typography .ft-choice button[aria-pressed=true]{background:white;color:var(--ft-action);box-shadow:0 0 0 .6px #0e193315,0 2px 5px #16274b18}
+#fee-typography .ft-choice button:hover{color:var(--ft-action)}
+#fee-typography .ft-focus{margin-top:var(--ft-space)}
+#fee-typography .ft-result{display:flex;gap:clamp(10px,2.3cqi,18px);align-items:baseline;flex-wrap:wrap}
+#fee-typography .ft-verb{white-space:nowrap}
+#fee-typography .ft-result .ft-verb{font-size:clamp(21px,4.3cqi,32px);font-weight:620;letter-spacing:0}
+#fee-typography .ft-sheet .ft-number{display:inline-flex;align-items:baseline;font-size:clamp(40px,13.9cqi,100px);font-weight:var(--ft-figure);letter-spacing:-.037em;line-height:1.1;white-space:nowrap}
+#fee-typography .ft-number small{font-size:.59em;font-weight:480;letter-spacing:-.03em;margin-right:.085em}
+#fee-typography .ft-sheet .ft-note{font-size:clamp(15px,2.4cqi,18px);line-height:1.55;color:#444750;margin-top:calc(12px*var(--ft-gap));text-wrap:pretty}
+#fee-typography .ft-note b{font-weight:620;color:#1d1d1f;white-space:nowrap}
+#fee-typography .ft-sheet .ft-ending,#fee-typography .ft-fares{margin-top:var(--ft-space);border-top:1px solid var(--ft-hair);padding-top:calc(18px*var(--ft-gap))}
+#fee-typography .ft-fares{display:grid;gap:calc(12px*var(--ft-gap))}
+#fee-typography .ft-fares>div{display:grid;align-items:baseline;grid-template-columns:1fr auto auto auto;gap:clamp(8px,2cqi,16px)}
+#fee-typography .ft-fares strong{font-weight:535;font-size:clamp(15px,2.4cqi,18px)}
+#fee-typography .ft-before,#fee-typography .ft-arrow{color:var(--ft-muted);white-space:nowrap}
+#fee-typography .ft-fares b{font-size:clamp(20px,3.3cqi,25px);line-height:1.25;letter-spacing:-.014em;font-weight:var(--ft-figure);text-align:right}
+#fee-typography .ft-sheet .ft-label,#fee-typography .ft-sheet .ft-old{color:var(--ft-muted);font-size:clamp(14px,2.1cqi,16px)}
+#fee-typography .ft-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:calc(16px*var(--ft-gap))}
+#fee-typography .ft-sheet .ft-columns h2{font-size:clamp(17px,3.15cqi,23px);font-weight:620;line-height:1.35}
+#fee-typography .ft-old span{white-space:nowrap}
+#fee-typography .ft-list table{width:100%;border-collapse:collapse;line-height:1.35}
+#fee-typography .ft-list :is(th,td){padding:calc(9px*var(--ft-gap)) 0;border:0;text-align:right;font-weight:450;white-space:nowrap}
+#fee-typography .ft-list th:first-child{text-align:left}
+#fee-typography .ft-list thead th{font-size:14px;color:var(--ft-muted);padding-top:0;padding-bottom:12px;border-bottom:1px solid var(--ft-hair)}
+#fee-typography .ft-list tbody td{font-size:18px}
+#fee-typography .ft-list small{font-size:14px}
+#fee-typography .ft-list .ft-fee td{font-size:clamp(17px,3.25cqi,24px);letter-spacing:-.01em}
+#fee-typography .ft-list .ft-fee td:last-child{font-weight:var(--ft-figure)}
+#fee-typography .ft-list .ft-ending{margin-top:calc(10px*var(--ft-gap))}
+@container(max-width:600px){
+ #fee-typography .ft-sheet{--ft-height:486px}
+ #fee-typography .ft-heading{display:block}
+ #fee-typography .ft-choice{width:fit-content;margin-top:calc(16px*var(--ft-gap))}
+ #fee-typography .ft-sheet h1{margin-top:8px}
+ #fee-typography .ft-columns{column-gap:10px}
+ #fee-typography .ft-meta{gap:4px 11px}
+}
+@container(max-width:400px){
+ #fee-typography .ft-sheet{--ft-height:496px}
+ #fee-typography .ft-spec{width:100%}
+ #fee-typography .ft-fares{font-size:14px}
+ #fee-typography .ft-fares>div{gap:6px}
+ #fee-typography .ft-fares b{font-size:18px}
+ #fee-typography .ft-list tbody th{font-size:14px}
+ #fee-typography .ft-list tbody td{font-size:16px}
+}
+#fee-typography .ft-sheet{max-width:810px;margin-inline:auto}
+#fee-typography .ft-save .ft-focus{text-align:center}
+#fee-typography .ft-result{justify-content:center;gap:clamp(9px,1.95cqi,16px)}
+#fee-typography .ft-save .ft-note{margin-top:calc(10px*var(--ft-gap))}
+#fee-typography .ft-fares{grid-template-columns:1fr 1fr;gap:clamp(14px,3cqi,24px);padding-top:calc(22px*var(--ft-gap))}
+#fee-typography .ft-fares>div{grid-template-columns:repeat(3,auto);justify-content:center;align-items:baseline;row-gap:calc(6px*var(--ft-gap));column-gap:clamp(8px,1.65cqi,14px)}
+#fee-typography .ft-fares strong{grid-column:1/-1;text-align:center;font-size:16px;font-weight:510}
+#fee-typography .ft-columns{column-gap:clamp(14px,3cqi,24px)}
+#fee-typography .ft-columns>div{text-align:center}
+#fee-typography .ft-sheet .ft-columns .ft-number{font-size:clamp(23px,8.55cqi,68px);margin-block:calc(7px*var(--ft-gap))}
+#fee-typography .ft-sheet .ft-scope{text-align:center}
+#fee-typography .ft-pair .ft-ending{text-align:center}
+#fee-typography .ft-sheet .ft-ending{text-wrap:balance}
+#fee-typography .ft-sum{white-space:nowrap}
+@container(max-width:370px){#fee-typography .ft-sum{display:block}}
+#fee-typography .ft-list table{table-layout:fixed}
+#fee-typography .ft-list th:first-child{width:27%}
+#fee-typography .ft-list .ft-fee td{font-size:clamp(16px,3.05cqi,23px)}
+#fee-typography .ft-meta{gap:4px 12px}
+#fee-typography .ft-sheet .ft-price{display:inline-flex;align-items:baseline;gap:4px}
+#fee-typography .ft-note b{display:inline-block}
+@container(max-width:500px){
+ #fee-typography .ft-sheet{--ft-height:494px}
+ #fee-typography .ft-fares{grid-template-columns:1fr;gap:14px;padding-top:18px}
+ #fee-typography .ft-fares>div{grid-template-columns:1fr auto auto auto;column-gap:clamp(6px,2.2cqi,10px)}
+ #fee-typography .ft-fares strong{grid-column:auto;text-align:start;font-size:15px}
+ #fee-typography .ft-save .ft-focus,#fee-typography .ft-sheet .ft-scope,#fee-typography .ft-pair .ft-ending,#fee-typography .ft-columns>div{text-align:start}
+ #fee-typography .ft-result{justify-content:start}
+ #fee-typography .ft-columns{column-gap:12px}
+ #fee-typography .ft-save .ft-focus{margin-top:calc(29px*var(--ft-gap))}
+}
+@container(min-width:501px) and (max-width:600px){
+ #fee-typography .ft-fares>div{column-gap:7px}
+ #fee-typography .ft-fares b{font-size:18px}
+ #fee-typography .ft-fares{font-size:14px}
+ #fee-typography .ft-sheet{--ft-height:496px}
+}
+@container(min-width:601px) and (max-width:685px){#fee-typography .ft-meta{font-size:14px;column-gap:9px}}
+@media(pointer:coarse){#fee-typography .ft-choice button{min-height:44px}}
+#fee-typography .ft-slot,#fee-typography .ft-saving{display:inline-grid;grid-template-columns:max-content;white-space:nowrap;text-align:start;vertical-align:baseline}
+#fee-typography .ft-slot::before,#fee-typography .ft-slot>span,#fee-typography .ft-saving::before,#fee-typography .ft-saving>span{grid-area:1/1}
+#fee-typography .ft-slot::before,#fee-typography .ft-saving::before{content:attr(data-width);visibility:hidden;user-select:none}
+#fee-typography .ft-saving::before{font-weight:620}
+#fee-typography .ft-fares .ft-before{text-align:end}
+#fee-typography .ft-fares b{text-align:start}
+#fee-typography .ft-verb,#fee-typography .ft-unit{display:inline-block}
+@container(min-width:501px){
+ #fee-typography .ft-result{padding-inline-start:clamp(0px,7cqi,52px)}
+ #fee-typography .ft-columns>div{display:grid;grid-template-columns:max-content;justify-content:center;text-align:start}
+ #fee-typography .ft-columns .ft-old{justify-self:start}
+}
+@container(max-width:400px){
+ #fee-typography .ft-old .ft-slot{display:grid;width:max-content}
+ #fee-typography .ft-sheet{--ft-height:500px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #fee-typography .ft-choice button{transition:background-color 110ms ease,color 110ms ease,box-shadow 110ms ease}
+}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('fee-typography')
+ const sheets=Array.from(root.querySelectorAll('.ft-sheet'))
+ const top=document.getElementById('type-identity')
+ const type={rhythm:'1',font:'Noto Sans',weight:'600'}
+ const euro=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
+ let count,shown,frame,opacity=1
+ const changes=[]
+ function price(target,quantity){
+   const cents=Number(target.dataset.money??target.dataset.rate)
+   return (target.hasAttribute('data-rate')?'€':'')+euro.format(cents*quantity/100)
+ }
+ for(const target of root.querySelectorAll('[data-money],[data-rate]')){
+   let value=target
+   const saving=target.closest('.ft-saving')
+   if(saving)saving.dataset.width=price(target,1000)+'。'
+   else if(!target.matches('td')){
+     target.dataset.width=price(target,1000)
+     target.classList.add('ft-slot')
+     value=document.createElement('span')
+     target.replaceChildren(value)
+   }
+   changes.push([value,price(target,1),price(target,1000)])
+ }
+ for(const label of root.querySelectorAll('.ft-unit'))changes.push([label,'每盒','合計'])
+ function render(){
+   const cjk=type.font==='Noto Sans'?'"Noto Sans TC","PingFang TC","Microsoft JhengHei UI"':'"PingFang TC","Microsoft JhengHei UI","Noto Sans TC"'
+   root.style.setProperty('--ft-zh',cjk)
+   root.style.setProperty('--ft-gap',type.rhythm)
+   root.style.setProperty('--ft-figure',type.weight)
+ }
+ function display(quantity){
+   if(shown===quantity)return
+   shown=quantity
+   for(const [node,unit,total] of changes)node.textContent=quantity===1?unit:total
+   const scope=quantity===1?'每盒':'1,000 盒'
+   for(const page of sheets){
+     page.querySelector('.ft-live').textContent=scope+'試裝後中歐計劃 €'+euro.format(quantity*247/100)+'，只存德國 €'+euro.format(quantity*273/100)+'，各省 €'+euro.format(quantity*37/100)
+   }
+ }
+ function fade(alpha){
+   opacity=alpha
+   for(const [node] of changes)node.style.opacity=alpha===1?'':String(alpha)
+ }
+ function setUnits(value,remember=false){
+   const next=value===1000?1000:1
+   if(count===next)return
+   count=next
+   cancelAnimationFrame(frame)
+   root.querySelectorAll('[data-count]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.count)===count)))
+   if(!remember||reduced.matches){
+     display(count)
+     fade(1)
+   }else{
+     const start=performance.now()
+     const from=opacity
+     const low=.46
+     const out=shown===count?0:44*(from-low)/(1-low)
+     function tick(now){
+       const elapsed=Math.max(0,now-start)
+       if(elapsed<out){
+         fade(low+(from-low)*Math.cos(elapsed/out*Math.PI/2)**2)
+       }else{
+         display(count)
+         const t=Math.min(1,(elapsed-out)/76)
+         fade(1-(1-(out?low:from))*(1-t)**2)
+         if(t===1)return
+       }
+       frame=requestAnimationFrame(tick)
+     }
+     frame=requestAnimationFrame(tick)
+   }
+   if(remember&&window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{count},privateContent:null}).catch(()=>{})
+ }
+ for(const page of sheets){
+   page.prepend(top.content.cloneNode(true))
+   page.querySelectorAll('[data-count]').forEach(button=>button.addEventListener('click',()=>setUnits(Number(button.dataset.count),true)))
+ }
+ setUnits(window.openai?.widgetState?.modelContent?.count)
+ window.addEventListener('openai:set_globals',e=>{
+   const choice=e.detail?.globals?.widgetState?.modelContent?.count
+   if(choice===1||choice===1000)setUnits(choice)
+ })
+ render()
+ if(globalThis.Tweak){
+    const tweak=new globalThis.Tweak({container:root,onChange:render})
+    tweak.addSelect(type,'rhythm',{label:'段落間距',options:[{label:'緊湊',value:'0.8'},{label:'標準',value:'1'},{label:'寬鬆',value:'1.2'}]})
+    tweak.addSelect(type,'font',{label:'繁體中文字體',options:['Noto Sans','系統字體']})
+    tweak.addSelect(type,'weight',{label:'主要數字字重',options:['400','600','700']})
+ }
+})()
+</script>
+</body></html>

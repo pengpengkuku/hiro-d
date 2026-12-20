@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水晶按钮 · HIRO D</title>
+<link rel="stylesheet" href="../packages/sapphire/sapphire.css">
+<link rel="stylesheet" href="gallery.css">
+<body>
+<header><span class="identity"><svg viewBox="0 0 32 36" width="29" height="33" aria-hidden="true"><path fill="#002fa7" d="M4 21 26 1 18 34Z"/><path fill="#0983ff" d="M4 21 26 1 13 23Z"/><path fill="#65ddff" d="m4 21 9 2 5 11Z"/><path fill="#001968" d="M13 23 26 1 18 34Z"/></svg>HIRO D</span>
+<nav aria-label="样本导航"><a href="#try">体验</a><a href="#study">光照</a><a href="#use">复用</a></nav></header>
+<main>
+<section class="hero">
+  <div class="intro">
+    <div class="kicker" lang="en">01　 /　 SAPPHIRE</div>
+    <h1>内润的蓝</h1>
+    <p>取自《雨后》水晶下缘的一束光。<br>按下去，光在原处收拢。</p>
+    <button type="button" class="hd-sapphire" id="view" aria-haspopup="dialog">查看原画</button>
+  </div>
+  <img src="../assets/after-rain.png" alt="雨后高架桥下，一枚深蓝水晶悬在水面上方，光从下缘透出。" width="1672" height="941">
+</section>
+<section id="try" class="block">
+  <div><h2>放在手边</h2><p>看着金额，连续按几次。</p></div>
+  <div class="trial">
+    <div role="status" aria-atomic="true">
+      <span class="muted" id="scope">试装 · 每盒配送费</span>
+      <div class="money"><small>€</small><span id="price">2.47</span></div>
+      <span class="measure" id="size">30.7 × 16.3 × 2.50 cm　380 g</span>
+    </div>
+    <button type="button" id="compare" class="hd-sapphire" aria-pressed="false">对照原包装</button>
+  </div>
+</section>
+<section id="study" class="block">
+  <div><h2>光停在哪里</h2><p>在同一个位置比较三种光。<br>按住大按钮，再松开。</p></div>
+  <div class="lab">
+    <div class="control" role="group" aria-label="光照对照">
+      <button type="button" aria-pressed="false" data-look="plain">实色</button>
+      <button type="button" aria-pressed="false" data-look="middle">居中</button>
+      <button type="button" aria-pressed="true" data-look="daily">偏右</button>
+    </div>
+    <div class="stage"><button type="button" id="large" class="hd-sapphire" aria-describedby="light">水晶按钮</button></div>
+    <div class="readout"><span id="light">光心 65.62%　·　入光 74%</span><output id="hits">已按 0 次</output></div>
+    <div class="examples"><button type="button" class="hd-sapphire" disabled>暂不可用</button>
+      <button type="button" class="hd-sapphire" id="long" aria-pressed="false" aria-label="切换标签长度"><span class="hd-labels"><span>切换为短标签</span><span>恢复</span></span></button></div>
+  </div>
+</section>
+<section id="use" class="block">
+  <div><h2>直接复用</h2><p>无需额外的动画或渲染库。</p></div>
+  <div class="source">
+    <a id="css" href="../packages/sapphire/sapphire.css" download="sapphire.css">下载样式 ↘</a>
+    <a id="tsx" href="../packages/sapphire/SapphireButton.tsx" download="SapphireButton.tsx">下载 React 组件 ↘</a>
+    <pre><code>&lt;link rel="stylesheet" href="./sapphire.css"&gt;
+&lt;button type="button" class="hd-sapphire"&gt;确认&lt;/button&gt;</code></pre>
+    <p>HTML 只需样式。React 项目请将两个文件放在一起，从 SapphireButton 具名导入。</p>
+  </div>
+</section>
+</main>
+<footer><span>HIRO D　 /　 01</span><a href="awake.html">02　唤醒按键 →</a><span>试算为离线样例</span></footer>
+<dialog aria-label="原画《雨后》"><img alt="雨后，水晶底端的蓝光倒映在水面。"><form method="dialog"><span>《雨后》</span><button autofocus>关闭</button></form></dialog>
+<script src="gallery.js"></script>
+</body></html>

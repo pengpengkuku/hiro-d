@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>一只碗的距离 · HIRO D 空间研究</title>
+    <link href="space.css" rel="stylesheet" />
+    <script src="space.js" defer></script>
+  </head>
+  <body>
+    <header id="start">
+      <a class="brand" href="#start">HIRO D</a>
+      <nav aria-label="空间研究">
+        <a href="#hall">展厅</a><a href="#book">书页</a><a href="#work">工作台</a>
+      </nav>
+    </header>
+    <main>
+      <section id="hall" aria-labelledby="name">
+        <figure class="scene" data-view="quiet">
+          <img
+            src="../assets/space-hall.png"
+            width="1774"
+            height="887"
+            alt="左墙后透出一道深蓝，右侧白瓷碗立在石台上，碗与蓝光之间留有一面空墙。"
+          />
+          <img
+            class="level"
+            hidden
+            src="../assets/space-level.png"
+            width="1774"
+            height="887"
+            alt="平顶试样。天花板与石台平行，左墙收拢，碗仍在右边。"
+          />
+          <div class="blind" aria-hidden="true"></div>
+          <div class="ceiling" aria-hidden="true"></div>
+          <div class="guides" hidden aria-hidden="true"></div>
+        </figure>
+        <div class="caption">
+          <div>
+            <small>01　视觉平衡</small>
+            <h1 id="name">一只碗的距离</h1>
+          </div>
+          <div class="controls">
+            <div class="switch" role="group" aria-label="观察展厅">
+              <button data-view="full" aria-pressed="false">原构图</button>
+              <button data-view="quiet" aria-pressed="true">只挡蓝光</button>
+              <button data-view="lower" aria-pressed="false">再挡天花板</button>
+              <button data-view="level" aria-pressed="false">平顶试样</button>
+            </div>
+            <button id="lines" aria-pressed="false">构图线</button>
+          </div>
+        </div>
+        <p class="line" id="eye" aria-live="polite">
+          碗仍在偏右的位置。把视线从碗口移到天花板，看看哪里先失去平衡。
+        </p>
+        <p class="line"><a href="space-light.html">同一条顶线　原光与匀光对照 →</a></p>
+        <details>
+          <summary>为什么碗偏在右边，画面仍能平衡？</summary>
+          <p>
+            碗心在画宽的 61%
+            附近，碗口、台面、台脚和墙脚都接近水平。左墙的暗面有重量，右边那一小片白也有重量。只挡住蓝光和倒影，这些关系都留在原处。
+          </p>
+          <p>
+            再往上看，顶面从左下升向右上，最亮的地方恰好贴着右上角。斜线和亮度都在引导视线。试着再挡住上方，感受视线能否停在瓷碗上。这个比较只能帮我们定位区域，还不能分清是斜线还是强光起了更大的作用。
+          </p>
+          <p>
+            前三种视图都在同一张原图上操作。平顶是另一张设计试样，墙面与天光也有变化。打开构图线，比较画面中线、碗心与碗口的高度。
+          </p>
+          <p>
+            光线的参考来自<a href="https://kimbellart.org/content/kahn-building-detail"
+              >金贝尔美术馆的拱顶</a
+            >。那里用反光板把天光散到穹顶上。这里是一座为白瓷构想的展厅，图像由 AI 生成。
+          </p>
+        </details>
+      </section>
+      <section id="book" aria-labelledby="book-title">
+        <small>02　邻近与分组</small>
+        <h2 id="book-title">一页纸上的两次停顿</h2>
+        <p class="line">试着只看文字。哪一句在讲碗口，哪一句在讲圈足？</p>
+        <div class="spread">
+          <figure>
+            <img
+              src="../assets/white-porcelain.png"
+              width="1774"
+              height="887"
+              alt="白瓷展，亮起的薄胎碗沿与底部的一点阴影。"
+            />
+          </figure>
+          <div class="notes">
+            <h3>碗口</h3>
+            <p>细白的线绕到背面，渐渐融进光里。</p>
+            <h3>圈足</h3>
+            <p>碗底一小片深灰，托住了整只碗。</p>
+          </div>
+        </div>
+        <div class="rhythm">
+          <div class="switch" role="group" aria-label="书页间距">
+            <button data-gap="24" aria-pressed="false">等距</button>
+            <button data-gap="10" aria-pressed="true">分组</button>
+            <button data-gap="32" aria-pressed="false">错组</button>
+          </div>
+          <label for="spacing">标题与正文</label
+          ><input id="spacing" type="range" min="4" max="34" value="10" /><output
+            for="spacing"
+            id="distance"
+            >10 px</output
+          >
+        </div>
+        <p class="measure" id="pause" aria-live="polite"></p>
+          <p class="line"><a href="space-book.html">另看《白瓷展》两组图说，亲手调整组间距 →</a></p>
+        <details>
+          <summary>为什么留白总量没变，读法却变了？</summary>
+          <p>
+            两个标题、两句正文，三处间隔一共 72 像素。把 24、24、24 改成
+            10、52、10，眼睛就有了两次停顿。试试「错组」，第一句会更靠近下一个标题。
+          </p>
+          <p>
+            这里的数字只用来做对照。用在工作界面时，把单位留给数字，把错误提示留给对应的输入框，把出处留给它解释的结论。
+          </p>
+        </details>
+      </section>
+      <section id="work" aria-labelledby="work-title">
+        <small>03　位置与连续性</small>
+        <h2 id="work-title">打开文件时，眼睛留在哪里？</h2>
+        <p class="line">盯住德国站的 <strong>1,120</strong>。打开明细，再换一种布局试一次。</p>
+        <div class="tools">
+          <div class="switch" role="group" aria-label="明细布局">
+            <button data-layout="flow" aria-pressed="false">居中重排</button>
+            <button data-layout="stay" aria-pressed="true">原位展开</button>
+          </div>
+          <button id="open" aria-expanded="false" aria-controls="detail">打开明细</button>
+        </div>
+        <div class="bench" data-layout="stay">
+          <article class="sheet">
+            <p class="source">周会销售复盘　/　示例数据</p>
+            <h3>九月销量回顾</h3>
+            <p>德国站比上月多售出 120 件，美国站持平。</p>
+            <table aria-label="各市场销量，单位为件">
+              <thead>
+                <tr>
+                  <th>市场</th>
+                  <th>八月</th>
+                  <th>九月</th>
+                  <th>环比</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>德国</th>
+                  <td>1,000</td>
+                  <td><strong id="point">1,120</strong></td>
+                  <td>+12%</td>
+                </tr>
+                <tr>
+                  <th>美国</th>
+                  <td>840</td>
+                  <td>840</td>
+                  <td>0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+          <aside id="detail" aria-label="德国站九月明细" hidden>
+            <p class="source">德国站　/　九月</p>
+            <h3>销量明细</h3>
+            <dl>
+              <div>
+                <dt>银色键盘</dt>
+                <dd>640</dd>
+              </div>
+              <div>
+                <dt>无线鼠标</dt>
+                <dd>480</dd>
+              </div>
+              <div>
+                <dt>合计</dt>
+                <dd>1,120</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+        <output id="delta" aria-live="polite"
+          >打开明细后，这里会显示数字在页面内移动了多远。</output
+        >
+        <details>
+          <summary>怎样决定要不要分栏？</summary>
+          <p>
+            桌面够宽时，先用两边的留白安放明细。宽度紧张时，把明细接在表下，横向仍能核对同一行数字。如果要长时间读文件，可以让它单独占一页，并记住返回的位置。
+          </p>
+          <p>
+            「居中重排」刻意让正文重新居中，方便看见代价。两种方案都用同样的字和数据。测量的是数字中心在页面里的水平位移，不包括你主动滚动的距离。
+          </p>
+          <p>
+            参考 Apple 的<a
+              href="https://developer.apple.com/design/human-interface-guidelines/layout"
+              >布局</a
+            >与<a href="https://developer.apple.com/design/human-interface-guidelines/split-views"
+              >分栏</a
+            >指引。此处是独立实验，未接入 HIRO。
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer><span>HIRO D　·　空间研究 01</span><a href="#start">回到展厅 ↑</a></footer>
+  </body>
+</html>

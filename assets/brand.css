@@ -1,0 +1,182 @@
+/* 在产品根节点使用 class="brand"。外部页面不继承此处的控件样式。 */
+.brand {
+  --paper: #fff;
+  --rail: #fafafa;
+  --current: #efeff0;
+  --ink: #1d1d1f;
+  --secondary: #616165;
+  --line: #e6e6e8;
+  --action: #002fa7;
+  --pressed: #002285;
+  --selection: #d7e5ff;
+  --gain: #147445;
+  --warning: #b02a16;
+  --font: "Segoe UI Variable","Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+  --code: "Cascadia Mono",Consolas,ui-monospace,monospace;
+  --edge: 0 0 0 .65px #20203320, 0 2px 4px -1px #1a1a2913, 0 6px 12px -6px #1b1d3216;
+  --rail-width: clamp(185px,20.3vw,260px);
+  --gutter: clamp(28px,3.125vw,54px);
+  font: 14px/1.45 var(--font);
+  color-scheme: light;
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+  color: var(--ink);
+  accent-color: var(--action);
+}
+.brand, .brand *, .brand *::before, .brand *::after {box-sizing: border-box}
+.brand [hidden] {display: none!important}
+.brand ::selection {background: var(--selection); color: var(--ink)}
+.brand :where(h1,h2,h3,p,dd,dl,dt) {margin: 0; font: inherit}
+.brand :where(button,input,select) {
+  color: inherit; font: inherit; letter-spacing: inherit; min-width: 0; border: 0;
+  padding: 0; margin: 0; background: none;
+}
+.brand :where(button,select) {cursor: pointer}
+.brand :focus-visible {outline: 2px solid var(--action); outline-offset: 3px}
+.brand :where(button) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border-radius: 9px; font-weight: 500; min-height: 40px;
+  line-height: 1.4; transition: background-color 180ms ease-out;
+}
+.brand button:enabled:hover {background-color: color-mix(in srgb,currentColor 6%,transparent)}
+.brand button:enabled:active {background-color: color-mix(in srgb,currentColor 11%,transparent); transition-duration: 60ms}
+.brand button:disabled {opacity: .5; cursor: default}
+.brand .primary {background: var(--action); color: white; padding: 8px 23px; border-radius: 24px; font-weight: 620}
+.brand .primary:enabled:is(:hover,:active) {background: var(--pressed)}
+.brand .link {color: var(--action); padding: 5px 8px; margin-inline: -8px; text-align: left}
+.brand .icon {
+  display: inline-block; width: 1.15em; height: 1.15em; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round;
+}
+.brand .title {font: 710 34px/1.22 var(--font); letter-spacing: -.033em}
+.brand .subject {font-size: 21px; font-weight: 640; line-height: 1.35; letter-spacing: -.018em}
+.brand .label {color: var(--secondary); font-size: clamp(14px,1.5cqw,18px)}
+.brand .reading {container-type: inline-size}
+.brand .slot {position: relative; display: inline-block; vertical-align: baseline}
+.brand .slot>span {display: block}
+.brand .slot[data-reserve] {display: inline-grid; text-align: start; white-space: nowrap}
+.brand .slot[data-reserve]::before {
+  content: attr(data-reserve); visibility: hidden; user-select: none; grid-area: 1 / 1;
+}
+.brand .slot[data-reserve]>span {grid-area: 1 / 1}
+.brand .pair {display: grid; grid-template-columns: repeat(2,minmax(0,1fr))}
+.brand .pair dt {
+  font-size: clamp(18px,min(2.4cqw,3.45dvh),30px);
+  line-height: 1.2; letter-spacing: -.018em; font-weight: 620;
+}
+.brand .amount {
+  display: flex; align-items: baseline; gap: .065em;
+  font-size: min(clamp(58px,min(9.8cqw,13.3dvh),132px),var(--amount-max,132px));
+  font-weight: 590; letter-spacing: -.037em; line-height: 1.14; margin-block: .08em .035em;
+}
+.brand .amount small {font-size: .58em; font-weight: 455; letter-spacing: -.03em}
+.brand .amount .suffix {font-size: .4em; margin-left: .15em; letter-spacing: 0}
+.brand .annotation {font-size: clamp(14px,1.45cqw,18px); color: #55555d}
+.brand .sentence {font-size: clamp(17px,1.98cqw,26px); color: #35353b; line-height: 1.42; letter-spacing: -.01em}
+.brand .sentence strong {color: var(--ink)}
+.brand .measure {display: flex; align-items: baseline; gap: .17em; line-height: 1.18; font-size: clamp(21px,2.5cqw,34px); font-weight: 570}
+.brand .measure small {font-size: max(14px,.64em); font-weight: 490}
+.brand .measure span {white-space: nowrap}
+.brand .fine {font-size: clamp(13px,1.36cqw,17px); color: #565661}
+.brand .warning, .brand .warning strong {color: var(--warning)}
+.brand .gain {color: var(--gain); font-weight: 620}
+
+/* 标签和箭头下方始终是真实的 select。 */
+.brand .picker {display: inline-flex; align-items: center; position: relative; margin-inline: -7px}
+.brand .picker span, .brand .picker svg {position: absolute; pointer-events: none; color: var(--secondary)}
+.brand .picker span {left: 7px}
+.brand .picker svg {right: 6px; width: 15px; height: 15px}
+.brand .picker select {
+  appearance: none; padding: 8px 26px 8px 47px; border-radius: 11px;
+  min-height: 40px; font-size: 15px; font-weight: 540; field-sizing: fixed;
+  transition: background-color 160ms ease-out;
+}
+.brand .picker select:hover {background-color: #002fa70d; transition-duration: 50ms}
+.brand .picker select:active {background-color: #002fa71a}
+
+/* 高光只落在控件的边缘。没有滤镜也保留清楚的轮廓。 */
+.brand .glass {
+  --light: radial-gradient(ellipse 23% 18% at var(--px,23%) 0%,#ffe7be30,transparent 97%);
+  --glaze: linear-gradient(116deg,#fff2,#fff0 27%,#e4edff0d 68%,#fff2);
+  background: var(--light),var(--glaze);
+  box-shadow: var(--edge);
+  backdrop-filter: saturate(137%) contrast(1.02);
+  transition: box-shadow 200ms,background-color 160ms;
+}
+.brand .glass:is(:hover,:focus-within) {
+  --light: radial-gradient(ellipse 21% 38% at var(--px,33%) var(--py,0%),#ffdea261,transparent 98%);
+}
+.brand .glass:has(button:enabled:active) {background-color: #002fa706; transition-duration: 60ms}
+.brand[data-flat] .glass {background: #fafafd; backdrop-filter: none; box-shadow: inset 0 0 0 1px #d5d5d9}
+.brand .dock {
+  display: flex; gap: 6px; width: 100%; padding: 5px; border-radius: 99px;
+  min-height: clamp(60px,8dvh,78px); font-size: clamp(14px,1.48cqw,18px);
+}
+.brand .dock button {border-radius: 99px; padding: 5px clamp(12px,1.45cqw,22px); white-space: nowrap}
+.brand .dock button:focus-visible {outline-offset: -1px}
+.brand .dock .compare {
+  flex: 1; display: grid; grid-template-columns: max(28.26cqw,20em) auto;
+  justify-content: start; justify-items: start; gap: 0; padding: 0; color: var(--action); font-weight: 620;
+}
+.brand .compare:enabled:active {background-color: #002fa718}
+.brand .base {
+  display: grid; gap: 2px; text-align: left; line-height: 1.26; font-weight: 580;
+  color: var(--ink); padding: 3px 10px 3px clamp(12px,1.5cqw,24px);
+}
+.brand .base small {font-size: max(13px,.91em); color: #53535d; font-weight: 445; white-space: normal; overflow-wrap: anywhere}
+.brand .base small span {display: inline-block; max-width: 100%}
+.brand .gesture {position: relative; display: flex; align-items: center; gap: 7px; padding-block: 6px}
+.brand .gesture kbd {font: inherit; font-size: 13px; color: #53535b; border-radius: 5px; background: #17172309; padding: 1px 5px}
+.brand .compare * {pointer-events: none}
+.brand .compare[aria-pressed=true] .gesture::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; border-radius: 2px;
+  transform-origin: left; animation: brand-remaining 1.9s linear forwards;
+}
+@keyframes brand-remaining {to {transform: scaleX(0)}}
+@container (max-width: 860px) {
+  .brand .gesture kbd {display: none}
+  .brand .dock .details {padding-inline: 9px}
+}
+@container (max-width: 620px) {
+  .brand .dock {border-radius: 24px; gap: 1px}
+  .brand .dock .compare {grid-template-columns: 1fr auto; padding: 2px 10px; border-radius: 19px; column-gap: 6px}
+  .brand .base {display: contents}
+  .brand .base small {grid-column: 1/-1; text-align: left}
+  .brand .gesture {grid-column: 2; grid-row: 1; gap: 3px}
+  .brand .amount {font-size: min(clamp(40px,11.8cqw,65px),var(--amount-max,65px))}
+  .brand .pair dt {font-size: 17px}
+  .brand .subject {font-size: 18px}
+}
+@container (max-width: 435px) {
+  .brand .dock .details span {position: absolute; clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden}
+  .brand .dock .details {min-width: 44px; font-size: 18px}
+  .brand .gesture .icon {display: none}
+  .brand .pair dt {font-size: 16px}
+  .brand .annotation {font-size: 13px}
+}
+@media (min-width: 1600px) {
+  .brand {--rail-width: clamp(260px,15vw,310px); --gutter: clamp(60px,4.6vw,100px)}
+}
+@media (max-width: 1230px) {.brand {--rail-width: 192px; --gutter: 28px}}
+@media (max-width: 999px) {.brand {--rail-width: 150px; --gutter: 20px}}
+@media (max-width: 760px) {.brand {--rail-width: 57px; --gutter: 18px}}
+@media (max-width: 650px) {.brand {--gutter: 14px}}
+@media (pointer: coarse) {
+  .brand button, .brand .picker select {min-height: 44px}
+  .brand .gesture kbd {display: none}
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .brand .glass {background: white; backdrop-filter: none; box-shadow: inset 0 0 0 1px var(--ink)}
+}
+@media (forced-colors: active) {
+  .brand .glass {border: 1px solid ButtonText; backdrop-filter: none}
+  .brand button[aria-current] {outline: 2px solid Highlight}
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand *, .brand *::after {animation: none!important; transition: none!important}
+}
+.brand[data-reduce] *, .brand[data-reduce] *::after {animation: none!important; transition: none!important}
+@container (max-width: 680px) {
+  .brand .sentence .slot, .brand .sentence .slot>span {display: inline; position: static}
+  .brand .sentence {text-wrap: pretty}
+}

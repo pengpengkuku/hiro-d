@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>一只碗的距離 · 光的水平</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #fbfaf6;
+      color: #121210;
+      margin: 0;
+      padding: clamp(14px, 3vw, 54px);
+      font:
+        16px/1.55 system-ui,
+        "Microsoft JhengHei",
+        sans-serif;
+    }
+    main {
+      width: min(100%, 1774px, max(780px, 144svh));
+      margin: auto;
+    }
+    header,
+    footer,
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    header {
+      margin-bottom: clamp(12px, 2.4vh, 28px);
+      font-size: 14px;
+    }
+    b {
+      letter-spacing: 0.09em;
+    }
+    header span,
+    p {
+      color: #575651;
+    }
+    figure {
+      margin: 0;
+      position: relative;
+      container-type: inline-size;
+      isolation: isolate;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: pointer;
+      -webkit-touch-callout: none;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+    i {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    main[data-even]:not([data-peek]) .wash {
+      display: block;
+      left: 18.32%;
+      top: 17.59%;
+      bottom: auto;
+      height: 29%;
+    }
+    .fill {
+      background: linear-gradient(
+        #dad5d0f2 0%,
+        #d8d3cdf2 4%,
+        #cac4bff2 11%,
+        #b9b3adf2 19%,
+        #aea7a0e8 27%,
+        #a59f98ce 35%,
+        #9b958e9c 45%,
+        #958f8870 55%,
+        #928c8540 68%,
+        #928c8510 85%,
+        #928c8500
+      );
+    }
+    main[data-rule] .rule {
+      display: block;
+      top: 17.59%;
+      bottom: auto;
+      border-top: 1px solid #2d66ff;
+    }
+    footer {
+      margin-top: clamp(16px, 3vh, 36px);
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font:
+        500 clamp(22px, 2vw, 34px)/1.5 "Songti TC",
+        "Noto Serif TC",
+        "PMingLiU",
+        serif;
+      letter-spacing: 0.04em;
+    }
+    .controls {
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button {
+      font: inherit;
+      font-size: 15px;
+      color: inherit;
+      background: transparent;
+      border: none;
+      min-height: 44px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button[aria-pressed] {
+      background: #eeede9;
+    }
+    button[aria-pressed="true"] {
+      background: #fff;
+      color: #002fa7;
+      box-shadow: 0 1px 5px #0001;
+    }
+    button[aria-pressed]:before {
+      content: "";
+      display: inline-block;
+      width: 0.95em;
+      margin-right: 0.38em;
+    }
+    button[aria-pressed="true"]:before {
+      content: "✓";
+    }
+    button:hover {
+      color: #002fa7;
+    }
+    :focus-visible {
+      outline: 2px solid #002fa7;
+      outline-offset: 3px;
+    }
+    p {
+      font-size: 14px;
+      margin: 12px 0 0;
+    }
+    @media (max-width: 600px) {
+      button {
+        padding: 8px;
+        font-size: 14px;
+      }
+      .controls {
+        gap: 4px;
+      }
+      footer {
+        gap: 12px;
+      }
+      header {
+        font-size: 12px;
+      }
+    }
+    @media (max-width: 350px) {
+      button {
+        padding: 6px 4px;
+      }
+    }
+  </style>
+  <main data-even>
+    <header><b>HIRO D</b><span>空間研究　／　一只碗的距離</span></header>
+    <figure aria-label="按住暫看原圖" tabindex="0" role="button" aria-keyshortcuts="Space Enter">
+      <img
+        width="1774"
+        height="887"
+        src="../assets/space-level.png"
+        alt="平頂展廳，偏右的白瓷碗與石台。"
+      />
+      <i class="wash fill"></i><i class="rule"></i>
+    </figure>
+    <footer>
+      <h1>同一條頂線</h1>
+      <div class="controls" role="group" aria-label="局部對照">
+        <button id="original" aria-pressed="false">原光</button>
+        <button id="even" aria-pressed="true">勻光</button>
+        <button id="rule" aria-pressed="false">水平線</button>
+      </div>
+    </footer>
+    <p>按住畫面看原圖，放開回到試樣。斜縫、牆角和碗都留在原位。</p>
+  </main>
+  <script>
+    const main = document.querySelector("main"),
+      photo = document.querySelector("figure");
+    const original = document.querySelector("#original"),
+      even = document.querySelector("#even"),
+      rule = document.querySelector("#rule");
+    function change(enabled) {
+      main.toggleAttribute("data-even", enabled);
+      original.setAttribute("aria-pressed", String(!enabled));
+      even.setAttribute("aria-pressed", String(enabled));
+    }
+    original.onclick = () => change(false);
+    even.onclick = () => change(true);
+    rule.onclick = () =>
+      rule.setAttribute("aria-pressed", String(main.toggleAttribute("data-rule")));
+    function peek() {
+      main.setAttribute("data-peek", "");
+    }
+    function restore() {
+      main.removeAttribute("data-peek");
+    }
+    photo.onpointerdown = (e) => {
+      if (e.button !== 0 || !e.isPrimary) return;
+      photo.setPointerCapture(e.pointerId);
+      peek();
+    };
+    photo.onpointerup =
+      photo.onpointercancel =
+      photo.onlostpointercapture =
+      photo.onblur =
+      window.onblur =
+        restore;
+    photo.onkeydown = (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        peek();
+      }
+    };
+    photo.onkeyup = (e) => {
+      if (e.key === " " || e.key === "Enter") restore();
+    };
+  </script>
+</html>

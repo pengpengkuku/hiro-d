@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>蓝的分寸 · HIRO D</title>
+    <link rel="stylesheet" href="../packages/markdown/markdown.css" />
+    <link rel="stylesheet" href="color.css" />
+    <script defer src="../packages/awake/awake.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>HIRO D</strong>
+      <nav aria-label="色彩研究">
+        <a href="#light">光</a><a href="#paper">纸</a><a href="#choice">选择</a
+        ><a href="#scale">色阶</a>
+      </nav>
+    </header>
+    <main>
+      <h1>蓝的分寸</h1>
+      <p class="lead">一页书里，蓝只占几个字。一道墙缝里，蓝可以照亮整个房间。</p>
+
+      <figure id="light">
+        <div
+          class="hall"
+          role="img"
+          aria-label="银灰色穹顶之下，蓝光从中轴墙缝溢出，在地面留下倒影。"
+        >
+          <div class="wall"><div class="seam"></div></div>
+          <div class="vault"><div class="sky"></div></div>
+          <div class="floor"></div>
+          <div class="glint"></div>
+        </div>
+        <figcaption>
+          <div>
+            <strong>光隙</strong><span>只收放缝边的暗带。光贴在墙上，还是从墙后透出来？</span>
+          </div>
+          <button type="button" id="shade" aria-pressed="true">缝边暗面</button>
+        </figcaption>
+      </figure>
+
+      <section id="paper">
+        <small>01　情感与艺术</small>
+        <h2>黑色也能分出远近。</h2>
+        <p>
+          让段落回到同一种黑。标题靠字重站稳，正文靠行距展开。眼睛沿着共同的左边缘往下读，遇见蓝字，才需要考虑要不要离开这一页。
+        </p>
+        <article class="hd-markdown">
+          <h3>雨后</h3>
+          <p>
+            水面把天空的灰收了下来。最亮的一点蓝，藏在晶体下方，旁边恰好有一小块接近墨色的切面。再往下看，蓝光已经散在水里。
+          </p>
+          <a href="../assets/after-rain.png">看《雨后》原画</a>
+        </article>
+        <div class="comparison">
+          <span id="ink">白纸上的链接　#164F9E</span
+          ><button id="night" type="button" aria-pressed="false">深色书页</button>
+        </div>
+        <p class="note">
+          马远用深色的树石与淡灰色的远山拉开距离。读一页字时，标题与正文可以同样黑，远近交给大小、字重和空白。<a
+            href="https://www.metmuseum.org/art/collection/search/44638"
+            >看马远的月夜</a
+          >
+        </p>
+        <h3>一个问题，两个主角。</h3>
+        <p>两种方案的现价不同，省下的金额却相同。换一个问题，看哪两个数字应该一起走到前面。</p>
+        <div class="prices" aria-live="polite">
+          <div>
+            <strong>中欧计划</strong><span class="price">每盒 €2.47</span
+            ><span class="saving">每盒省 €0.37</span>
+          </div>
+          <div>
+            <strong>只存德国</strong><span class="price">每盒 €2.73</span
+            ><span class="saving">每盒省 €0.37</span>
+          </div>
+        </div>
+        <div class="comparison">
+          <span>同一组报价，两个方案始终平级。</span>
+          <button id="savings" type="button" aria-pressed="false">先看节省</button>
+        </div>
+      </section>
+
+      <section id="choice">
+        <small>02　感知与操作</small>
+        <h2>先决定读什么，再决定按哪里。</h2>
+        <p>
+          勾选第一项，用 Tab
+          到第二项，再把鼠标移到第三项。勾号、键盘外框和鼠标内框可以同时出现。按键的光回应靠近与聚焦，文字回执记录哪份选择已经生效。
+        </p>
+        <form id="ask">
+          <fieldset>
+            <legend>下周补货，要比较哪些算法？</legend>
+            <p>可多选，点标题或说明都能勾选。只在本页确认。</p>
+            <label
+              ><input type="checkbox" name="method" value="近 14 天" /><span
+                >近 14 天的日均销量<em>更快反映新品最近的变化。</em></span
+              ></label
+            >
+            <label
+              ><input type="checkbox" name="method" value="近 56 天" /><span
+                >近 56 天的日均销量<em>减少短期促销对估算的影响。</em></span
+              ></label
+            >
+            <label
+              ><input type="checkbox" name="method" value="去年同期" /><span
+                >去年同期的日均销量<em>对照季节性的变化。</em></span
+              ></label
+            >
+          </fieldset>
+          <div class="submit">
+            <hd-awake><button type="submit" disabled>确认选择</button></hd-awake>
+            <output aria-live="polite" aria-atomic="true"
+              ><strong id="receipt">尚未确认</strong><span id="draft">请选择至少一项</span></output
+            >
+          </div>
+        </form>
+        <div class="comparison">
+          <span>保留勾选和回执，换一套文字颜色。</span>
+          <select aria-label="文字配色" id="palette">
+            <option value="ink">黑灰分层</option>
+            <option value="blue">蓝色分层</option>
+            <option value="flat">同一深蓝</option>
+          </select>
+        </div>
+        <p class="note">
+          前两组的主次明暗近似。换成蓝系，说明看起来会打开详情，还是勾选这一行？第三组连明暗差也消失了，仅凭它无法判断蓝字是否更难读。
+        </p>
+      </section>
+
+      <section id="scale">
+        <small>03　色阶与工程</small>
+        <h2>同一抹蓝，两种深度。</h2>
+        <div class="pair" role="img" aria-label="两个相同的深蓝色块，分别置于浅蓝与墨蓝上">
+          <div></div>
+          <div></div>
+        </div>
+        <div class="comparison">
+          <span>两个方块都是 #002FA7。试着把背景换成一样。</span
+          ><button id="same" type="button" aria-pressed="false">统一背景</button>
+        </div>
+        <p class="note">
+          阿尔伯斯让学生用周围的颜色改变一块色纸的观感。我们也用这个办法检查同一个蓝，在不同的背景里还能不能被认出来。<a
+            href="https://www.albersfoundation.org/alberses/teaching/interaction-of-color"
+            >读《色彩的互动》</a
+          >
+        </p>
+        <h3>工作面</h3>
+        <p>从纸面到操作，先看清谁应该被读到。数字是色块与白底的对比度。</p>
+        <dl id="swatches"></dl>
+        <p class="note">
+          选中底色与白纸只有 1.27∶1。保留勾号，读者在分不清底色时也能认出自己的选择。
+        </p>
+        <h3>受光面</h3>
+        <p>
+          《雨后》里五个位置的取样。色块等宽，方便辨色。画面里，舟舷的一道反光可以很窄，江上的白雾却可以占满视野。
+        </p>
+        <div class="spectrum" role="img" aria-label="取色示意，等宽色块不代表面积配额"></div>
+        <div class="caption pigments">
+          <span>#001968</span><span>#012EA5</span><span>#014EF9</span><span>#0395FF</span
+          ><span>#7AE6FE</span>
+        </div>
+        <p class="note">
+          北斋的印工让两种蓝叠在一起，把浪压深。我们在《光隙》里把一小片暗面贴近亮边。回到画面，试着关掉它。<a
+            href="#light"
+            >重看光隙</a
+          >　<a href="https://www.metmuseum.org/essays/hokusai-great-wave">看浪里的蓝</a>
+        </p>
+      </section>
+    </main>
+    <footer><strong>HIRO D</strong><span>色彩研究　02</span></footer>
+    <script src="color.js"></script>
+  </body>
+</html>

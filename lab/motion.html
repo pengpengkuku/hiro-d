@@ -1,0 +1,350 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>切换手感 · 十轮盲测</title><style>body{margin:0}html{scrollbar-gutter:stable}main{max-width:800px;margin:clamp(8px,4vh,54px) auto}</style><main><div id="motion-ten" lang="zh-Hans">
+ <div class="mt-page">
+  <div class="mt-top"><h2>切换手感</h2><span id="mt-count">第 1 轮 / 10</span></div>
+  <div id="mt-trial">
+   <div id="mt-scene">
+    <div class="mt-line"><span class="mt-label"><span id="mt-scope">每盒</span>省</span><span class="mt-price"><small>€</small><span id="mt-main">0.37</span></span></div>
+    <p id="mt-description">德国站　·　每盒配送费</p>
+    <div class="mt-fees">
+     <div>中欧计划<span class="mt-fee"><small>€</small><b id="mt-one">2.47</b></span></div>
+     <div>只存德国<span class="mt-fee"><small>€</small><b id="mt-two">2.73</b></span></div>
+    </div>
+   </div>
+   <div class="mt-action">
+    <div id="mt-ready">
+     <p id="mt-notice">凭感觉选 Good 或 Bad，没看清可以重播。</p>
+     <button class="mt-primary cursor-interaction" id="mt-play" type="button">开始本轮</button>
+    </div>
+    <div id="mt-vote" hidden>
+     <p id="mt-question">刚才的切换感觉如何？</p>
+     <div class="mt-answers" role="group" aria-labelledby="mt-question">
+      <button class="cursor-interaction" type="button" id="mt-good" lang="en">Good</button>
+      <button class="cursor-interaction" type="button" id="mt-bad" lang="en">Bad</button>
+     </div>
+     <button class="mt-link cursor-interaction" id="mt-again" type="button"><svg viewBox="0 0 20 20" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3v5h5M4 8a6.6 6.6 0 1 1 .4 5.3"/></svg>再来一次</button>
+    </div>
+   </div>
+  </div>
+  <div id="mt-done" hidden>
+   <h3 id="mt-title"></h3>
+   <p id="mt-verdict"></p>
+   <p id="mt-repeat"></p>
+   <p id="mt-control"></p>
+   <details><summary>查看十轮记录</summary>
+    <table><thead><tr><th>轮次</th><th>起始</th><th>时长</th><th>重播</th><th>评价</th></tr></thead><tbody id="mt-rows"></tbody></table>
+    <p class="mt-fine">起始值表示数字的不透明度。重播不算新一轮。只有在两轮独立评价中都获 Good 才入选。</p>
+   </details>
+   <details><summary>查看播放间隔</summary>
+    <p class="mt-fine">每轮列出切换时浏览器相邻两帧回调的最大间隔，单位为毫秒。可与切换前的典型间隔对照，无法据此确认屏幕是否掉帧。</p>
+    <table><thead><tr><th>轮次</th><th>平时</th><th>首次</th><th>末次重播</th></tr></thead><tbody id="mt-gaps"></tbody></table>
+   </details>
+   <div class="mt-out"><button type="button" class="mt-primary cursor-interaction" id="mt-copy">复制结果</button><button type="button" id="mt-reset">重新测一次</button></div>
+   <textarea id="mt-text" aria-label="可复制的测试记录" readonly hidden rows="6"></textarea>
+  </div>
+  <p id="mt-live" role="status" aria-atomic="true"></p>
+ </div>
+</div>
+<style>
+#motion-ten{container-type:inline-size;background:#fff;color:#1d1d1f;color-scheme:light;--mt-blue:#002fa7;--mt-grey:#565661;font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+#motion-ten *{box-sizing:border-box}
+#motion-ten [hidden]{display:none!important}
+#motion-ten :is(p,h2,h3){margin:0;font:inherit}
+#motion-ten .mt-page{max-width:780px;padding:clamp(18px,4.8cqi,38px);margin:auto}
+#motion-ten .mt-top{display:flex;align-items:baseline;gap:16px;justify-content:space-between;margin-bottom:clamp(23px,5.6cqi,44px)}
+#motion-ten .mt-top h2{font-size:clamp(21px,4cqi,28px);font-weight:660;letter-spacing:-.02em}
+#motion-ten #mt-count{font-size:15px;color:var(--mt-grey)}
+#motion-ten .mt-line,#motion-ten .mt-price,#motion-ten .mt-fee{display:flex;align-items:baseline;white-space:nowrap}
+#motion-ten .mt-line{gap:clamp(10px,2.6cqi,22px)}
+#motion-ten .mt-label{font-size:clamp(21px,4.4cqi,32px);font-weight:620;min-width:3em}
+#motion-ten .mt-price{font-size:clamp(44px,14cqi,104px);letter-spacing:-.037em;line-height:1.12;font-weight:600;gap:.07em}
+#motion-ten .mt-price small,#motion-ten .mt-fee small{font-size:.59em;font-weight:470}
+#motion-ten #mt-main{min-width:5.4ch}
+#motion-ten #mt-description{margin-top:12px;color:var(--mt-grey);font-size:15px}
+#motion-ten .mt-fees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:clamp(22px,4cqi,32px) clamp(24px,5cqi,38px);font-weight:500;font-size:clamp(15px,2.5cqi,18px)}
+#motion-ten .mt-fee{gap:.08em;margin-top:4px;font-size:clamp(22px,4.8cqi,36px);font-weight:550;letter-spacing:-.02em}
+#motion-ten .mt-fee b{font:inherit;min-width:7.2ch}
+#motion-ten .mt-action{padding-top:22px;border-top:1px solid #e3e6ec;min-height:205px}
+#motion-ten button{font-family:inherit;font-size:15px;font-weight:600;line-height:1.4;border:0;color:var(--mt-blue);background:#f1f3f8;padding:10px 18px;min-height:44px;border-radius:26px;cursor:pointer}
+#motion-ten button:hover{background:#e5ebf8}
+#motion-ten button:active{background:#dbe4f6}
+#motion-ten button.mt-primary{background:var(--mt-blue);color:white;min-width:146px}
+#motion-ten button.mt-primary:enabled:hover{background:#002587}
+#motion-ten button.mt-primary:enabled:active{background:#002075}
+#motion-ten #mt-ready{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+#motion-ten #mt-play{order:-1}
+#motion-ten #mt-play[aria-disabled=true]{background:var(--mt-blue);cursor:default}
+#motion-ten #mt-vote{text-align:center}
+#motion-ten button:disabled{cursor:default}
+#motion-ten #mt-notice{color:var(--mt-grey);font-size:15px}
+#motion-ten #mt-question{font-size:17px;font-weight:600;min-height:44px;display:grid;place-content:center}
+#motion-ten .mt-answers{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);max-width:340px;margin:10px auto 6px}
+#motion-ten .mt-answers button{font-size:18px;background:#f1f3f8;color:var(--mt-blue);padding:12px 0;border-radius:28px}
+#motion-ten .mt-answers button:hover{color:var(--mt-blue);background:#e9eefb}
+#motion-ten .mt-link{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:15px;padding:0 14px;background:transparent;color:var(--mt-blue)}
+#motion-ten .mt-link:hover{background:#f5f7fd}
+#motion-ten #mt-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#motion-ten #mt-title{font-size:clamp(24px,5cqi,36px);font-weight:650;line-height:1.3;margin-bottom:16px}
+#motion-ten #mt-done p{margin-top:8px}
+#motion-ten #mt-done .mt-fine,#motion-ten #mt-control{font-size:14px;color:var(--mt-grey)}
+#motion-ten details{margin-block:18px}
+#motion-ten summary{cursor:pointer;color:var(--mt-blue);padding-block:11px}
+#motion-ten .mt-out{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#motion-ten table{width:100%;border-collapse:collapse;font-size:14px}
+#motion-ten :is(td,th){padding:7px 0;text-align:right;border-bottom:1px solid #e3e6ec;font-weight:450}
+#motion-ten :is(td,th):first-child{text-align:left}
+#motion-ten textarea{width:100%;margin-top:15px;font-size:16px}
+@container(max-width:400px){#motion-ten .mt-out button{padding-inline:12px;min-width:0}#motion-ten .mt-action{min-height:205px}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('motion-ten')
+ const el=name=>root.querySelector('#mt-'+name)
+ const choose=items=>items[Math.floor(Math.random()*items.length)]
+ const shuffle=items=>{
+   const pool=items.slice(),out=[]
+   while(pool.length)out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
+   return out
+ }
+ const levels=[76,80,84,88,90,92,94,96]
+ const times=[50,67,83,100,120,150]
+ const grid=levels.flatMap(a=>times.map(t=>({a,t})))
+ const direct={a:100,t:0}
+ const same=(x,y)=>x.a===y.a&&x.t===y.t
+ const distance=(x,y)=>Math.hypot((x.a-y.a)/20,(x.t-y.t)/100)
+ const pickScore=(x,h)=>h.reduce((sum,y)=>sum+(y.good?1:-1)*Math.exp(-4*distance(x,y)**2),0)
+ function nextTrial(h,plan){
+   const round=h.length+1
+   if(round===plan.control||round===plan.controlAgain)return direct
+   if(round===plan.again)return {a:h[0].a,t:h[0].t}
+   if(round===10){
+     const prior=h.slice(0,7).filter(x=>x.t&&h.filter(y=>same(x,y)).length===1)
+     const best=choose(prior.some(x=>x.good)?prior.filter(x=>x.good):prior)
+     return {a:best.a,t:best.t}
+   }
+   if(!h.length)return choose(grid.filter(x=>x.a>=80&&x.a<=94&&x.t<=120))
+   const fresh=grid.filter(x=>!h.some(y=>same(x,y)))
+   const last=h.at(-1)
+   const nearby=fresh.filter(x=>(last.t===x.t||last.a===x.a)&&distance(x,last)<=.32)
+   if(last.t&&last.good&&nearby.length)return choose(nearby)
+   const ranked=shuffle(fresh).map(x=>{
+     const spread=Math.min(...h.map(y=>distance(x,y)))
+     const score=pickScore(x,h)+spread*(last.good?1:3)
+     return {x,score}
+   }).sort((u,v)=>v.score-u.score)
+   return choose(ranked.slice(0,5)).x
+ }
+ function summarize(h){
+   const pairs=h.filter((x,i)=>h.slice(0,i).some(y=>same(x,y)))
+   const both=pairs.filter(x=>x.good&&h.find(y=>same(x,y)).good)
+   const choices=both.map(x=>({a:x.a,t:x.t}))
+   const mixed=pairs.filter(x=>x.good!==h.find(y=>same(x,y)).good).length
+   return {choices,mixed,replays:h.reduce((n,x)=>n+x.plays-1,0)}
+ }
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const blocked=matchMedia('(forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce)')
+ const host=window.openai
+ const localKey='fba-stillness-binary-2'
+ const fresh=()=>({version:2,id:Date.now(),h:[],plan:{control:choose([2,3,4,5]),controlAgain:choose([8,9]),again:choose([6,7])}})
+ function validate(s){
+   if(!s||s.version!==2||!Number.isFinite(s.id)||!Array.isArray(s.h)||s.h.length>10||!s.plan)return false
+   const p=s.plan
+   if(![2,3,4,5].includes(p.control)||![6,7].includes(p.again)||![8,9].includes(p.controlAgain))return false
+   return s.h.every((row,i)=>{
+     if(!row||typeof row.good!=='boolean'||!Number.isSafeInteger(row.plays)||row.plays<1)return false
+     if(![row.base,row.first,row.latest].every(n=>n===null||Number.isFinite(n)&&n>=0))return false
+     const round=i+1
+     if(round===p.control||round===p.controlAgain)return same(row,direct)
+     if(round===p.again)return same(row,s.h[0])
+     if(round===10)return s.h.slice(1,7).some(x=>x.t&&same(row,x)&&!same(row,s.h[0]))
+     return grid.some(x=>same(x,row))&&!s.h.slice(0,i).some(x=>same(x,row))
+   })
+ }
+ function loadLocal(){
+   if(host)return
+   try{return JSON.parse(localStorage.getItem(localKey))}catch{return null}
+ }
+ const saved=host?.widgetState?.privateContent??loadLocal()
+ let state=validate(saved)?JSON.parse(JSON.stringify(saved)):fresh()
+ function save(){
+   const data=JSON.parse(JSON.stringify(state))
+   const progress={rated:data.h.length}
+   if(data.h.length===10)Object.assign(progress,{results:summarize(data.h),trials:data.h})
+   if(host?.setWidgetState)host.setWidgetState({modelContent:progress,privateContent:data}).catch(()=>{})
+   else if(!host){try{localStorage.setItem(localKey,JSON.stringify(data))}catch{el('live').textContent='当前浏览器无法保留进度。'}}
+ }
+ let phase='ready',timer,frame,trial,allowed=false,lastVote=-Infinity
+ const figures=['main','one','two'].map(el)
+ function updateScene(total){
+   el('scope').textContent=total?'合计':'每盒'
+   el('description').textContent=total?'德国站　·　1,000 盒配送费':'德国站　·　每盒配送费'
+   const values=total?['370.00','2,470.00','2,730.00']:['0.37','2.47','2.73']
+   figures.forEach((node,i)=>{if(node.textContent!==values[i])node.textContent=values[i]})
+   if(total&&trial.t){
+     for(const node of figures)node.animate([{opacity:trial.a/100},{opacity:1}],{duration:trial.t,easing:'ease-out'})
+   }
+ }
+ function ready(message){
+   clearTimeout(timer)
+   cancelAnimationFrame(frame)
+   for(const node of figures)node.getAnimations?.().forEach(a=>a.cancel())
+   phase='ready'
+   el('trial').hidden=false
+   el('done').hidden=true
+   el('count').textContent='第 '+(state.h.length+1)+' 轮 / 10'
+   el('ready').hidden=false
+   el('vote').hidden=true
+   updateScene(false)
+   const unavailable=blocked.matches||!figures[0].animate
+   const ask=reduced.matches&&!allowed
+   el('notice').textContent=unavailable?'当前显示设置不支持这项动效测试。':ask?'系统已减少动态效果。试播仅在本次测试中生效。':message||'凭感觉选 Good 或 Bad，没看清可以重播。'
+   el('play').disabled=unavailable
+   el('play').removeAttribute('aria-disabled')
+   el('play').textContent=ask?'允许试播并开始':trial?'继续本轮':state.h.length?'开始下一轮':'开始第一轮'
+   el('live').textContent=el('count').textContent+'。'+el('notice').textContent
+ }
+ function play(){
+   if(phase!=='ready'||blocked.matches)return
+   if(reduced.matches)allowed=true
+   if(!trial)trial={...nextTrial(state.h,state.plan),wait:700+Math.floor(Math.random()*401),plays:0,base:null,first:null,latest:null}
+   present()
+ }
+ function present(){
+   phase='watch'
+   el('ready').hidden=false
+   el('vote').hidden=true
+   el('play').setAttribute('aria-disabled','true')
+   el('play').textContent='观察中'
+   el('notice').textContent='请看这一次切换。'
+   updateScene(false)
+   const baseline=[]
+   let start,last,changed,peak=0
+   function sample(now){
+     if(document.hidden){interrupt();return}
+     if(start===undefined)start=now
+     const gap=now-last
+     last=now
+     if(changed===undefined&&now-start<trial.wait){
+       if(gap>0)baseline.push(gap)
+     }else{
+       if(gap>0)peak=Math.max(peak,gap)
+       if(changed===undefined){
+         changed=now
+         updateScene(true)
+       }
+       if(now-changed>=200){
+         baseline.sort((a,b)=>a-b)
+         const typical=baseline[Math.floor(baseline.length/2)]
+         const stats={base:typical?Math.round(typical*10)/10:null,peak:peak?Math.round(peak*10)/10:null}
+         timer=setTimeout(()=>showOptions(stats),Math.max(0,420-(now-changed)))
+         return
+       }
+     }
+     frame=requestAnimationFrame(sample)
+   }
+   frame=requestAnimationFrame(sample)
+ }
+ function showOptions(stats){
+   if(document.hidden){interrupt();return}
+   if(phase!=='watch')return
+   if(!trial.plays){
+     trial.base=stats.base
+     trial.first=stats.peak
+   }else trial.latest=stats.peak
+   trial.plays++
+   phase='vote'
+   el('ready').hidden=true
+   el('vote').hidden=false
+   el('live').textContent='1,000 盒合计省 370 欧元。请选择 Good、Bad 或再来一次。'
+ }
+ function vote(good,keyboard=false){
+   if(phase!=='vote')return
+   lastVote=performance.now()
+   const {a,t,plays,base,first,latest}=trial
+   state.h.push({a,t,good,plays,base,first,latest})
+   trial=null
+   if(state.h.length===10)done()
+   else ready()
+   if(keyboard)el(phase==='done'?'copy':'play').focus({preventScroll:true})
+   save()
+ }
+ function interrupt(){
+   if(phase==='watch'||phase==='vote')ready('本轮已暂停，继续时会播放同一组设置。')
+ }
+ const label=x=>x.t?x.a+'% → 100% · '+x.t+' ms':'直接切换'
+ function done(){
+   clearTimeout(timer)
+   phase='done'
+   const {choices,mixed,replays}=summarize(state.h)
+   el('trial').hidden=true
+   el('done').hidden=false
+   el('count').textContent='10 / 10'
+   el('title').textContent=choices.length===0?'还没有稳定偏好':choices.length===1?label(choices[0]):choices.length+' 组都很自然'
+   el('verdict').textContent=choices.length>1?choices.map(label).join('、')+'，两轮都选了 Good。':choices.length?'两次独立评价均为 Good。':'没有一组在两轮中都获 Good，暂不确定参数。'
+   el('repeat').textContent='共重播 '+replays+' 次。'+(mixed?'有 '+mixed+' 组在两轮中的评价不同。':'复测的评价一致。')
+   const grade=x=>x.good?'Good':'Bad'
+   const show=n=>n===null?'—':String(n)
+   el('control').hidden=choices.some(x=>x.t===0)
+   el('control').textContent='直接切换的两次评价为 '+state.h.filter(x=>!x.t).map(grade).join('、')+'。'
+   const rows=el('rows'),gaps=el('gaps')
+   rows.replaceChildren()
+   gaps.replaceChildren()
+   function append(body,content){
+     const tr=document.createElement('tr')
+     for(const cell of content){
+       const td=document.createElement('td')
+       td.textContent=cell
+       tr.append(td)
+     }
+     body.append(tr)
+   }
+   state.h.forEach((x,i)=>{
+     append(rows,[i+1,x.a+'%',x.t+' ms',x.plays-1,grade(x)])
+     append(gaps,[i+1,show(x.base),show(x.first),show(x.latest)])
+   })
+   el('text').value=['视觉连续性 · 十轮记录',el('title').textContent,el('verdict').textContent,el('repeat').textContent,'浏览器帧回调间隔（平时中位 / 首次最大 / 末次重播最大，ms）',...state.h.map((x,i)=>[i+1,label(x),grade(x),'重播 '+(x.plays-1),[x.base,x.first,x.latest].map(show).join(' / ')].join(' · '))].join(String.fromCharCode(10))
+   el('live').textContent='已完成。'+el('title').textContent
+ }
+ el('play').onclick=play
+ el('good').onclick=event=>vote(true,event.detail===0)
+ el('bad').onclick=event=>vote(false,event.detail===0)
+ el('again').onclick=()=>{if(phase==='vote')present()}
+ el('reset').onclick=()=>{
+   state=fresh()
+   lastVote=performance.now()
+   allowed=false
+   el('text').hidden=true
+   el('copy').textContent='复制结果'
+   root.querySelectorAll('details').forEach(d=>d.open=false)
+   trial=null
+   ready()
+   save()
+ }
+ el('copy').onclick=async()=>{
+   try{await navigator.clipboard.writeText(el('text').value);el('copy').textContent='已复制'}
+   catch{el('text').hidden=false;el('text').select();el('copy').textContent='请手动复制'}
+ }
+ document.addEventListener('keydown',event=>{
+   if(event.repeat||event.isComposing||event.ctrlKey||event.altKey||event.metaKey)return
+   if(!root.contains(event.target)&&event.target!==document.body)return
+   if(phase!=='vote')return
+   const key=event.key.toLowerCase()
+   if(key==='g'||key==='b'){event.preventDefault();vote(key==='g',true)}
+   if(key==='r'){event.preventDefault();present()}
+ })
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='watch')interrupt()})
+ for(const media of [reduced,blocked])media.addEventListener('change',()=>{allowed=false;if(phase!=='done')ready()})
+ window.addEventListener('openai:set_globals',event=>{
+   const remote=event.detail?.globals?.widgetState?.privateContent
+   if(!validate(remote)||phase==='watch'||phase==='vote')return
+   if(remote.id===state.id&&remote.h.length<=state.h.length)return
+   if(remote.id<state.id&&(state.h.length||lastVote!==-Infinity))return
+   trial=null
+   state=JSON.parse(JSON.stringify(remote))
+   if(state.h.length===10)done()
+   else ready()
+ })
+ if(state.h.length===10)done()
+ else ready()
+})()
+</script>
+</main></html>

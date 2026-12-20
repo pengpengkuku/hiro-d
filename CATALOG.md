@@ -1,0 +1,51 @@
+# HIRO D · 产物目录
+
+先按要做的事查找。对照 [生产流程](PRODUCTION.md) 判断成熟度。这里列的是仓库内可用入口和实际缺口，规划中的产品线不代表已经有成品。
+
+## 我想直接使用
+
+| 任务 | 最短入口 | 使用边界 |
+| --- | --- | --- |
+| 使用视觉总监技能 | [visual-director](SKILL.md) · [使用说明](README.md#使用视觉总监技能) | 下载完整仓库，保留目录结构 |
+| 检查分组与垂直节奏 | [09 判断与反例](standards/09.md) · [可调书页](lab/space-book.html) | PM-CONFIRMED · 10、26、10 px 仅适用于这两组图说 |
+| 理解 HIRO D 审美初版 | [《白瓷展》原图](assets/white-porcelain.png) · [07 作品与判断](standards/07.md) | PM-CONFIRMED · 认可整幅作品的优雅与分寸。具体构图、配色和比例随任务判断 |
+| 检查空间平衡与光学对齐 | [08 判断与验收](standards/08.md) · [同一条顶线](lab/space-light.html) · [同一排工具栏](lab/space-ui.html) | PM-CONFIRMED · 同行同列、光学对齐与两项反例。具体尺寸和光带参数仅供试样使用 |
+| 使用唤醒按键 Awake | [体验与调光](gallery/awake.html) · [HTML / React 接入](packages/awake/README.md) | [06 定稿](standards/06.md) · [跨场景已验证](verification/awake.md) · [装箱单](verification/awake-consumer.html) |
+| 使用水晶按钮 | [打开画廊](gallery/index.html) · [调用与验收](packages/sapphire/README.md) | [跨场景已验证](verification/sapphire.md) · [收藏报告](verification/consumer.html)。原生 HTML / React，视觉细节待评看 |
+| 让结果可比较、操作顺手 | [01 动线](standards/01.md) · [费用样册](assets/index.html) | 已确认的比较方式。读数变化遵循 05 |
+| 提取蓝色与材质 | [02 内润的蓝](standards/02.md) · [原画](assets/after-rain.png) · [调光](assets/light.html#studio) · [切面反光](lab/crystal.html) | 主视觉与试样。历史按钮按压会缩小、增亮，别拿它当生产实现 |
+| 判断光照与按压 | [03 光照一致性](standards/03.md) | 日常按钮在原位收暗，取代 02 样本的按压行为 |
+| 表示商品规格颜色 | [04 商品色样](standards/04.md) | 保留色名，色样与品牌材质分开。尚无独立组件 |
+| 保持视线、焦点和阅读进度 | [05 视觉连续性](standards/05.md) · [手感实验](lab/motion.html) | 原则已确认，统一毫秒数未确定。实验暂停，供回看 |
+| 阅读 Markdown | [试读工作室 README](gallery/reading.html) · [正文 CSS](packages/markdown/markdown.css) · [用法](packages/markdown/README.md) | PM-CONFIRMED · 阅读样式已定稿，沿用接入方的渲染器 |
+| 体验 Streamdown 整页阅读 | [打开设计指南](gallery/streamdown.html) · [串流回放](gallery/streamdown.html?play) · [复验说明](packages/streamdown/README.md) | PROVISIONAL · 独立试样，保留上面的阅读定稿 |
+| 比较三种阅读顺序 | [字号与间距](research/typography.md) · [三版试排](lab/typography.html) | PROVISIONAL。看过「逐项核对」不等于整套参数定稿 |
+
+## 研究与来源
+
+- [一只碗的距离](research/space.md) · [展厅](lab/space.html) · [固定总量的书页](lab/space.html#book) · [工作台](lab/space.html#work)。展厅结论见 08，书页局部定稿见 09，工作台分栏仍在研究。
+
+- [蓝的分寸 · 色彩层级](research/color.md) · [光隙、书页、选择和同色对照](lab/color.html)。PROVISIONAL。研究艺术作品如何影响界面用色，附已有定稿取值和明暗对比。多选为本地演示。
+
+- [设计审美选读](research/reading.md) · [Apple 研读](research/apple.md) · [交互练习](lab/apple.html) · [《雨后》创作记录](research/rain.md)。外部作品是参考，进入规范的取舍见 01–05。
+- 01–05 和 assets 取自共创时的 visual-director 资料，保留相对链接和旧样本。03–05 与已交付的三份规范逐一核对相同。《雨后》原图 SHA-256 以 7CFC159573AB 开头。
+- FBA《動線版》是 01 的原项目定稿，原件指纹 D91426F05D8C。这里保留离线样册与取舍，完整业务应用、旧草稿、录屏与重复压缩包留在原项目。
+- 先前 HIRO 合成数据评审曾观察到切换对话丢草稿、工作台返回错位、窄屏标题消失、预览挤动阅读区。这些是复验线索，尚未在当前线上版本核实。
+- 历史十轮五级评分没有选出稳定胜者。当前手感试样支持 Good / Bad 与重播，两版结果不能混为同一份数据。
+
+## 产品地图
+
+| 产品线 | 已有基础与下一处缺口 |
+| --- | --- |
+| 基础设计 | 01、05 与三版排版试样。字号、间距尚无全局定值 |
+| 材质 | 02、03 与原画取色。真实 HDR 未测 |
+| 动效 | 05、手感实验与 06 唤醒按键。亮灭时间只适用于这颗按键 |
+| 交互 | 01、03 的命中与反馈。磁吸仍是研究题 |
+| 元件 | 唤醒按键与水晶按钮各有入口。按使用场景选择 |
+| 交互模式 | 费用对照与恢复。跨对话返回待验证 |
+| 空间布局 | 08 光学对齐与 FBA 宽窄屏样本。明细展开的位移已有独立试样，实际产品仍待验证 |
+| 数据可视化 | 费用与差额。图表尚无通用实现 |
+| AI 体验 | HIRO 的阅读与返回线索。长任务全程待观察 |
+| 艺术指导 | 《雨后》与选读。未指定唯一视觉风格 |
+| 声音 | 尚无产物 |
+| 品质验证 | 随各作品记录实际验证与反例。用户评价单独记录 |
