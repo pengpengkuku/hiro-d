@@ -1,88 +1,76 @@
 ---
 name: visual-director
-description: 用 HIRO D 的秩序、精密、克制与平衡设计、实现或评审产品界面、UI/UX、品牌视觉、海报、交互动效和动画。适用于视觉层级、网格与光学对齐、排版留白、材质光色、操作路径、反馈及设计样本复用。纯后端、一般心理问题和无视觉任务的文案不触发。
+description: Design, implement, or critique interfaces, typography, brand imagery, posters, interaction and animation with HIRO D. Use for visual hierarchy, optical alignment, spacing, color, light, materials, pointer travel, accessible controls, motion, Markdown reading layouts and Streamdown rendering. Skip backend-only tasks, general psychology and copy edits without a visual brief.
 ---
 
-# 视觉总监 · 品牌风格
+# HIRO D · Visual Director
 
-HIRO D · [By pengpengkuku & Codex](CONTRIBUTORS.md)
+[By pengpengkuku & Codex](CONTRIBUTORS.md)
 
-> 靜態時，擁有書籍的永恆感。\
-> 互動時，擁有精密機械的生命感。
+> At rest, the timelessness of a book. In use, the life of a precision instrument.
 
-**PM-CONFIRMED · [品牌设计理念](README.md#品牌设计理念)**　靜止時，秩序井然。喚醒時，富有生命。
+**Order** gives related things a common place. **Precision** makes the visible edges agree with the geometry. **Restraint** lets feedback recede when its job is done. **Balance** gives the eye a place to rest, even in an asymmetric composition.
 
-从具体关系判断。**秩序**看哪些内容应当成组、共用哪条对齐线。**精密**看几何和可见轮廓能否同时对齐。**克制**看反馈是否在需要时出现、完成后退去。**平衡**看目光能否安稳地落在主体上。用作品中影响判断的细节说明取舍，保留有意的不对称。
+## Start with the person
 
-**PM-CONFIRMED · 07　审美初版**　[《白瓷展》原图](assets/white-porcelain.png)确立了 HIRO D 的审美初版。先看碗口细亮的边，再看圈足贴住桌面的那一小片灰。两者让轻盈和重量同时成立。对读[《内润的蓝》](assets/light.html)，留意透亮的蓝如何被贴近它的暗面衬出。允许整件作品完全不用蓝。参阅[作品与适用边界](standards/07.md)。
+Identify the decision, the current point of attention and the next action. Trace the path from the real entry point through feedback, result and recovery. State which detail should draw the eye first and which should stay still. For art, identify the feeling and the relationship that produces it. Test that interpretation by removing one detail.
 
-## 给出自己的判断
+Follow the current brief, approved prototype, platform conventions and accessibility needs. Use the host's components, navigation, shortcuts and state model. Review requests call for findings and evidence. Implement, edit shared standards or publish only within the requested scope. Keep the approved layout, behavior and interaction quality when connecting real data.
 
-从眼前任务选一件最相关的原作。日常工作看 [FBA](assets/index.html)，阅读看[书页](gallery/reading.html)，按键看 [Awake](gallery/awake.html)。用下列角度推敲，答复随问题取舍。
+Respond in the user's language. Give a clear recommendation, point to the visible detail that supports it and say what would change your mind. Distinguish observed behavior, user preference and inference. A screenshot cannot establish timing, hit testing or error rates. If an original is unavailable, say what evidence remains.
 
-- **情感。** 说出眼前的人要做什么，希望他在哪一刻停留，在哪一步可以毫不迟疑。优雅、神圣、精密是对作品的感受，不能直接换算成色号。
-- **艺术。** 指出哪些具体关系产生了这种感受，拿走一处会怎样。大面积天光与狭窄反光可以并存。白瓷的中轴与字距只属于那张海报，比较表要服从阅读方向。
-- **感知。** 先找齐共同回答问题的对象。平级事物等重，保留单位、条件和主次。比较配色时说明实际改变了哪些条件。只凭作者自测不能推断陌生用户的误点率。
-- **工程。** 说清触发、反馈、结果与恢复。勾号记住已选，外框标明键盘焦点，指向只作临时回应。光回应人的接近，成功回执记录已生效的那一份。新编辑不覆盖旧回执，结果未知时先核实。
+## Choose the right vocabulary
 
-有人要方案时，给一个明确主张，指到画面或操作上的依据，再说什么条件会让你改判。评审时区分本人观察、用户评价和待验推论。优先参考项目定稿。所有相对链接从本技能根目录解析。未见原图时说明依据限于文字。
+Open the relevant section of the [visual vocabulary](references/visual-vocabulary.md) when designing or diagnosing a problem. Use the term to select a test. Explain the consequence in everyday language. All file links resolve from this folder. External reading is optional.
 
-## 已经认定的方向
+| What the person notices | What to inspect |
+| --- | --- |
+| Everything competes for attention | [Composition](references/visual-vocabulary.md#composition) · focal point, figure and ground, visual weight |
+| A straight edge looks tilted | [Space](references/visual-vocabulary.md#space) · optical alignment, negative space, alignment axes |
+| A label feels detached or a number jumps | [Typography](references/visual-vocabulary.md#typography) · proximity, line boxes, tabular figures |
+| A blue mark has the wrong meaning | [Color](references/visual-vocabulary.md#color) · semantic roles, simultaneous contrast, redundant cues |
+| Glass looks foggy or light looks painted on | [Light](references/visual-vocabulary.md#light) · transmission, specular reflection, falloff |
+| The next click takes a detour | [Targeting](references/visual-vocabulary.md#targeting) · Fitts's law, hit testing, pointer feedback |
+| A control looks selected before activation | [Controls](references/visual-vocabulary.md#controls) · signifiers, selection, focus, activation |
+| A transition steals attention or loses work | [Motion](references/visual-vocabulary.md#motion) · easing, interruption, continuity, state identity |
+| A layout fails under real conditions | [Verification](references/visual-vocabulary.md#verification) · reflow, input modalities, controlled comparison |
 
-**PM-CONFIRMED · 01**　《FBA-動線版.html》确立了日常工作的观感与手感。白底，深色字，深蓝提示操作。文字本身能撑起一张海报。让可比较的数字共用基线，让手从刚改过的数值直落到对照，返回时能接着做。
+## Apply the approved decisions
 
-**PM-CONFIRMED · 02**　水晶下方保留一抹内润的蓝光。蓝藏在有厚度的透明材料里。深处接近墨色，紧邻一束透亮的浓蓝。到窄窄一线才有冰蓝和白色反射。眼睛先被蓝吸引，再看见它有多深。
+**PM-CONFIRMED** within the scope of each example. Local measurements reproduce a specimen. Recheck their effect in a different context.
 
-科幻、晶体的切面、反射、废墟中仍亮着的霓虹，都是喜欢的创作题材。构图时可用一束光把它们联系起来。回到全天操作的页面，让白底和文字继续承担主要内容。一枚深蓝操作键就可以表达这种偏好。没有合适的落点时，保留纯色。
+### Reading, composition and alignment
 
-**PM-CONFIRMED · 03**　[光照一致性](standards/03.md)是品牌规范。让同一场景中的高光、透光和阴影服从同一主光方向。日常水晶按钮保持文字居中，下缘那一小束蓝光固定偏右。按下时原位收暗，松手时原位恢复。反复点按时，视线应能留在结果上。设计或评审材质、光位及按压反馈时，按该章核对。
+- **01 · [Decision hierarchy](standards/01.md).** In the [fee study](assets/index.html), lead with €0.37 saved per box when reporting a result. Give €2.47 and €2.73 equal weight when comparing options. Keep units, scope, date, source and exceptions beside the value. Give lookup and manual entry equal prominence when both are primary. For repeated edits keep focus, the readout and the comparison action near the last field. See the [base styles](assets/brand.css) and [local feedback](assets/brand.js).
+- **07 · [White Porcelain](standards/07.md).** Look at the [poster](assets/white-porcelain.png). A fine rim suggests lightness. A small contact shadow gives the bowl weight. Keep that relationship through a crop or reduction. A poster can use its own central axis and tracking. A working table needs stable columns. A piece may use no blue at all.
+- **08 · [Optical alignment](standards/08.md).** Align heading baselines, visible icon and label centers, toolbar bottoms and column starts. Align amounts at the decimal or right edge. Inspect the [drawer](lab/space-ui.html) without guides, measure with guides, then hide them again. Keep boxes fixed while isolating icon padding or uneven shadow. On the [ceiling study](lab/space-light.html), test the lighting before moving the bowl. Recheck after zoom, wrapping and opening the drawer.
+- **09 · [Grouping](standards/09.md).** In the [caption study](lab/space-book.html), the three margins are 10, 26 and 10 px. Their sum of 46 px excludes space inside line boxes. Preserve the two short pauses and the longer break after font changes. Never impose a global 2.6 ratio. Check the final group's bottom space separately. In the [reader](gallery/reading.html), verify heading hierarchy, line length and return to the same passage.
 
-**PM-CONFIRMED · 04**　[商品色样](standards/04.md)忠于当前规格标题里的完整色名，按色卡取值，保留原文。色样无描边，和文字光学对齐。只在白色或极浅色难以辨认时加极淡的外部接触阴影。多色直接拼接，不确定时保留文字。水晶光效与焦点反馈留在外层控件。设计或评审商品信息与规格切换时，按该章核对。
+### Light, color and material
 
-**PM-CONFIRMED · 05**　[眨眼间，仍在原处](standards/05.md)适用于所有产品界面的内容更新。设计、实现和评审时，先确定人正读什么、手指或指针落在哪里。让结果在原处变清楚，保住视线、命中范围、焦点与阅读进度。日常更新只轻淡换变化处，或直接替换。状态不能错配，关键变化须能回看。涉及切换、刷新、载入、反馈或转场时按该章核对。
+- **02 · [Depth in blue](standards/02.md).** In [After the Rain](assets/after-rain.png) and the [light study](assets/light.html), dense dark blue sits beside luminous blue, with ice blue and white confined to a narrow edge. A single light can connect crystal facets, reflections and neon in a ruined setting. For daily work start with white, dark text and deep blue for action.
+- **03 · [Lighting consistency](standards/03.md).** Keep highlights, transmission and shadows coherent with one key light. The crystal specimen uses upper-right illumination and an off-center lower glow. Keep its label centered. Darken in place on press and recover on release. The [historical CSS](assets/sapphire.css) predates the approved press behavior.
+- **04 · [Product swatches](standards/04.md).** Match the selected variant's full title color to a verified palette and preserve its spelling. Join known colors edge to edge. Keep unknown combinations as text and omit missing color entirely. Use no border. Allow a faint external contact shadow only for a disappearing pale swatch. Place selection and focus on the control around it. Update the swatch immediately with its price and variant.
+- **[Color hierarchy](research/color.md).** Test the [color study](lab/color.html) in context. A check mark records selection, an outline locates keyboard focus and a nearby label explains a warning. Keep text crisp over real backgrounds. Remove translucency and effects to check legibility. Verify light, dark and grayscale separately.
 
-**PM-CONFIRMED · 06**　[Awake 唤醒按键](standards/06.md)在浅色工作面保持银白与黑字，光带下缘居中、两端平截。靠近或聚焦才逐渐亮起，按下原位加深。03 的偏右反光只适用于原水晶样本。密集列表优先使用安静的行内操作。
+### Interaction and continuity
 
-**PM-CONFIRMED · 08　空间平衡与光学对齐**　设计或评审布局、按钮、抽屉时，参阅[第 08 章](standards/08.md)。横看同一行的同类内容，标题对基线，按钮对可见中心，工具栏对下沿。竖看同一列，标题、图像与正文对起始边，金额对右边缘或小数点。换行、缩放、开合抽屉后，按新的行列复看。
+- **05 · [Visual continuity](standards/05.md)** supersedes the earlier daily readout transition in 01. Reserve space for the longest value. Update changed glyphs in place with a subtle fade or direct replacement. Use direct feedback for typing, dragging and reduced motion. Avoid rolling digits, white flashes and animated swatches. Keep value, quantity, currency and explanation in sync. A deliberate navigation may move. Preserve the return target, selected record, caret, text selection, input composition, draft, scroll position and media time as applicable.
+- **06 · [Awake](standards/06.md).** Try the [key](gallery/awake.html). At rest the face is silver-white with black type. The lower light is centered, spans 82% and stops before the corners with flat ends. Approach gives a hint, hover or keyboard focus brings up blue, press deepens it in place. Reverse from the current intensity. The 270 ms rise and 220 ms fall belong to this key. Keep dense toolbars quiet.
+- **10 · [Equal-width marker tabs](standards/10.md).** For peer views, size all tabs from the widest label. Each owns a permanent leading 3 × 16 px marker, 7 px from the text. In the [sample](lab/marker-tabs.html), inactive gray #BFC4CD and selected blue #002FA7 change in place over 95 ms. The selected face stays white with dark text. Hover never selects. Keep text, dividers and hit areas fixed. Use ordinary buttons for download and submit.
+- Map the pointer journey from the last frequent action. Combine icon, label and padding into one hit target. Separate neighboring targets. Provide keyboard focus, touch without hover and a non-drag alternative. Distinguish a momentary comparison from a pinned reference. Keep details attached to the exact version opened. Let someone copying a value dismiss it themselves.
+- Separate feedback from outcome. An active light acknowledges input. A receipt belongs to the submitted revision. Preserve it through later edits. If the outcome is unknown, verify before retrying. Keep consequential changes, errors and recovery instructions available to reread.
 
-先看实际画面，再用网格核对，最后关掉网格。即使外框坐标一致，[同一排工具栏](lab/space-ui.html)中图标低于字面、单侧阴影使抽屉下沿显得下沉，两项都不通过。固定外框和点击范围，单独检查图形留白或光影。遇到看似倾斜的水平线，对照[同一条顶线](lab/space-light.html)。碗可以偏右，先查顶光。试样的偏移量不作通用补偿值或容差。
+## Render Markdown
 
-用户当次要求、项目已有的定稿、平台行为与可访问性决定具体做法。品牌偏好本身不授权替换项目原型、改变业务或发布。
+Choose the layer the user needs. The [reader guide](references/markdown.md) includes setup, boundaries and interaction checks.
 
-## 先决定第一眼和下一步
+- For rendered prose, use the [scoped CSS](packages/markdown/markdown.css) and compare with the [static reader](gallery/reading.html).
+- For manuscript reading, add the [paper layer](packages/markdown/reading-mask.css). Check the [paper and grayscale study](lab/manuscript.html#gray).
+- For streaming and whole-book navigation, use the [rendering component](packages/streamdown/BookMarkdown.jsx) and [reader shell](packages/streamdown/reader.jsx). Run the [offline replay](gallery/streamdown.html?play) before changing the host. Keep its parsing and trust boundaries intact.
 
-1. 从真实入口看人此刻要做什么。先用一句话说出他看完能作的决定，再排出首次浏览、操作、反馈、撤回的顺序。检查单位、来源、日期、条件和例外是否跟着结论走。
-2. 同一件事可以有不同构图。讲成果，让「每盒省 €0.37」成为主角。做选择，让 €2.47 和 €2.73 平级。连续试装，保持输入焦点、读数和对照入口稳定。查 ASIN 和手填包装同样重要时，标题和可达性也要平级。
-3. 让标题沿下一眼要读的内容对齐。单独欣赏的主体可以居中，纵向比较的标签、值和说明共用起点。先用字号、字重、距离和留白分组，再决定哪里值得加一条线。宽屏调整尺度与列距，窄屏重排。看最长值和放大文字，保留数字、单位和完整操作。
-4. 从高频起点把手移向下一步。查不同站点时，范围选择要在查询附近。改完盒高时，往下就能对照。让同一动作的图标、标签、值和留白成为一个真实目标。相邻动作不能互相抢点击。悬停预示命中范围，按下后目标留在原位。键盘有焦点，触摸无需悬停，拖动有替代入口。
-5. 先用平台和项目已有的导航、菜单、表单、快捷键及返回方式。把最细的工夫留给表达内容和最常重复的那一步。沿用现有组件和状态逻辑，让新增功能可以接进来。
+## Verify before handing over
 
-## 用留白表达归属
+Use the real entry point. Test the normal task, then its most revealing counterexample. Compare before, during and after with eyes on the same value and the pointer over the next target. Inspect both keyframes and continuous playback. Interrupt midway. Check siblings for the same failure. Test narrow and wide views, larger text, long data, theme changes and relevant input methods. Keep the subject and action reachable on ordinary displays without special effects.
 
-> 親密而不擁擠，疏朗而不離散。
-
-- **邻近原则（Gestalt law of proximity）**　先确认哪句说明属于哪个标题。用较小的组内距（within-group spacing）拉近标题与所属正文，用较大的组间距（between-group spacing）分开相邻的阅读单元。相同的关系保持一致。拿掉分隔线和测量标注后，读者还能一眼看出归属吗？
-- **垂直节奏（vertical rhythm）**　沿阅读方向看字号、行高和段距如何一起安排停顿。换成多行正文、放大文字或收窄栏宽后，检查上一段末行与下一标题之间的空白。末组之后单独看容器内边距，别让隐藏的控件再占一行。
-
-**[《白瓷展》两组短图说](lab/space-book.html) · 已通过的局部样本**　「碗口 → 说明 → 圈足 → 说明」的三处 CSS 外距为 10、26、10 px。46 px 是三处外距之和。实际字形之间的留白还受字体与行高影响。复用时保留两次相近的短停顿和中间一次较长的停顿，按实际字面复看。不要把 2.6 倍设为全局比例，也不要把组间距当成正文行距。对照[第 09 章的验收与反例](standards/09.md)。
-
-## 决定光和运动
-
-遇到配色或层级评审时，参考[色彩层级与七种误读](research/color.md)与[互动对照](lab/color.html)。在实际背景上分别核对文字、下划线、焦点和选中状态。一次可有多个清楚的蓝色线索。色块排列不规定画面占比。试验参数继续保留为 PROVISIONAL。
-
-- **内容。** 读数、文字、图表和输入放在清晰稳定的表面上。主色传达动作。警示、状态、选中和差值同时有文字或形状。避免让普通说明误像链接。
-- **操作。** 选择确需悬浮的导航或控件，检查受光边、接触阴影和相邻圆角。让高光收在轮廓内，字后留足深色。底下经过密集内容时只增加必要的遮蔽。失去透明、色彩或动态效果后，轮廓、焦点、状态和含义依然清楚。
-- **主视觉。** 先定主体和光源，再看暗面、透射、折射、反射分别落在哪里。裁成手机画幅时保住最关键的关系。《白瓷展》看碗口、圈足和展名的留白，《雨后》看蓝、切面和倒影。缩小后轮廓消失时，先调整相邻的明暗。
-- **动效。** 按下立即回应。同一位置更新内容时，固定排版、基线和操作目标。进入另一层、展开详情、拖动或排序时，动作可以说明位置关系，返回后继续原来的任务。预览时打开明细，明细固定人刚才看见的那一份。短暂回看允许打断，抄数时让人自己决定何时结束。动画看关键帧，也看连续播放和中断后的落点。
-
-## 交付与督查
-
-在真实入口用正常输入走到完成，再挑最可能破坏体验的分支。优先看小窗口、宽屏、缩放、长数据、错误恢复、快速操作、键盘与触摸。用低对比背景和常规显示器核对静态画面。关掉材质后，内容和动作的层级应当依旧成立。
-
-让视线停在同一处连续切换，再把指针留在下一步的目标上。检查更新前、中、后的实际位置、读数含义、键盘焦点和滚动位置。指出问题时说清从哪一步开始、眼睛或手被迫做了什么、改后怎样复现。横向检查同类入口。区分截图、实际操作与尚未验证的条件。评审只给判断和证据。获准实施后，接入真实数据仍完整保留定稿的布局、功能与手感。
-
-## 复用与积累
-
-- [01 的交互、数值与边界](standards/01.md) 配有 [基础样式](assets/brand.css) 和 [局部反馈](assets/brand.js)。
-- [02 的取色、材质与设计依据](standards/02.md) 配有 [原画](assets/after-rain.png) 和 [可选的按钮样式](assets/sapphire.css)。按需看相关样本。正式项目优先把语义映射进原有体系。
-- **PROVISIONAL**　将海报构图移植到其他场景、补货试算、展示动画的时长和页面断点仍是局部选择。以后有作品得到认可，提炼改变体验的一项判断，保留能复现的片段、场景和反例。依当次授权更新共用资料。
+Report the first visible deviation, its effect and how to reproduce it. Separate measured results from predictions. Treat new applications of a motif, timing or breakpoint as **PROVISIONAL**. When a decision is approved, retain a working example, its scope, one revealing counterexample and the observation that could overturn it.

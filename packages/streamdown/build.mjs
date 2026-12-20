@@ -26,6 +26,7 @@ const chapters = [
   ["awake", "3", "唤醒按键", "standards/06.md"],
   ["use", "3.1", "按键接入", "packages/awake/README.md"],
   ["check", "3.2", "装箱单与交接", "verification/awake.md"],
+  ["marker-tabs", "3.3", "等宽竖标按钮", "standards/10.md"],
   ["crystal", "4", "水晶按钮", "packages/sapphire/README.md"],
   ["proof", "4.1", "首件验收", "verification/sapphire.md"],
   ["reading", "5", "设计审美选读", "research/reading.md"],
@@ -46,7 +47,8 @@ const data = chapters.map(([id, no, title, file]) => {
     if (!existsSync(dest)) throw Error("Missing link " + dest);
     const chapter = chapters.find((c) => join(root, c[3]) === dest);
     if (chapter) return "](#" + chapter[0] + (fragment ? "/" + fragment : "") + ")";
-    return "](" + relative(gallery, dest).split(sep).join("/") + args + ")";
+    // Streamdown normalizes ../ links to absolute paths. Preserve the repository path.
+    return "](/" + relative(root, dest).split(sep).join("/") + args + ")";
   });
   return { id, no, title, body };
 });

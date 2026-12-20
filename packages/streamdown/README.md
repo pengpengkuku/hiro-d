@@ -35,7 +35,7 @@
 
 [BookMarkdown.jsx](BookMarkdown.jsx) 处理文章与标题锚点。[reader.jsx](reader.jsx) 处理导航、阅读状态、搜索、打印和回放。[reader.css](reader.css) 包含整页样式和全局选择器，只在独立阅读页使用。只需正文时取 .chapter 相关规则与颜色变量，保留宿主的安全处理和自定义组件。
 
-[build.mjs](build.mjs) 按清单读取仓库内 22 篇文章并生成离线脚本与授权清单。源稿改变后需重建。构建时分别传入已有模块目录与 esbuild 目录，无需在仓库安装依赖。
+[build.mjs](build.mjs) 按清单读取仓库内 23 篇文章并生成离线脚本与授权清单。源稿改变后需重建。构建时分别传入已有模块目录与 esbuild 目录，无需在仓库安装依赖。
 
 ```sh
 node packages/streamdown/build.mjs <node_modules目录> <esbuild目录>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白瓷展導覽 · HIRO D 豎標試樣</title>
+<style>
+  * { box-sizing: border-box }
+  body {
+    margin: 0;
+    color: #090a0c;
+    background: white;
+    font: 14px/1.65 system-ui, "Microsoft JhengHei UI", "PingFang TC", sans-serif;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 24px clamp(16px,3.2vw,32px) }
+  header { display: flex; gap: 12px 16px; flex-wrap: wrap; align-items: center;
+    padding-bottom: 14px; border-bottom: 1px solid #e4e6ea }
+  h1 { margin: 0; font-size: 23px; font-weight: 700; line-height: 30px }
+  small { font-size: 12px; color: #636871; font-variant-numeric: tabular-nums }
+  header small { margin-left: auto }
+  section { padding-block: 18px }
+  h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.5; font-weight: 650 }
+  p { margin: 12px 0 0; max-width: 42em }
+  .switcher {
+    --ink: #002fa7;
+    --quiet: #bfc4cd;
+    --bar: 3px;
+    --height: 16px;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    width: max-content;
+    max-width: 100%;
+    align-items: stretch;
+    padding: 2px;
+    gap: 2px;
+    background: #f6f7f9;
+    border: 1px solid #e1e3e7;
+    border-radius: 7px;
+  }
+  .switcher button {
+    font: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    min-width: 0;
+    min-height: 32px;
+    overflow-wrap: anywhere;
+    padding: 0 13px 0 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #414751;
+    cursor: pointer;
+    transition: background-color 95ms, box-shadow 95ms, color 95ms;
+  }
+  .switcher button::before {
+    content: "";
+    flex: 0 0 var(--bar);
+    height: var(--height);
+    border-radius: 1px;
+    background: var(--quiet);
+    transition: background-color 95ms ease-out;
+  }
+  .switcher [aria-selected="true"] {
+    background: #fff;
+    color: #07080a;
+    box-shadow: 0 1px 3px #10182c1c, 0 0 0 1px #10182c06;
+  }
+  .switcher [aria-selected="true"]::before { background: var(--ink) }
+  @media (hover: hover) {
+    .switcher [aria-selected="false"]:hover { background: #eceef2; color: #111 }
+  }
+  .switcher button:focus-visible, section:focus-visible {
+    outline: 2px solid #002fa7;
+    outline-offset: 2px;
+    z-index: 1;
+  }
+  @media (pointer: coarse) { .switcher button { min-height: 44px } }
+  @media (prefers-reduced-motion: reduce) {
+    .switcher button, .switcher button::before { transition: none }
+  }
+  @media (forced-colors: active) {
+    .switcher [aria-selected="true"] { outline: 1px solid Highlight }
+    .switcher button::before { forced-color-adjust: none; background: GrayText }
+    .switcher [aria-selected="true"]::before { background: Highlight }
+  }
+  @media (max-width: 520px) {
+    header { gap: 12px }
+    header small { order: 1 }
+    .switcher { order: 2 }
+  }
+</style>
+<main>
+  <header>
+    <h1>白瓷展導覽</h1>
+    <div class="switcher" role="tablist" aria-label="白瓷展導覽">
+      <button type="button" id="interview" role="tab" aria-controls="questions" aria-selected="false" tabindex="-1">訪談</button>
+      <button type="button" id="plan" role="tab" aria-controls="roadmap" aria-selected="true">開發計劃</button>
+    </div>
+    <small>HIRO D · 試樣 10</small>
+  </header>
+  <section id="questions" role="tabpanel" aria-labelledby="interview" tabindex="0" hidden>
+    <h2>觀眾在碗前停了多久？</h2>
+    <small>展廳訪談 · 觀察記錄</small>
+    <p>先讓觀眾看碗，再請他指出最先留意的地方。是碗口的一線白，還是圈足下那一小片灰？</p>
+  </section>
+  <section id="roadmap" role="tabpanel" aria-labelledby="plan" tabindex="0">
+    <h2>讓文字跟著視線走</h2>
+    <small>展廳導覽 · 第一版</small>
+    <p>先看完整的白瓷碗，再依序讀碗口和圈足的圖說。讀到哪裡，都能對照原作。</p>
+  </section>
+</main>
+<script>
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function selectTab(next) {
+    for (const tab of tabs) {
+      const selected = tab === next;
+      tab.tabIndex = selected ? 0 : -1;
+      tab.setAttribute('aria-selected', String(selected));
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+    }
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', event => {
+      const positions = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      if (!Object.hasOwn(positions, event.key)) return;
+      event.preventDefault();
+      const next = tabs[positions[event.key]];
+      selectTab(next);
+      next.focus();
+    });
+  });
+</script>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>展览手记 · HIRO D</title>
+    <link rel="stylesheet" href="../packages/markdown/markdown.css" />
+    <link rel="stylesheet" href="../packages/markdown/reading-mask.css" />
+    <link rel="stylesheet" href="manuscript.css" />
+  </head>
+  <body>
+    <main>
+      <header><strong>HIRO D</strong><a href="../gallery/reading.html">工作室手册</a></header>
+      <h1>展览手记</h1>
+      <div class="library">
+        <button class="cover" data-page="porcelain">
+          <img src="../assets/white-porcelain.png" width="1774" height="887" alt="" />
+          <span>白瓷展</span><strong>一只碗的重量</strong>
+          <span class="intro">从碗口的亮线，看到圈足下的一小片灰。</span>
+          <span class="open">阅读文稿　→</span>
+        </button>
+        <button class="cover" data-page="rain">
+          <img src="../assets/after-rain.png" width="1672" height="941" alt="" />
+          <span>雨后</span><strong>桥下的蓝</strong>
+          <span class="intro">一束光穿过晶体，在水面上散开。</span>
+          <span class="open">阅读文稿　→</span>
+        </button>
+      </div>
+    </main>
+
+    <section hidden class="hd-reader" aria-labelledby="doc-name">
+      <header class="toolbar">
+        <div class="identity">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14" />
+          </svg>
+          <span id="doc-name"></span><span class="series">·　展览手记</span>
+        </div>
+        <fieldset class="view" aria-label="色彩预览">
+          <label><input type="radio" name="view" value="color" checked /><span>原色</span></label>
+          <label><input type="radio" name="view" value="gray" /><span>灰阶</span></label>
+        </fieldset>
+        <button id="adjust" popovertarget="settings" aria-label="阅读设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h4m5 0h9M3 17h9m5 0h4" />
+            <circle cx="9.5" cy="7" r="2.5" />
+            <circle cx="14.5" cy="17" r="2.5" />
+          </svg>
+          设置
+        </button>
+        <button id="close" aria-label="返回书目" title="返回书目 (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+        <div popover id="settings" role="group" aria-label="阅读设置">
+          <div class="type-size">
+            <span>字号</span>
+            <button id="smaller" aria-label="减小字号">−</button>
+            <output id="size" aria-label="字号比例">100%</output>
+            <button id="larger" aria-label="增大字号">+</button>
+          </div>
+          <label class="option">粗体正文<input type="checkbox" id="bold" /></label>
+          <label class="option">增强对比度<input type="checkbox" id="contrast" /></label>
+          <fieldset>
+            <legend>纸张底色</legend>
+            <div class="tones">
+              <label><input type="radio" name="tone" value="#FFFFFF" /><span>纯白</span></label>
+              <label
+                ><input type="radio" name="tone" value="#F0EBDC" checked /><span>米白</span></label
+              >
+              <label><input type="radio" name="tone" value="#E2EAF2" /><span>青灰</span></label>
+              <label><input type="radio" name="tone" value="#DFEBDD" /><span>豆绿</span></label>
+            </div>
+          </fieldset>
+          <div class="density">
+            <label for="opacity">纸色浓度</label><output for="opacity" id="amount">27%</output>
+          </div>
+          <input id="opacity" type="range" min="0" max="100" value="27" />
+          <div class="reset">
+            <code id="hex" title="原色纸张色值">#FBFAF6</code><button id="reset">恢复默认</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="hd-scroll" tabindex="0" role="region" aria-label="文稿正文">
+        <article id="porcelain" class="hd-markdown" tabindex="-1">
+          <h1>一只碗的重量</h1>
+          <p>先看碗口。</p>
+          <p>
+            从左边起，有一条很细的白线。它绕到碗的背面，几乎消失在同样明亮的背景里。再往右一点，瓷沿又显了出来。眼睛沿着这一圈走完，才察觉到碗有多薄。
+          </p>
+          <p>再看桌面。圈足下的一小片深灰，托住了整只碗的重量。</p>
+          <figure>
+            <img
+              src="../assets/white-porcelain.png"
+              width="1774"
+              height="887"
+              alt="薄胎白瓷碗置于浅灰背景前，碗口是细亮的椭圆，阴影向右舒展。"
+            />
+            <figcaption>《白瓷展》　HIRO D</figcaption>
+          </figure>
+          <h2>留给光的位置</h2>
+          <p>
+            瓷碗左侧最亮的地方，离轮廓还有一点距离。光从背后穿过薄胎，到了碗腹慢慢散开，像被盛在里面。
+          </p>
+          <p>
+            右侧的灰比左侧深。顺着它往下看，弧线先收紧，到了圈足又直起来。两段曲线交接的地方很短，却足以让人想象，指尖托住它时会碰到哪里。
+          </p>
+          <h2>把手放在画面上</h2>
+          <p>用一根手指挡住圈足下面的影子，只留碗身。停一会儿，再把手移开。</p>
+          <p>同一只碗，刚才仿佛悬着，现在又稳稳地落回桌上。</p>
+          <p>
+            最后再看展名。三个字散开，下面留了一段空白。读完最后一个字，视线恰好落在碗口最远的那一边。
+          </p>
+        </article>
+
+        <article id="rain" class="hd-markdown" tabindex="-1" hidden>
+          <h1>桥下的蓝</h1>
+          <p>雨停了。桥下的灯还亮着。</p>
+          <p>
+            第一眼望过去，水面上有许多光。视线最后停在晶体下方，那里有一小束蓝，紧挨着一块近乎墨色的切面。
+          </p>
+          <p>
+            顺着这束光一直往下看。它在接近水面的地方收成一个尖角，过了尖角，又在细小的波纹里一层层铺开。
+          </p>
+          <figure>
+            <img
+              src="../assets/after-rain.png"
+              width="1672"
+              height="941"
+              alt="雨后的桥下，蓝光透过晶体，在水面留下倒影。"
+            />
+            <figcaption>《雨后》　HIRO D</figcaption>
+          </figure>
+          <h2>隔着一层水</h2>
+          <p>
+            晶体里面的蓝有清楚的边，到了水面，边就断了。一道倒影被涟漪截成许多短线，长短不同，方向却彼此呼应。
+          </p>
+          <p>
+            试着把视线从水面慢慢移回那块暗面。越靠近它，蓝色越显得透亮。最亮的地方只留下一线，晶体的厚度却从这里显了出来。
+          </p>
+          <h2>灯还亮着</h2>
+          <p>
+            远处的桥、桥下的灯和水面之间，留着一段安静的灰。目光可以从这段灰穿过去，去看更远的地方，也可以沿着倒影走回来。
+          </p>
+          <p>再看最初那一束蓝。它还在原处。</p>
+        </article>
+        <button id="next"></button>
+      </div>
+    </section>
+    <script src="manuscript.js"></script>
+  </body>
+</html>

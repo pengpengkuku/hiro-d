@@ -7,6 +7,7 @@
 | 任务 | 最短入口 | 使用边界 |
 | --- | --- | --- |
 | 使用视觉总监技能 | [visual-director](SKILL.md) · [使用说明](README.md#使用视觉总监技能) | 下载完整仓库，保留目录结构 |
+| 切换同组视图 | [10 等宽竖标按钮](standards/10.md) · [白瓷展导览](lab/marker-tabs.html) | PM-CONFIRMED · 每项保留竖标，灰蓝原地切换，整组等宽。仅用于互斥视图 |
 | 检查分组与垂直节奏 | [09 判断与反例](standards/09.md) · [可调书页](lab/space-book.html) | PM-CONFIRMED · 10、26、10 px 仅适用于这两组图说 |
 | 理解 HIRO D 审美初版 | [《白瓷展》原图](assets/white-porcelain.png) · [07 作品与判断](standards/07.md) | PM-CONFIRMED · 认可整幅作品的优雅与分寸。具体构图、配色和比例随任务判断 |
 | 检查空间平衡与光学对齐 | [08 判断与验收](standards/08.md) · [同一条顶线](lab/space-light.html) · [同一排工具栏](lab/space-ui.html) | PM-CONFIRMED · 同行同列、光学对齐与两项反例。具体尺寸和光带参数仅供试样使用 |

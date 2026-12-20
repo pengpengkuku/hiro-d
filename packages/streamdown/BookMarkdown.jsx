@@ -11,10 +11,14 @@ export function slug(title) {
       .replace(/\s+/g, "-") || "section"
   );
 }
+// The offline reader lives under gallery/, even when opened from a local file.
+function bookUrl(url) {
+  return /^\/(?!\/)/.test(url) ? ".." + url : url;
+}
 function Anchor({ href, children }) {
   if (!href) return <span>{children}</span>;
   return (
-    <a href={href} rel="noopener noreferrer">
+    <a href={bookUrl(href)} rel="noopener noreferrer">
       {children}
     </a>
   );
@@ -45,7 +49,7 @@ const components = {
   pre: "pre",
   code: "code",
   inlineCode: "code",
-  img: ({ src, alt }) => (src ? <img src={src} alt={alt || ""} /> : <span>{alt}</span>),
+  img: ({ src, alt }) => (src ? <img src={bookUrl(src)} alt={alt || ""} /> : <span>{alt}</span>),
 };
 export const BookMarkdown = memo(function BookMarkdown({
   text,

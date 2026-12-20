@@ -1,0 +1,37 @@
+/* HIRO D · Paper White · Use on the wrapper around rendered Markdown. */
+.hd-reader {
+  --hd-page-tint: #fbfaf6;
+  --hd-reading-scheme: light;
+  --hd-secondary: #46474b;
+  color-scheme: light;
+  background: var(--hd-page-tint);
+  color: #000;
+}
+.hd-reader .hd-markdown {
+  --hd-paper: var(--hd-page-tint);
+  --hd-ink: #000;
+  --hd-link: #002fa7;
+  --hd-rule: rgb(0 0 0 / 15%);
+  --hd-code: rgb(0 0 0 / 4%);
+  --hd-wash: rgb(0 0 0 / 3%);
+}
+.hd-reader .hd-markdown a {
+  text-decoration-color: currentColor;
+}
+.hd-reader .hd-markdown figcaption {
+  color: var(--hd-secondary);
+  font-size: 0.875em;
+}
+.hd-reader[data-bold] .hd-markdown :where(p, li, dt, dd, td) {
+  font-weight: 700;
+}
+.hd-reader[data-contrast] {
+  --hd-secondary: #000;
+}
+.hd-reader[data-contrast] .hd-markdown {
+  --hd-link: #000;
+  --hd-rule: #46474b;
+}
+.hd-reader[data-contrast] .hd-markdown a {
+  text-decoration-thickness: 0.12em;
+}
