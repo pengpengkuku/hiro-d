@@ -7,9 +7,9 @@
 | 任务 | 最短入口 | 使用边界 |
 | --- | --- | --- |
 | 使用视觉总监技能 | [visual-director](SKILL.md) · [使用说明](README.md#使用视觉总监技能) | 下载完整仓库，保留目录结构 |
-| 选择图表，联动日期与逐日明细 | [16 图表与逐日读数](standards/16.md) · [首印去向](packages/charts/index.html) · [构件说明](packages/charts/README.md) | PM-CONFIRMED · 图种、读数与连续性规则。合成案例、布局参数和构件接口为复用候选 |
+| 选择图表，联动日期与逐日明细 | [16 图表与逐日读数](standards/16.md) · [首印去向](packages/charts/index.html) · [构件说明](packages/charts/README.md) | PM-CONFIRMED · 按加入顺序一项一轨，日期与读数相随，跨页保持选定日。合成案例、布局参数和构件接口为复用候选 |
 | 设计窄栏导航 | [14 图文导航](standards/14.md) · [图录工作区](lab/workspace.html) | PM-CONFIRMED · 竖标覆盖图文，焦点和当前位置各自可辨。窄栏尺寸为试样值 |
-| 从清单进入全屏明细再返回 | [15 全屏明细](standards/15.md) · [打开首条图录](lab/workspace.html) | PM-CONFIRMED · 两处退出回到原记录。市场、日期与指标的收合方式为 PROVISIONAL |
+| 从清单进入全屏明细再返回 | [15 全屏明细](standards/15.md) · [打开首条图录](lab/workspace.html) | PM-CONFIRMED · 图形入口与双出口回到原记录。市场、日期与指标的收合方式为 PROVISIONAL |
 | 比较模型、试算并确认个人计划 | [13 决策视图](standards/13.md) · [图录加印试算](lab/decision-views.html) | PM-CONFIRMED · 排行榜、月度误差、历史预测与实销各占一个平级视图。合成试样只在当前页面演示确认与恢复 |
 | 编排密集数据、微型图与分析图表 | [12 数据美学](standards/12.md) · [展览图录发行表](lab/data-reading.html) | PM-CONFIRMED · 视觉方向。合成试样展示比较轴、缺值及可核对的分组汇总。具体尺寸与交互待验证 |
 | 切换同组视图 | [10 等宽竖标按钮](standards/10.md) · [白瓷展导览](lab/marker-tabs.html) | PM-CONFIRMED · 每项保留竖标，灰蓝原地切换，整组等宽。仅用于互斥视图 |

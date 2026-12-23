@@ -138,68 +138,78 @@ const HiroCharts = (() => {
     const index=rows.findIndex(r=>r.date===date)
     return index<0?null:Math.floor(index/pageSize)+1
   }
-  // Each track has one unit, a shared zero and up to two inspectable series.
-  function tracks(host,rows,groups,{watermark,onPick,onPreview}){
-    if(!groups.length||!rows.length||rows.some((r,i)=>i>0&&r.date<=rows[i-1].date)||
-      groups.some(g=>!g.fields.length||g.fields.length>2||g.fields.some(f=>f.unit!==g.unit||rows.some(r=>r[f.key]!==null&&!valid(r[f.key])))))
-      return stop(host,'请检查日期顺序、单位与非负读数。')
-    const area=node('div','plot')
+  // The input array carries the user's order. A unit never determines a lane.
+  function tracks(host,rows,fields,{watermark,onPick,onPreview}){
+    if(!fields.length||!rows.length||rows.some((r,i)=>i>0&&r.date<=rows[i-1].date)||
+      new Set(fields.map(f=>f.key)).size!==fields.length||
+      fields.some(f=>!f.unit||!Number.isFinite(f.tick)||f.tick<=0||rows.some(r=>r[f.key]!==null&&!valid(r[f.key]))))
+      return stop(host,'请检查日期顺序、指标、单位与非负读数。')
+    const area=node('div','plot hiro-tracks')
     area.tabIndex=0
     area.setAttribute('role','slider')
     area.setAttribute('aria-label','逐日读数，左右方向键选定日期')
     area.setAttribute('aria-valuemin','1')
     area.setAttribute('aria-valuemax',rows.length)
     const last=rows.length-1,x=i=>last?i*1000/last:500
-    const layers=groups.map(g=>{
-      const line=node('div','lane'), captions=node('div','captions'), graphic=node('div','lines')
-      const max=Math.max(...g.fields.flatMap(f=>rows.map(r=>r[f.key]??0)))
-      const top=Math.max(1,Math.ceil(max/g.tick)*g.tick)
-      const y=n=>90-80*n/top
-      const readings=[]
-      const paths=g.fields.map((f,j)=>{
-        const caption=node('div','reading')
-        const value=node('b','')
-        caption.append(node('span','',f.label+' · '+g.unit),value)
-        readings.push(value)
-        captions.append(caption)
-        let d='',dots=''
-        rows.forEach((r,i)=>{
-          const v=r[f.key]
-          if(v===null)return
-          const start=!i||rows[i-1][f.key]===null
-          d+=(start?'M':'L')+x(i)+' '+y(v)
-          if(start&&(i===last||rows[i+1][f.key]===null))dots+='M'+x(i)+' '+y(v)+'h.001'
-        })
-        const stroke=' stroke="'+(j?teal:blue)+'" fill="none" vector-effect="non-scaling-stroke"'
-        return '<path d="'+d+'"'+stroke+' stroke-width="1.8" '+(j?'stroke-dasharray="5 3"':'')+'/>'+
-          '<path d="'+dots+'"'+stroke+' stroke-width="4" stroke-linecap="round"/>'+
-          '<path class="dot"'+stroke+' stroke-width="6" stroke-linecap="round"/>'
-      }).join('')
+    const day=d=>d.slice(5).replace('-','/')
+    const header=node('div','track-head')
+    const dateLabel=node('time','track-date')
+    header.append(dateLabel)
+    area.append(header)
+    const layers=fields.map(f=>{
+      const lane=node('div','lane'),graphic=node('div','lines')
+      lane.dataset.key=f.key
+      lane.style.setProperty('--series',f.color||blue)
+      const label=node('span','metric-label',f.label+' · '+f.unit)
+      const values=rows.map(row=>row[f.key])
+      const top=Math.max(1,Math.ceil(Math.max(...values.map(v=>v??0))/f.tick)*f.tick)
+      const y=n=>85-70*n/top
+      let d='',dots=''
+      values.forEach((v,i)=>{
+        if(v===null)return
+        if(f.mark==='bar'){
+          if(v>0)d+='M'+x(i)+' 85V'+y(v)
+          return
+        }
+        const start=!i||values[i-1]===null
+        d+=(start?'M':'L')+x(i)+' '+y(v)
+        if(start&&(i===last||values[i+1]===null))dots+='M'+x(i)+' '+y(v)+'h.001'
+      })
       graphic.innerHTML='<svg aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none">'+
-        '<path d="M0 10H1000M0 50H1000M0 90H1000" stroke="#e2e8f0" vector-effect="non-scaling-stroke"/>'+
-        '<path class="guide" stroke="#59677a" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>'+paths+'</svg>'
-      const scale=node('div','scale')
-      scale.append(node('span','',g.fields[0].format(top)),node('span','','0'))
-      line.append(captions,graphic,scale);area.append(line)
-      const guide=graphic.querySelector('.guide'),dots=graphic.querySelectorAll('.dot')
+        '<path d="M0 85H1000" stroke="#e2e8f0" vector-effect="non-scaling-stroke"/>'+
+        '<path d="'+d+'" stroke="currentColor" stroke-width="'+(f.mark==='bar'?3:1.8)+'" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+
+        '<path d="'+dots+'" stroke="currentColor" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
+      const value=node('b','at-point')
+      const dot=node('i','sample-dot')
+      graphic.append(dot,value)
+      const scale=node('div','track-scale')
+      scale.append(node('span','',f.format(top)),node('span','','0'))
+      lane.append(label,graphic,scale)
+      area.append(lane)
       return i=>{
-        guide.setAttribute('d','M'+x(i)+' 0V100')
-        g.fields.forEach((f,j)=>{
-          const v=rows[i][f.key]
-          readings[j].textContent=f.format(v)
-          dots[j].setAttribute('d',v===null?'':'M'+x(i)+' '+y(v)+'h.001')
-        })
+        const v=values[i]
+        graphic.style.setProperty('--level',(v===null?50:y(v))+'%')
+        value.textContent=f.format(v)
+        dot.hidden=v===null
       }
     })
+    const axis=node('div','track-axis')
+    for(const i of new Set([0,Math.floor(last/2),last]))axis.append(node('span','',day(rows[i].date)))
+    area.append(axis)
     let index=last
     function paint(date,selected){
       const i=rows.findIndex(r=>r.date===date)
       if(i<0)return
       layers.forEach(render=>render(i))
+      area.style.setProperty('--cursor',x(i)/10+'%')
+      area.classList.toggle('read-left',x(i)>780)
+      area.classList.toggle('past-middle',x(i)>500)
+      dateLabel.textContent=day(date)
+      dateLabel.dateTime=date
       if(selected){
         index=i
         area.setAttribute('aria-valuenow',i+1)
-        area.setAttribute('aria-valuetext',[date,...groups.flatMap(g=>g.fields.map(f=>f.label+' '+(rows[i][f.key]===null?'缺报':f.format(rows[i][f.key])+' '+g.unit)))].join('，'))
+        area.setAttribute('aria-valuetext',[date,...fields.map(f=>f.label+' '+(rows[i][f.key]===null?'缺报':f.format(rows[i][f.key])+' '+f.unit))].join('，'))
       }
     }
     function hit(e){
@@ -217,10 +227,8 @@ const HiroCharts = (() => {
       e.preventDefault()
       onPick(rows[Math.max(0,Math.min(next,last))].date)
     }
-    const axis=node('div','axis')
-    for(const r of [rows[0],rows[Math.floor(last/2)],rows[last]])axis.append(node('span','',r.date.slice(5).replace('-','/')))
-    host.replaceChildren(area,axis)
-    stamp(host,watermark)
+    host.replaceChildren(area)
+    if(watermark)stamp(host,watermark)
     paint(rows[last].date,true)
     return paint
   }

@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>首印去向 · HIRO D</title>
 <link rel="stylesheet" href="charts.css">
+<link rel="stylesheet" href="tracks.css">
 <header><b>HIRO D</b><span>图录发行研究</span><small class="push">合成数据　/　HIRO D · 01</small></header>
 <main>
 <section class="summary row">
@@ -18,6 +19,7 @@
 <div id="mode" class="push segment" role="group" aria-label="展示方式"></div>
 </div>
 <div class="row" id="context"></div>
+<div popover id="choices" aria-label="选择指标"></div>
 <section id="surface" aria-label="发行证据"></section>
 </main>
 <footer><span id="note"></span><span class="push">HIRO D　/　PROVISIONAL</span></footer>
@@ -44,7 +46,33 @@ const fields=[
   ['units','销量','册',C.num],['orders','订单','单',C.num],['sales','销售额','USD',C.money],
   ['returns','退货','册',C.num],['ads','广告费','USD',C.money],['visits','访问','次',C.num]
 ].map(([key,label,unit,format])=>({key,label,unit,format}))
-const groups=[{unit:'册',fields:[fields[0],fields[3]],tick:5},{unit:'单',fields:[fields[1]],tick:5},{unit:'USD',fields:[fields[2],fields[4]],tick:10000}]
+const series=fields.slice(0,5).map((f,i)=>({...f,tick:[5,5,10000,1,1000][i],
+  color:['#002fa7','#384a89','#00766e','#aa5a00','#6d4cb6'][i],mark:f.key==='returns'?'bar':'line'}))
+let ordered=series.slice()
+series.forEach(f=>{
+  const box=document.createElement('input')
+  box.type='checkbox'
+  box.checked=true
+  box.value=f.key
+  const label=document.createElement('label')
+  label.append(box,f.label+' · '+f.unit)
+  $('choices').append(label)
+  box.onchange=()=>{
+    ordered=box.checked?[...ordered,f]:ordered.filter(item=>item.key!==f.key)
+    for(const other of $('choices').querySelectorAll('input'))other.disabled=ordered.length===1&&other.checked
+    trend()
+  }
+})
+function placeMenu(){
+  if(!$('choices').matches(':popover-open'))return
+  const rect=$('metrics').getBoundingClientRect(), menu=$('choices')
+  menu.style.left=Math.max(6,Math.min(rect.left,innerWidth-menu.offsetWidth-6))+'px'
+  menu.style.top=Math.max(6,Math.min(rect.bottom+4,innerHeight-menu.offsetHeight-6))+'px'
+  menu.style.maxHeight=(innerHeight-12)+'px'
+}
+$('choices').addEventListener('toggle',placeMenu)
+window.addEventListener('resize',placeMenu)
+window.addEventListener('scroll',placeMenu)
 const sums=fields.map(f=>rows.reduce((sum,r)=>sum+(r[f.key]??0),0))
 const state={day:'2026-12-20',type:0,table:false,hole:true}
 const size=50, surface=$('surface'), context=$('context'), mode=$('mode')
@@ -73,10 +101,12 @@ function render(){
     })
   }
   if(isTrend){
-    context.innerHTML='<h2 id="date"></h2><small id="picked"></small><small class="push">12/18　退货、广告费缺报</small>'
+    context.innerHTML='<button id="metrics" popovertarget="choices">指标</button><h2 id="date"></h2><small id="picked"></small><small class="push">12/18　退货、广告费缺报</small>'
+    $('metrics').hidden=state.table
+    $('date').hidden=!state.table
     if(state.table)daily(C.pageOf(rows,state.day,size),true)
     else trend()
-    $('note').textContent=state.table?'全期汇总按已报日计算。退货、广告费各覆盖 89 天。':'点击或按 ← → 选定日期。虚线为各轨第二项，断线表示缺报。'
+    $('note').textContent=state.table?'全期汇总按已报日计算。退货、广告费各覆盖 89 天。':'点击或按 ← → 选定日期。每项独立刻度，断线表示缺报。'
   }else{
     const opt={watermark:mark,unit:'册'}
     if(state.type===1){
@@ -100,7 +130,8 @@ function caption(d,preview=false){
 }
 function trend(){
   caption(state.day)
-  const paint=C.tracks(surface,rows,groups,{
+  $('metrics').textContent='指标 '+ordered.length+'/5'
+  const paint=C.tracks(surface,rows,ordered,{
     watermark:mark,
     onPick(date){state.day=date;caption(date);paint(date,true)},
     onPreview(date){caption(date??state.day,!!date&&date!==state.day);paint(date??state.day,false)}
