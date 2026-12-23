@@ -39,7 +39,19 @@ Open the relevant section of the [visual vocabulary](references/visual-vocabular
 
 **PM-CONFIRMED** within the scope of each example. Local measurements reproduce a specimen. Recheck their effect in a different context.
 
+### Navigation and full-screen work
+
+**14 · [Narrow rails](standards/14.md).** In the [catalogue](lab/workspace.html), Tab past the selected destination, then activate the next one. Center the icon and persistent caption on one axis. Fit the leading mark to the entire stack. Keep keyboard focus independent of current location. Check the last utility in a short window and scroll the record list without moving the rail.
+
+**15 · [Full-screen detail](standards/15.md).** Open a filtered record, switch markets and open Copy. Escape dismisses the top layer first. Back and Close return to the same launching row, filter and scroll offset when they share a destination. Keep the subject, active market, dates, units and warnings visible. Separate topics from chart and table views. Share a date across plots with different units. Preserve existing actions and draft ownership.
+
+Use progressive disclosure for occasional adjustments. Try the [closed](assets/workspace-detail.png) and [open](assets/workspace-metrics.png) states. Combine repeated representations of one choice. Keep distinct effects such as saving defaults, copying a selection and exporting a report separate. The particular groups in the sample are **PROVISIONAL**. Restore direct access when disclosure hides a condition or slows repeated comparison.
+
 ### Data tables and analytical charts
+
+**16 · [Charts and daily readings](standards/16.md).** Open the [offline study](packages/charts/index.html) and [component guide](packages/charts/README.md). Compare magnitudes with zero-based bars, time with lines and unlike units on aligned tracks. A pie or ring requires mutually exclusive parts and an independently known whole. Draw a Sankey only from verified flows that reconcile at both ends. Keep labels, units, missing observations and required watermarks legible in grayscale.
+
+Keep the selected date in the parent shared by the chart and table. Pointer preview is temporary. Test December 20 on page two and back, including the five readings, fixed columns and full-period totals. Preserve the host’s reporting scope and precision. The four [renderers](packages/charts/charts.js) are **PROVISIONAL** reuse candidates. Isolate the demonstration styles before integration.
 
 **12 · [Data aesthetics](standards/12.md).** For a dense work surface, try the [edition ledger](lab/data-reading.html). Establish the decision and the row identity first. Use white, crisp black type, stable numeric axes and restrained Klein blue. Let groups share a header and an edge. Place small graphics inside the reading path. Keep the exact figure and its unit in reach.
 

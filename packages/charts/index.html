@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首印去向 · HIRO D</title>
+<link rel="stylesheet" href="charts.css">
+<header><b>HIRO D</b><span>图录发行研究</span><small class="push">合成数据　/　HIRO D · 01</small></header>
+<main>
+<section class="summary row">
+<div><h1>白瓷展　首印去向</h1><p class="minor">三馆合计　·　09/25 — 12/23　·　90 天</p></div>
+<div class="push totals">
+<div><small>首印 · 册</small><b>1,200</b></div>
+<div><small>已发出 · 册</small><b>900</b></div>
+<div><small>仍在馆 · 册</small><b>300</b></div>
+</div></section>
+<div class="row tools">
+<nav class="segment" aria-label="研究视角" id="types"><button>发行走势</button><button>分馆余量</button><button>余量构成</button><button>批次流向</button></nav>
+<div id="mode" class="push segment" role="group" aria-label="展示方式"></div>
+</div>
+<div class="row" id="context"></div>
+<section id="surface" aria-label="发行证据"></section>
+</main>
+<footer><span id="note"></span><span class="push">HIRO D　/　PROVISIONAL</span></footer>
+<script src="charts.js"></script>
+<script>
+const C=HiroCharts, $=id=>document.getElementById(id)
+const mark='HIRO D　·　研究样本 01'
+const sources=[{label:'东馆',value:480},{label:'南馆',value:420},{label:'西馆',value:300}]
+const targets=[{label:'已发出',value:900},{label:'仍在馆',value:300}]
+const matrix=[[432,48],[312,108],[156,144]]
+const remaining=sources.map((s,i)=>({label:s.label,value:matrix[i][1]})).reverse()
+const days=Array.from({length:90},(_,i)=>new Date(Date.UTC(2026,8,25+i)).toISOString().slice(0,10))
+const weights=days.map((d,i)=>i===81?0:Math.round(9+3*Math.sin(i*.33)+2*Math.cos(i*.91)+i%3+(i===63?12:0)))
+const weight=weights.reduce((n,v)=>n+v,0)
+let previous=0,running=0
+const rows=days.map((date,i)=>{
+  running+=weights[i]
+  const total=Math.round(900*running/weight),units=total-previous
+  previous=total
+  return {date,units,orders:Math.ceil(units*.72),sales:units*(1825+i%5*50),
+    returns:i===84?null:(i%6===0?2:i%4===0?1:0),ads:i===84?null:1150+((i*37)%15)*119,visits:units*13+34+i%7}
+})
+const fields=[
+  ['units','销量','册',C.num],['orders','订单','单',C.num],['sales','销售额','USD',C.money],
+  ['returns','退货','册',C.num],['ads','广告费','USD',C.money],['visits','访问','次',C.num]
+].map(([key,label,unit,format])=>({key,label,unit,format}))
+const groups=[{unit:'册',fields:[fields[0],fields[3]],tick:5},{unit:'单',fields:[fields[1]],tick:5},{unit:'USD',fields:[fields[2],fields[4]],tick:10000}]
+const sums=fields.map(f=>rows.reduce((sum,r)=>sum+(r[f.key]??0),0))
+const state={day:'2026-12-20',type:0,table:false,hole:true}
+const size=50, surface=$('surface'), context=$('context'), mode=$('mode')
+const short=d=>d.slice(5).replace('-','/')
+function buttons(group,index,action){
+  Array.from(group.children).forEach((button,i)=>{
+    button.setAttribute('aria-pressed',i===index)
+    button.onclick=()=>action(i)
+  })
+}
+function selectType(i){
+  state.type=i
+  render()
+}
+function render(){
+  buttons($('types'),state.type,selectType)
+  const isTrend=state.type===0
+  mode.hidden=![0,2].includes(state.type)
+  if(!mode.hidden){
+    const labels=isTrend?['走势图','每日表格']:['环形图','饼图']
+    if(mode.firstElementChild?.textContent!==labels[0])mode.innerHTML=labels.map(l=>'<button>'+l+'</button>').join('')
+    buttons(mode,isTrend?Number(state.table):Number(!state.hole),i=>{
+      if(isTrend)state.table=!!i
+      else state.hole=!i
+      render()
+    })
+  }
+  if(isTrend){
+    context.innerHTML='<h2 id="date"></h2><small id="picked"></small><small class="push">12/18　退货、广告费缺报</small>'
+    if(state.table)daily(C.pageOf(rows,state.day,size),true)
+    else trend()
+    $('note').textContent=state.table?'全期汇总按已报日计算。退货、广告费各覆盖 89 天。':'点击或按 ← → 选定日期。虚线为各轨第二项，断线表示缺报。'
+  }else{
+    const opt={watermark:mark,unit:'册'}
+    if(state.type===1){
+      context.innerHTML='<h2>哪一馆剩得最多？</h2><small class="push">12/23 闭馆　·　共同零点</small>'
+      C.bars(surface,remaining,opt)
+      $('note').textContent='西馆还剩 144 册，比东馆多 96 册。'
+    }else if(state.type===2){
+      context.innerHTML='<h2>剩余 300 册分布在哪里？</h2><small class="push">12/23 闭馆　·　每册只归一馆</small>'
+      C.share(surface,remaining,{...opt,total:300,exclusive:true,hole:state.hole})
+      $('note').textContent='西馆占余量的 48%。这里的分母是 300 册。'
+    }else{
+      context.innerHTML='<h2>首印 1,200 册去了哪里？</h2><small class="push">三馆配发　→　出馆与留馆</small>'
+      C.sankey(surface,{...opt,sources,targets,matrix,verified:true})
+      $('note').textContent='按首次出馆统计。退货另记，未重复计入首印。'
+    }
+  }
+}
+function caption(d,preview=false){
+  $('date').textContent=short(d)
+  $('picked').textContent=preview?'预览　·　已选 '+short(state.day):'已选　·　第 '+(days.indexOf(d)+1)+' 天'
+}
+function trend(){
+  caption(state.day)
+  const paint=C.tracks(surface,rows,groups,{
+    watermark:mark,
+    onPick(date){state.day=date;caption(date);paint(date,true)},
+    onPreview(date){caption(date??state.day,!!date&&date!==state.day);paint(date??state.day,false)}
+  })
+  paint(state.day,true)
+}
+function fitRows(){
+  const scroller=surface.querySelector('.scroll')
+  if(!scroller)return
+  scroller.style.height=''
+  const measure=selector=>scroller.querySelector(selector).getBoundingClientRect().height
+  const frame=measure('thead')+measure('tfoot')
+  const row=measure('tbody tr')
+  const count=Math.max(1,Math.floor((scroller.clientHeight-frame)/row))
+  scroller.style.height=Math.ceil(frame+count*row)+'px'
+}
+function daily(page,reveal){
+  const begin=(page-1)*size,subset=rows.slice(begin,begin+size)
+  const labels=fields.map(f=>'<th scope="col">'+f.label+' · '+f.unit+'</th>').join('')
+  const totals=fields.map((f,i)=>'<td>'+f.format(sums[i])+'</td>').join('')
+  const body=subset.map(r=>'<tr data-day="'+r.date+'"><td><button aria-label="选定 '+r.date+'">'+short(r.date)+'</button><small aria-hidden="true">HIRO D · 01</small></td>'+
+    fields.map(f=>'<td>'+f.format(r[f.key])+'</td>').join('')+'</tr>').join('')
+  surface.innerHTML='<div class="scroll" tabindex="0" role="region" aria-label="每日读数"><table><thead><tr><th scope="col">日期</th>'+labels+'</tr></thead><tbody>'+body+
+    '</tbody><tfoot><tr><th scope="row">全期 · 90 天<small>HIRO D · 01</small></th>'+totals+'</tr></tfoot></table></div>'+
+    '<div class="row pager"><small>共 90 天　·　每页 50 行</small><button class="push" id="prev">上一页</button><span role="status">第 '+page+' / 2 页</span><button id="next">下一页</button></div>'
+  $('prev').disabled=page===1
+  $('next').disabled=page===2
+  $('prev').onclick=()=>{daily(1,false);$('next').focus({preventScroll:true})}
+  $('next').onclick=()=>{daily(2,false);$('prev').focus({preventScroll:true})}
+  const scroll=surface.querySelector('.scroll')
+  function selectDate(d){
+    state.day=d
+    caption(d)
+    const active=scroll.querySelector('[aria-current]')
+    if(active)active.removeAttribute('aria-current')
+    const row=scroll.querySelector('[data-day="'+d+'"]')
+    if(row)row.setAttribute('aria-current','date')
+    else $('picked').textContent='选定日在第 '+C.pageOf(rows,d,size)+' 页'
+    return row
+  }
+  scroll.querySelectorAll('tbody tr').forEach(tr=>{
+    const btn=tr.querySelector('button')
+    btn.onclick=()=>selectDate(tr.dataset.day)
+    btn.onfocus=()=>center(tr)
+  })
+  function center(row){
+    const bounds=row.getBoundingClientRect(),head=scroll.querySelector('thead th').getBoundingClientRect(),foot=scroll.querySelector('tfoot th').getBoundingClientRect()
+    if(bounds.top<head.bottom||bounds.bottom>foot.top){
+      const count=Math.max(1,Math.floor((foot.top-head.bottom)/bounds.height))
+      scroll.scrollTop+=bounds.top-head.bottom-Math.floor((count-1)/2)*bounds.height
+    }
+  }
+  fitRows()
+  const row=selectDate(state.day)
+  if(row&&reveal)center(row)
+}
+window.addEventListener('resize',()=>{if(state.type===3)render();else fitRows()})
+render()
+</script>
+</html>

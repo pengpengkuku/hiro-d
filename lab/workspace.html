@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图录发行研究 · HIRO D</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#101215;--blue:#002fa7;--sub:#47566a;--line:#dfe5ed;--edge:#bac5d4;--pad:clamp(16px,2.25vw,40px);
+ font:100%/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+body{margin:0;font-size:.875rem}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:white;border:1px solid var(--line);border-radius:6px;min-height:34px;padding:4px 11px}
+button:hover{background:#f2f5fb}
+button:active{background:#e7edfc}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button:disabled{color:#707986;cursor:default}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1{font-size:1.4rem}h2{font-size:1.18rem}h3{font-size:1rem}
+small,.minor{font-size:.8rem;color:var(--sub)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.push{margin-inline-start:auto}
+#desk{display:grid;grid-template-columns:max(64px,4rem) minmax(0,1fr);height:100dvh}
+aside{background:#f6f8fb;box-shadow:inset -1px 0 var(--line);display:flex;flex-direction:column;overflow:auto;scrollbar-width:none;align-items:center;padding:14px 0;gap:16px}
+aside strong{font-size:.8rem;letter-spacing:.06em}
+aside button{display:grid;background:transparent;width:calc(100% - 6px);padding:9px 0;position:relative;border:0;font-size:.75rem;font-weight:500;flex:none;justify-items:center;justify-content:stretch}
+aside nav{display:grid;width:100%;justify-items:center;gap:6px}
+.stack{display:grid;position:relative;justify-items:center;gap:5px;width:100%;line-height:1.25}
+.stack svg{width:1.25rem;height:1.25rem;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round}
+aside [aria-current]{background:white;box-shadow:0 1px 4px #14284a21,inset 0 0 0 1px var(--line)}
+[aria-current] .stack:before{content:"";position:absolute;inset:0 auto 0 0;background:var(--blue);width:3px}
+[aria-current] svg{color:var(--blue)}
+aside button:focus-visible{outline-offset:-2px}
+aside footer{margin-top:auto;display:grid;gap:4px;justify-items:center;width:100%}
+aside footer button{min-height:32px;padding:4px 0}
+aside footer small{font-size:.7rem}
+main{min-width:0;min-height:0;display:flex;flex-direction:column;padding:0 var(--pad)}
+main header{padding:22px 0 16px;border-bottom:1px solid var(--line)}
+main input{width:min(100%,15rem);padding:7px 10px;border:1px solid var(--edge);border-radius:6px}
+#list{overflow:auto;scrollbar-width:thin;flex:1}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:white;z-index:1;font-size:.8rem;font-weight:500;color:var(--sub)}
+th:first-child,td:first-child{text-align:left;padding-left:4px}
+th:last-child,td:last-child{padding-right:4px}
+tbody tr:hover,tbody tr:focus-within{background:#f6f9ff}
+td button{display:grid;justify-items:start;text-align:left;gap:1px;min-height:42px;background:none;border:0;padding:0;color:var(--blue)}
+td button small{color:var(--ink);max-width:38vw;overflow:hidden;text-overflow:ellipsis}
+main footer{padding:14px 0;border-top:1px solid var(--line)}
+dialog{padding:0;border:0;color:inherit}
+#sheet{inset:0;margin:0;width:100%;height:100dvh;max-height:none;max-width:none;overflow:auto;scrollbar-width:thin}
+body:has(dialog[open]){overflow:hidden}
+#sheet header{background:white;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line);padding:9px var(--pad)}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px}
+#back{color:var(--blue);padding-inline:0;border:0}
+#dismiss{border-color:#8290a4;font-weight:600;min-width:76px}
+#dismiss svg{width:15px;height:15px}
+#fullTitle{border:0;padding:0;margin:2px 0 0;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:24px;text-align:left;font-size:.85rem}
+#fullTitle[aria-expanded=true]{white-space:normal;overflow-wrap:anywhere}
+#content{padding:0 var(--pad) 14px}
+.line{padding:10px 0;border-bottom:1px solid var(--line)}
+.switch{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;gap:3px;background:#f2f4f7;border-radius:8px}
+.switch button{border:0;min-height:30px;padding:3px 10px;background:transparent;font-size:.8125rem;color:var(--sub)}
+.switch button:before{content:"";width:3px;height:15px;background:#bfc4cd;flex:none}
+.switch [aria-pressed=true]{background:white;box-shadow:0 1px 3px #14284a30;color:var(--ink);font-weight:600}
+.switch [aria-pressed=true]:before{background:var(--blue)}
+.drop:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin:0 2px}
+#market{font-weight:600;font-size:.84rem}
+#period{font-size:.83rem}
+#coverage{font-size:.8rem;color:var(--sub)}
+#totals{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 0;border-bottom:1px solid var(--line)}
+#totals div+div{border-left:1px solid var(--line);padding-left:clamp(12px,2vw,36px)}
+#totals b{display:block;font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:-.025em}
+#controls{padding:12px 0;gap:8px}
+#controls button,#export{font-size:.8rem}
+#readout{width:calc(7.5rem + 2px);font-size:.85rem;font-weight:600}
+#plots{position:relative;cursor:crosshair;touch-action:pan-y}
+.track{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 4rem;align-items:center;border-top:1px solid var(--line);min-height:65px;height:clamp(66px,16vh,180px);gap:10px}
+.track b{display:block;font-size:1.15rem}
+.track svg{width:100%;height:100%;min-height:0;overflow:visible}
+.scale{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;text-align:right;padding:7px 0;font-size:.75rem;color:var(--sub)}
+#dates{margin:4px calc(4rem + 10px) 0 calc(7.5rem + 10px);display:flex;justify-content:space-between}
+#daily{overflow:auto;max-height:55vh;scrollbar-width:thin}
+#daily [aria-current]{box-shadow:inset 3px 0 var(--blue);font-weight:650}
+#daily td{padding-block:7px}
+#daily td:first-child{padding-left:10px}
+#notes{width:min(100%,44rem);height:10rem;border:1px solid var(--edge);padding:12px;display:block;margin:10px 0}
+#inventory,#journal{padding:18px 0}
+#receipt{color:var(--blue);font-size:.8rem}
+[popover]{position:fixed;inset:auto;margin:0;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);box-shadow:0 9px 30px #12274b20,0 1px 5px #12274b10;padding:8px;width:min(260px,calc(100vw - 20px));overflow:auto}
+[popover] button,[popover] label{display:flex;width:100%;justify-content:flex-start;gap:10px;align-items:center;border:0;min-height:36px;padding:6px 10px}
+[popover] button:before{content:"";width:14px}
+[popover] [aria-pressed=true]:before{content:"✓";color:var(--blue)}
+[popover] p{padding:5px 10px}
+#minimum:empty{display:none}
+[popover] input{accent-color:var(--blue)}
+@media(max-width:850px){.row{gap:6px 8px}.line{padding:7px 0}#totals{padding:8px 0}#controls{padding:8px 0}.switch button{padding-inline:7px}.track{height:clamp(65px,14vh,140px)}}
+@media(max-width:630px){#coverage{order:3;flex-basis:100%}.head{gap:6px}.head h2{font-size:.94rem}.track{grid-template-columns:5.75rem minmax(0,1fr) 3.5rem}#dates{margin-inline:6.4rem 4.1rem}#readout{width:auto}#totals{grid-template-columns:repeat(auto-fit,minmax(8.3rem,1fr));row-gap:8px}.switch{max-width:100%}.switch button{padding-inline:4px}}
+@media(max-height:430px){aside{gap:6px}aside button{padding:5px 0}#sheet header{position:static}}
+</style>
+<body>
+<div id="desk">
+<aside>
+<strong>HIRO D</strong>
+<nav aria-label="发行工作区"></nav>
+<footer><button id="full">全屏</button><button id="account" popovertarget="user">账号</button><small>v1.0</small></footer>
+<div popover id="user"><p>图录编辑 · 离线试样</p><p class="minor">笔记和偏好仅在本次阅读中保留。</p></div>
+</aside>
+<main>
+<header class="row"><h1 id="heading">全部图录</h1><small id="count"></small>
+<input id="query" type="search" placeholder="搜索图录、编号或市场" aria-label="搜索图录、编号或市场" class="push"></header>
+<div id="list"><table><thead><tr><th>图录 · 市场</th><th>可售 / 册</th><th>近 14 天 / 册</th><th>销售额 / USD</th></tr></thead><tbody id="records"></tbody></table></div>
+<footer class="row minor"><span>图录发行研究 · 合成数据</span><span id="notice" role="status" class="push">6 月 01 日 — 6 月 14 日</span></footer>
+</main>
+</div>
+<dialog id="sheet" aria-labelledby="code market">
+<header>
+<div class="head">
+<button id="back" autofocus>← 返回列表</button>
+<div class="row"><h2 id="code"></h2><button id="market" class="drop" popovertarget="markets" aria-label="选择市场"></button></div>
+<button id="dismiss"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.6"/></svg>关闭</button>
+</div>
+<button id="fullTitle" aria-expanded="false"></button>
+</header>
+<div id="content">
+<div class="row line">
+<div class="switch" id="topics" role="group" aria-label="图录主题"><button>库存明细</button><button>发行走势</button><button>编辑笔记</button></div>
+<small class="push">发行研究 · 合成数据</small>
+</div>
+<section id="trend">
+<div class="row line">
+<button class="drop" id="period" popovertarget="periods"></button>
+<span id="coverage"></span><button class="push" id="export">导出发行明细</button>
+</div>
+<div id="totals"></div>
+<div class="row" id="controls">
+<output id="readout"></output>
+<div class="switch" id="views" role="group" aria-label="查看方式"><button>走势图</button><button>每日表格</button></div>
+<button id="metrics" class="drop" popovertarget="choices"></button>
+<button id="save">保存为默认</button>
+<button id="copy" class="drop" popovertarget="formats">复制指标</button>
+</div>
+<div id="chart"><div id="plots" tabindex="0" role="slider" aria-label="查看日期，左右方向键逐日查看" aria-valuemin="1"></div><div id="dates" class="minor"></div></div>
+<div id="daily" tabindex="0" role="region" aria-label="逐日读数" hidden></div>
+</section>
+<section id="inventory" hidden></section>
+<section id="journal" hidden><label for="notes">本市场的编辑笔记</label><textarea id="notes"></textarea><small>仅保留至刷新页面。</small></section>
+<div class="row line"><small>离线试样 · 偏好与笔记仅本页有效</small><span role="status" id="receipt" class="push"></span></div>
+</div>
+<div popover id="markets" aria-label="市场"></div>
+<div popover id="periods" aria-label="统计周期"></div>
+<div popover id="choices" aria-label="图表指标"></div>
+<div popover id="formats" aria-label="复制格式"><button>复制为表格</button><button>复制为 CSV</button></div>
+</dialog>
+<script>
+const byId = id => document.getElementById(id)
+const sheet = byId('sheet')
+const routes = [
+  ['全部图录','M4 3h16v18H4z M9 3v18 M4 9h16 M4 15h16'],
+  ['在售图录','M3 5h7l2 3h9v12H3z M8 14h8m-3-3 3 3-3 3'],
+  ['待印图录','M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6z M16 11h1'],
+  ['我的笔记','M14 5H4v16h16V11 M9 12l9-9 3 3-9 9-4 1z']
+]
+const names = ['白瓷展 · 光沿碗口走了一圈','静物与空间 · 冬季馆藏特辑','海岸线 · 夜航图集','建筑手稿 · 光落下来之前','银盐摄影 · 北方的房间','白瓷展 · 器形、釉色与光的关系 · 巡回展双语典藏版 · 含馆藏目录与策展人手记','织物档案 · 经与纬','纸上花园 · 春季特刊','海岸地形 · 潮汐与风','美术馆年鉴 · 版画','静物档案 · 玻璃','蓝调研究 · 黄昏']
+const regions = ['CA','AU','UK','US']
+const catalogue = names.flatMap((name,i)=>regions.map((market,j)=>({
+  name,market,code:'ED–'+(2401+i),key:i+'-'+j,stock:(i*7+36+j*13)%130,seed:i+j*3
+})))
+const drafts = new Map()
+const fields = [['销量','册','#002fa7'],['订单','单','#465871'],['销售额','USD','#00766e']]
+const counts = [3,6,5,9,4,8,11,6,3,7,0,5,9,7]
+const day = i => '06/'+String(i+1).padStart(2,'0')
+const number = n => n === null ? '—' : n.toLocaleString('en-US')
+function data(record,days){
+  return counts.map((_,i)=>{
+    const base=counts[(i+record.seed)%14]
+    const qty=base===0 ? 0 : base+(record.seed*(i+2))%5
+    return [qty,i===4 ? null : Math.ceil(qty*.68),qty*(20+record.seed+i%3)]
+  }).slice(-days)
+}
+function sums(rows){
+  return fields.map((_,k)=>{
+    const available=rows.map(row=>row[k]).filter(value=>value!==null)
+    return available.length ? available.reduce((sum,n)=>sum+n,0) : null
+  })
+}
+let route=0, record, origin, days=14, cursor=13, topic=1, view=0
+let defaults=[0,1,2], selected=[...defaults]
+const nav=document.querySelector('aside nav')
+routes.forEach(([name,path],i)=>{
+  const button=document.createElement('button')
+  button.innerHTML='<span class="stack"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+name+'</span>'
+  button.onclick=()=>{route=i;byId('list').scrollTop=0;renderList()}
+  nav.append(button)
+})
+function renderList(){
+  Array.from(nav.children).forEach((b,i)=>{
+    if(i===route) b.setAttribute('aria-current','page')
+    else b.removeAttribute('aria-current')
+  })
+  byId('heading').textContent=routes[route][0]
+  const match=byId('query').value.trim().toLowerCase()
+  const rows=catalogue.filter(r=>[true,r.stock>20,r.stock<=20,!!drafts.get(r.key)?.trim()][route]
+    && [r.name,r.code,r.market].join(' ').toLowerCase().includes(match))
+  byId('count').textContent=rows.length+' 条'
+  byId('records').replaceChildren()
+  for(const item of rows){
+    const tr=byId('records').insertRow()
+    const link=document.createElement('button')
+    link.innerHTML='<b>'+item.code+' · '+item.market+'</b><small>'+item.name+'</small>'
+    link.dataset.key=item.key
+    link.onclick=()=>openRecord(item,link)
+    tr.insertCell().append(link)
+    const totals=sums(data(item,14))
+    for(const n of [item.stock,totals[0],totals[2]]) tr.insertCell().textContent=number(n)
+  }
+  if(!rows.length){
+    const cell=byId('records').insertRow().insertCell()
+    cell.colSpan=4
+    cell.textContent=route===3 && !match?'打开一本图录，写下编辑笔记后可在这里找到。':'没有符合条件的图录'
+  }
+}
+byId('query').oninput=renderList
+byId('full').onclick=async()=>{
+  try{
+    if(document.fullscreenElement) await document.exitFullscreen()
+    else await document.documentElement.requestFullscreen()
+  }catch{byId('notice').textContent='当前环境无法切换全屏'}
+}
+document.onfullscreenchange=()=>byId('full').textContent=document.fullscreenElement?'退出全屏':'全屏'
+function openRecord(item,link){
+  origin=link
+  record=item
+  selected=[...defaults]
+  topic=1
+  view=0
+  cursor=13
+  byId('fullTitle').setAttribute('aria-expanded','false')
+  render()
+  sheet.showModal()
+  sheet.scrollTop=0
+}
+byId('back').onclick=byId('dismiss').onclick=()=>sheet.close()
+sheet.onclose=()=>{
+  if(route===3 && !drafts.get(origin.dataset.key)?.trim()){
+    renderList()
+    byId('query').focus()
+  }else origin.focus({preventScroll:true})
+}
+
+byId('fullTitle').onclick=e=>{
+  const b=e.currentTarget
+  b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')
+}
+byId('notes').oninput=e=>drafts.set(record.key,e.target.value)
+function switchButtons(id,value,choose){
+  Array.from(byId(id).children).forEach((b,i)=>{
+    b.setAttribute('aria-pressed',i===value)
+    b.onclick=()=>{choose(i);render()}
+  })
+}
+function options(id,items,current,choose){
+  const panel=byId(id)
+  panel.replaceChildren()
+  for(const item of items){
+    const b=document.createElement('button')
+    b.textContent=item
+    b.setAttribute('aria-pressed',item===current)
+    b.onclick=()=>{panel.hidePopover();choose(item);render()}
+    panel.append(b)
+  }
+}
+function position(panel){
+  const trigger=document.querySelector('[popovertarget="'+panel.id+'"]')
+  const rect=trigger.getBoundingClientRect()
+  const below=innerHeight-rect.bottom-12, above=rect.top-12
+  panel.style.maxHeight=Math.max(60,below,above)+'px'
+  panel.style.left=Math.max(8,Math.min(rect.left,innerWidth-panel.offsetWidth-8))+'px'
+  panel.style.top=(below>=panel.offsetHeight || below>=above?rect.bottom+4:rect.top-4-panel.offsetHeight)+'px'
+}
+document.querySelectorAll('[popover]').forEach(panel=>{
+  panel.addEventListener('toggle',event=>{
+    if(event.newState==='open') position(panel)
+  })
+})
+function reposition(){document.querySelectorAll(':popover-open').forEach(position)}
+window.addEventListener('resize',reposition)
+sheet.addEventListener('scroll',reposition)
+function render(){
+  byId('receipt').textContent=''
+  byId('code').textContent=record.code
+  byId('market').textContent=record.market
+  byId('market').setAttribute('aria-label','市场 '+record.market+'，切换市场')
+  byId('fullTitle').textContent=record.name
+  byId('notes').value=drafts.get(record.key)||''
+  byId('inventory').innerHTML='<h3>当前可售 · '+record.market+'</h3><p>'+record.stock+' 册</p>'
+  byId('period').textContent='近 '+days+' 天 · '+day(14-days)+' – '+day(13)
+  options('markets',regions,record.market,m=>record=catalogue.find(r=>r.code===record.code&&r.market===m))
+  options('periods',[7,14],days,d=>{days=d;cursor=Math.max(cursor,14-days)})
+  Array.from(byId('periods').children).forEach(b=>b.textContent='近 '+b.textContent+' 天')
+  switchButtons('topics',topic,i=>topic=i)
+  switchButtons('views',view,i=>view=i)
+  ;['inventory','trend','journal'].forEach((id,i)=>byId(id).hidden=i!==topic)
+  const rows=data(record,days)
+  const complete=rows.filter(r=>r[1]!==null).length
+  byId('coverage').textContent=complete<days?'订单仅覆盖 '+complete+'/'+days+' 天 · — 缺报':'全部指标覆盖 '+days+' 天'
+  byId('totals').innerHTML=sums(rows).map((value,k)=>'<div><small>'+fields[k][0]+(k===1&&complete<days?'（已报）':'')+' · '+fields[k][1]+'</small><b>'+number(value)+'</b></div>').join('')
+  byId('choices').replaceChildren()
+  fields.forEach(([label,unit],k)=>{
+    const node=document.createElement('label')
+    const box=document.createElement('input')
+    box.type='checkbox'
+    box.checked=selected.includes(k)
+    box.onchange=()=>{
+      if(!box.checked && selected.length===1){
+        box.checked=true
+        byId('minimum').textContent='至少保留一项指标'
+        return
+      }
+      byId('minimum').textContent=''
+      selected=box.checked?[...selected,k].sort():selected.filter(x=>x!==k)
+      draw()
+      byId('receipt').textContent=''
+    }
+    node.append(box,label+' · '+unit)
+    byId('choices').append(node)
+  })
+  const msg=document.createElement('p')
+  msg.id='minimum'
+  msg.setAttribute('role','status')
+  byId('choices').append(msg)
+  draw()
+}
+function draw(){
+  byId('metrics').textContent='指标 '+selected.length+'/3'
+  byId('chart').hidden=view!==0
+  byId('daily').hidden=view!==1
+  const rows=data(record,days)
+  const start=14-days
+  byId('readout').textContent=day(cursor)+' · 当日'
+  if(view===1){
+    byId('daily').innerHTML='<table><thead><tr><th>日期</th>'+selected.map(k=>'<th>'+fields[k][0]+' · '+fields[k][1]+'</th>').join('')+'</tr></thead><tbody>'+
+      rows.map((r,i)=>'<tr'+(i+start===cursor?' aria-current="date"':'')+'><td>'+day(i+start)+'</td>'+selected.map(k=>'<td>'+number(r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+    const current=byId('daily').querySelector('[aria-current]')
+    const scroller=byId('daily')
+    scroller.scrollTop+=current.getBoundingClientRect().top-scroller.getBoundingClientRect().top-56
+    return
+  }
+  const plots=byId('plots')
+  plots.setAttribute('aria-valuemax',days)
+  plots.setAttribute('aria-valuenow',cursor-start+1)
+  plots.setAttribute('aria-valuetext',day(cursor)+' '+selected.map(k=>fields[k][0]+(rows[cursor-start][k]===null?'缺报':rows[cursor-start][k]+fields[k][1])).join('，'))
+  const x=i=>i*1000/(days-1)
+  plots.innerHTML=selected.map(k=>{
+    const [name,unit,color]=fields[k]
+    const max=Math.max(...rows.map(r=>r[k]??0))
+    const y=n=>84-68*n/Math.max(1,max)
+    let path=''
+    rows.forEach((r,i)=>{
+      if(r[k]!==null) path+=(i && rows[i-1][k]!==null?'L':'M')+x(i)+' '+y(r[k])
+    })
+    const value=rows[cursor-start][k], pos=x(cursor-start)
+    return '<div class="track"><div><small>'+name+' · '+unit+'</small><b>'+number(value)+'</b></div>'+
+      '<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 100" fill="none">'+
+      '<path d="M0 84H1000" stroke="#e3e8ee" vector-effect="non-scaling-stroke"/>'+
+      '<path d="M'+pos+' 0V100" stroke="#8696ab" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>'+
+      '<path d="'+path+'" stroke="'+color+'" stroke-width="1.9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+
+      (value===null?'':'<path d="M'+pos+' '+y(value)+'h.001" stroke="'+color+'" stroke-linecap="round" stroke-width="6" vector-effect="non-scaling-stroke"/>')+
+      '</svg><div class="scale"><span>'+max+'</span><span>0</span></div></div>'
+  }).join('')
+  byId('dates').innerHTML='<span>'+day(start)+'</span><span>'+day(13)+'</span>'
+}
+function seek(index){
+  const next=Math.max(14-days,Math.min(13,index))
+  if(cursor!==next){cursor=next;draw()}
+}
+byId('plots').onkeydown=e=>{
+  const dest={ArrowLeft:cursor-1,ArrowRight:cursor+1,Home:14-days,End:13}[e.key]
+  if(dest!==undefined){e.preventDefault();seek(dest)}
+}
+function inspect(event){
+  const rect=byId('plots').querySelector('svg').getBoundingClientRect()
+  if(event.clientX>=rect.left-3&&event.clientX<=rect.right+3) seek(14-days+Math.round((event.clientX-rect.left)/rect.width*(days-1)))
+}
+byId('plots').onpointermove=e=>{if(e.pointerType==='mouse') inspect(e)}
+byId('plots').onclick=inspect
+byId('save').onclick=()=>{
+  defaults=[...selected]
+  byId('receipt').textContent='已保存本页默认指标 · '+selected.map(k=>fields[k][0]).join('、')
+}
+function serialize(keys,separator){
+  const header=['编号','市场','日期',...keys.map(k=>fields[k][0]+' ('+fields[k][1]+')')]
+  const rows=data(record,days).map((r,i)=>[record.code,record.market,day(14-days+i),...keys.map(k=>r[k]??'—')])
+  return [header,...rows].map(row=>row.join(separator)).join('\r\n')
+}
+byId('export').onclick=()=>{
+  const link=document.createElement('a')
+  link.download=record.code+'-'+record.market+'-'+days+'d.csv'
+  link.href=URL.createObjectURL(new Blob(['\ufeff'+serialize([0,1,2],',')],{type:'text/csv;charset=utf-8'}))
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+Array.from(byId('formats').children).forEach((button,i)=>{
+  button.onclick=async()=>{
+    const source=record, scope=days, keys=selected.join()
+    const sameSelection=()=>sheet.open&&record===source&&days===scope&&selected.join()===keys
+    byId('formats').hidePopover()
+    try{
+      await navigator.clipboard.writeText(serialize(selected,i?',':'\t'))
+      if(sameSelection()) byId('receipt').textContent='已复制 '+source.market+' · '+scope+' 天'
+    }catch{if(sameSelection()) byId('receipt').textContent='无法访问剪贴板，可导出发行明细'}
+  }
+})
+renderList()
+</script>
+</body>
+</html>
