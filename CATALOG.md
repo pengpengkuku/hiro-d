@@ -7,6 +7,7 @@
 | 任务 | 最短入口 | 使用边界 |
 | --- | --- | --- |
 | 使用视觉总监技能 | [visual-director](SKILL.md) · [使用说明](README.md#使用视觉总监技能) | 下载完整仓库，保留目录结构 |
+| 区分一级主题与二级视图 | [17 两级导览](standards/17.md) · [图录加印试样](lab/navigation.html) · [窄窗](assets/navigation-777.png) · [宽窗](assets/navigation-1366.png) | PM-CONFIRMED · 一级文字下划线，二级等宽竖标。切回时保留视图、试算与阅读位置。尺寸为试样值 |
 | 选择图表，联动日期与逐日明细 | [16 图表与逐日读数](standards/16.md) · [首印去向](packages/charts/index.html) · [构件说明](packages/charts/README.md) | PM-CONFIRMED · 按加入顺序一项一轨，日期与读数相随，跨页保持选定日。合成案例、布局参数和构件接口为复用候选 |
 | 设计窄栏导航 | [14 图文导航](standards/14.md) · [图录工作区](lab/workspace.html) | PM-CONFIRMED · 竖标覆盖图文，焦点和当前位置各自可辨。窄栏尺寸为试样值 |
 | 从清单进入全屏明细再返回 | [15 全屏明细](standards/15.md) · [打开首条图录](lab/workspace.html) | PM-CONFIRMED · 图形入口与双出口回到原记录。市场、日期与指标的收合方式为 PROVISIONAL |

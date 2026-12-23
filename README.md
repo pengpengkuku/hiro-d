@@ -19,6 +19,8 @@ HIRO 是第一个重要的应用场景。这套能力也将服务于其他软件
 
 ## 使用视觉总监技能
 
+[两级导览规范](standards/17.md)　·　[图录加印试样](lab/navigation.html)　·　[窄窗预览](assets/navigation-777.png)
+
 [图表设计规范](standards/16.md)　·　[首印去向试样](packages/charts/index.html)　·　[构件与核对方法](packages/charts/README.md)
 
 下载或克隆整个仓库，保留目录结构。让 Agent 阅读根目录的 [SKILL.md](SKILL.md)。如果工具按目录发现技能，把整个仓库放在它的技能目录下，文件夹命名为 visual-director。已有同名技能时请另存，避免覆盖自己的版本。

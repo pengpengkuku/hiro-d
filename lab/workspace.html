@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>图录发行研究 · HIRO D</title>
 <link rel="stylesheet" href="../packages/charts/tracks.css">
+<link rel="stylesheet" href="navigation.css">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#101215;--blue:#002fa7;--sub:#47566a;--line:#dfe5ed;--edge:#bac5d4;--pad:clamp(16px,2.25vw,40px);
@@ -63,11 +64,8 @@ body:has(dialog[open]){overflow:hidden}
 #fullTitle[aria-expanded=true]{white-space:normal;overflow-wrap:anywhere}
 #content{padding:0 var(--pad) 14px}
 .line{padding:10px 0;border-bottom:1px solid var(--line)}
-.switch{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;gap:3px;background:#f2f4f7;border-radius:8px}
-.switch button{border:0;min-height:30px;padding:3px 10px;background:transparent;font-size:.8125rem;color:var(--sub)}
-.switch button:before{content:"";width:3px;height:15px;background:#bfc4cd;flex:none}
-.switch [aria-pressed=true]{background:white;box-shadow:0 1px 3px #14284a30;color:var(--ink);font-weight:600}
-.switch [aria-pressed=true]:before{background:var(--blue)}
+#topics{border-bottom:0}
+#topicRow{border-bottom:1px solid var(--line)}
 .drop:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin:0 2px}
 #market{font-weight:600;font-size:.84rem}
 #period{font-size:.83rem}
@@ -93,8 +91,8 @@ body:has(dialog[open]){overflow:hidden}
 [popover] p{padding:5px 10px}
 #minimum:empty{display:none}
 [popover] input{accent-color:var(--blue)}
-@media(max-width:850px){.row{gap:6px 8px}.line{padding:7px 0}#totals{padding:8px 0}#controls{padding:8px 0}.switch button{padding-inline:7px}}
-@media(max-width:630px){#coverage{order:3;flex-basis:100%}.head{gap:6px}.head h2{font-size:.94rem}#totals{grid-template-columns:repeat(auto-fit,minmax(8.3rem,1fr));row-gap:8px}.switch{max-width:100%}.switch button{padding-inline:4px}}
+@media(max-width:850px){.row{gap:6px 8px}.line{padding:7px 0}#totals{padding:8px 0}#controls{padding:8px 0}}
+@media(max-width:630px){#coverage{order:3;flex-basis:100%}.head{gap:6px}.head h2{font-size:.94rem}#totals{grid-template-columns:repeat(auto-fit,minmax(8.3rem,1fr));row-gap:8px}}
 @media(max-height:430px){aside{gap:6px}aside button{padding:5px 0}#sheet header{position:static}}
 </style>
 <body>
@@ -122,8 +120,8 @@ body:has(dialog[open]){overflow:hidden}
 <button id="fullTitle" aria-expanded="false"></button>
 </header>
 <div id="content">
-<div class="row line">
-<div class="switch" id="topics" role="group" aria-label="图录主题"><button>库存明细</button><button>发行走势</button><button>编辑笔记</button></div>
+<div class="row" id="topicRow">
+<div class="hiro-topics" id="topics" aria-label="图录主题"><button>库存明细</button><button>发行走势</button><button>编辑笔记</button></div>
 <small class="push">发行研究 · 合成数据</small>
 </div>
 <section id="trend">
@@ -134,7 +132,7 @@ body:has(dialog[open]){overflow:hidden}
 <div id="totals"></div>
 <div class="row" id="controls">
 
-<div class="switch" id="views" role="group" aria-label="查看方式"><button>走势图</button><button>每日表格</button></div>
+<div class="hiro-views" id="views" aria-label="查看方式"><button>走势图</button><button>每日表格</button></div>
 <button id="metrics" class="drop" popovertarget="choices"></button>
 <button id="save">保存为默认</button>
 <button id="copy" class="drop" popovertarget="formats">复制指标</button>
@@ -142,7 +140,7 @@ body:has(dialog[open]){overflow:hidden}
 <div id="chart"></div>
 <div id="daily" tabindex="0" role="region" aria-label="逐日读数" hidden></div>
 </section>
-<section id="inventory" hidden></section>
+<section id="inventory" tabindex="0" hidden></section>
 <section id="journal" hidden><label for="notes">本市场的编辑笔记</label><textarea id="notes"></textarea><small>仅保留至刷新页面。</small></section>
 <div class="row line"><small>离线试样 · 偏好与笔记仅本页有效</small><span role="status" id="receipt" class="push"></span></div>
 </div>
@@ -152,6 +150,7 @@ body:has(dialog[open]){overflow:hidden}
 <div popover id="formats" aria-label="复制格式"><button>复制为表格</button><button>复制为 CSV</button></div>
 </dialog>
 <script src="../packages/charts/charts.js"></script>
+<script src="navigation.js"></script>
 <script>
 const byId = id => document.getElementById(id)
 const sheet = byId('sheet')
@@ -255,12 +254,8 @@ byId('fullTitle').onclick=e=>{
   b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')
 }
 byId('notes').oninput=e=>drafts.set(record.key,e.target.value)
-function switchButtons(id,value,choose){
-  Array.from(byId(id).children).forEach((b,i)=>{
-    b.setAttribute('aria-pressed',i===value)
-    b.onclick=()=>{choose(i);render()}
-  })
-}
+const showTopic=bindHiroTabs(byId('topics'),['inventory','trend','journal'],i=>{topic=i})
+const showView=bindHiroTabs(byId('views'),['chart','daily'],i=>{view=i;draw()})
 function options(id,items,current,choose){
   const panel=byId(id)
   panel.replaceChildren()
@@ -300,9 +295,8 @@ function render(){
   options('markets',regions,record.market,m=>record=catalogue.find(r=>r.code===record.code&&r.market===m))
   options('periods',[7,14],days,d=>{days=d;cursor=Math.max(cursor,14-days)})
   Array.from(byId('periods').children).forEach(b=>b.textContent='近 '+b.textContent+' 天')
-  switchButtons('topics',topic,i=>topic=i)
-  switchButtons('views',view,i=>view=i)
-  ;['inventory','trend','journal'].forEach((id,i)=>byId(id).hidden=i!==topic)
+  showTopic(topic)
+  showView(view)
   const rows=data(record,days)
   const complete=rows.filter(r=>r[1]!==null).length
   byId('coverage').textContent=complete<days?'订单仅覆盖 '+complete+'/'+days+' 天 · — 缺报':'全部指标覆盖 '+days+' 天'
@@ -335,8 +329,6 @@ function render(){
 }
 function draw(){
   byId('metrics').textContent='指标 '+selected.length+'/3'
-  byId('chart').hidden=view!==0
-  byId('daily').hidden=view!==1
   const rows=data(record,days)
   const start=14-days
 
