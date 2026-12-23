@@ -1,6 +1,6 @@
 ---
 name: visual-director
-description: Design, implement, or critique interfaces, typography, brand imagery, posters, interaction and animation with HIRO D. Use for visual hierarchy, optical alignment, spacing, color, light, materials, pointer travel, accessible controls, motion, Markdown reading layouts and Streamdown rendering. Skip backend-only tasks, general psychology and copy edits without a visual brief.
+description: Design and review HIRO D interfaces, brand imagery, typography and motion. Use for dense data tables, analytical charts, visual hierarchy, alignment, color, light, accessible interaction, Markdown reading and Streamdown layouts. Skip backend-only tasks and copy edits without a visual brief.
 ---
 
 # HIRO D · Visual Director
@@ -38,6 +38,16 @@ Open the relevant section of the [visual vocabulary](references/visual-vocabular
 ## Apply the approved decisions
 
 **PM-CONFIRMED** within the scope of each example. Local measurements reproduce a specimen. Recheck their effect in a different context.
+
+### Data tables and analytical charts
+
+**12 · [Data aesthetics](standards/12.md).** For a dense work surface, try the [edition ledger](lab/data-reading.html). Establish the decision and the row identity first. Use white, crisp black type, stable numeric axes and restrained Klein blue. Let groups share a header and an edge. Place small graphics inside the reading path. Keep the exact figure and its unit in reach.
+
+Check the product’s actual fields, filters, totals and export behavior. Follow one surprising value through the table, chart, detail and return. Try zero, unavailable data and a change of scope. Keep business formulas with the product. The visual direction is approved. New dimensions, controls and encodings need evidence in their own setting.
+
+**13 · [Decision views](standards/13.md).** Use this pattern when a person compares forecasts before changing a plan. Try the [offline print study](lab/decision-views.html). Keep one stable decision summary above three equal, mutually exclusive views for rankings, monthly error and historical forecasts versus actuals. Give the chart its own view. Preserve the draft, overlays, evaluation period and cursor across switches. In a monthly error table, emphasize each row’s peak with bold numerals. Keep ordinary values black, omit data bars and distinguish descriptive peaks from operational alerts.
+
+Show the recommendation, applied plan and unsaved trial together when they differ. Separate trial selection, curve visibility and confirmation. A historical winner has no authority to change a plan. Check cancellation, failed saving, restoration, narrow screens and return to the originating row.
 
 ### Reading, composition and alignment
 

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图录发行表 · HIRO D</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#090a0c;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:0 auto;padding:clamp(16px,4vw,48px)}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #17191e;padding-bottom:16px;font-size:14px}
+small{color:#4b5361;font-size:14px}
+h1{font-size:25px;margin:0}
+section{margin:30px 0 20px}
+nav{gap:2px;border-radius:8px;padding:3px;background:#f3f5f8}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left;padding:0;min-height:44px}
+nav button{display:flex;align-items:center;gap:8px;padding:0 14px;font-size:14px;border-radius:6px}
+nav button:before{content:"";width:3px;height:16px;background:#bfc4cd}
+button[aria-pressed=true]{font-weight:650}
+nav [aria-pressed=true]{background:white;box-shadow:0 1px 4px #13234d20}
+nav [aria-pressed=true]:before{background:#002fa7}
+button:hover,button:focus-visible{color:#002fa7}
+div{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;text-align:right}
+td,th{border-bottom:1px solid #dee3ec;padding:10px 8px;font-weight:400}
+th:first-child{text-align:left}
+thead th{font-size:14px;color:#4b5361;border-bottom-color:#a8b2c1}
+thead th:last-child{width:31%;text-align:center}
+td:last-child{padding-inline:20px}
+tbody tr:has([aria-pressed=true]) th{background:linear-gradient(#002fa7,#002fa7) left center/3px 1.5em no-repeat}
+figure{height:22px;margin:0;position:relative}
+figure:before{position:absolute;left:var(--zero);width:1px;top:0;bottom:0;background:#747d8c;content:""}
+i{height:8px;position:absolute;top:7px;background:#002fa7}
+tfoot>* >*{font-weight:650;padding-block:16px}
+output{display:block;margin:22px 0 8px}
+</style>
+<main>
+<header><b>HIRO D</b><small>白瓷展　/　合成示例</small></header>
+<section><h1>图录发行表</h1><nav aria-label="比较口径"><button aria-pressed="true">增减册数</button><button aria-pressed="false">本期册数</button></nav></section>
+<div><table aria-label="各版发行量，单位为册">
+<thead><tr><th>版本</th><th>十月</th><th>十一月</th><th id="metric"></th><th id="axis"></th></tr></thead>
+<tbody></tbody><tfoot><tr><th colspan="3" id="scope"></th><td id="total"></td><td></td></tr></tfoot>
+</table></div>
+<output aria-live="polite"></output><small>0 表示已确认没有发行。横线表示该月缺记录。</small>
+</main>
+<script>
+const editions=[['精装本',214,239],['平装本',134,127],['双语版',null,12],['馆藏版',0,null]]
+const body=document.querySelector('tbody')
+const tabs=document.querySelectorAll('nav button')
+let volume=false,selected=0
+for(const [index,[label,previous,current]] of editions.entries()){
+  const row=body.insertRow()
+  const heading=document.createElement('th')
+  heading.scope='row'
+  const button=document.createElement('button')
+  button.textContent=label
+  button.onclick=()=>{selected=index;render()}
+  heading.append(button)
+  row.append(heading)
+  for(const value of [previous,current,'',''])row.insertCell().textContent=value??'—'
+}
+function render(){
+  const values=editions.map(([,a,b])=>volume?b:a==null||b==null?null:b-a)
+  const known=values.filter(v=>v!=null)
+  const max=Math.max(1,...known.map(Math.abs))
+  const sign=n=>n==null?'—':(!volume&&n>0?'+':'')+String(n).replace('-','−')
+  tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',volume===(i===1)))
+  document.getElementById('metric').textContent=volume?'本期册数':'增减册数'
+  document.getElementById('axis').textContent=volume?'0 至 '+max:'−'+max+' 至 +'+max
+  document.getElementById('scope').textContent=(volume?'本期已知':'两期可比')+'　'+known.length+' / '+values.length+' 个版本'
+  document.getElementById('total').textContent=sign(known.reduce((a,b)=>a+b,0))
+  values.forEach((value,i)=>{
+    const row=body.rows[i],zero=volume?0:50,width=Math.abs(value)/max*(volume?100:50)
+    row.querySelector('button').setAttribute('aria-pressed',i===selected)
+    row.cells[3].textContent=sign(value)
+    row.cells[4].innerHTML=value==null?'':'<figure aria-hidden="true" style="--zero:'+zero+'%"><i style="left:'+(value<0?zero-width:zero)+'%;width:'+width+'%"></i></figure>'
+  })
+  const [label,a,b]=editions[selected]
+  document.querySelector('output').textContent=label+'　'+(values[selected]==null?(volume?'本期缺记录':'缺少可比记录'):volume?'十一月发行 '+b+' 册':b+' − '+a+' = '+sign(b-a)+' 册')
+}
+tabs.forEach((tab,i)=>{tab.onclick=()=>{volume=i===1;render()}})
+render()
+</script>
+</html>

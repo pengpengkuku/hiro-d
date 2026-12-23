@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print planning · HIRO D</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.45 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#101115;background:#fff;--blue:#002fa7;--muted:#43526b;--line:#dfe5ef;--edge:#bcc8dd}
+body{margin:0;padding:0 clamp(14px,3.4vw,58px) 20px}
+header,.row,nav,.controls,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:18px 0}header b{letter-spacing:.1em}h1{font-size:16px;font-weight:500;border-left:1px solid var(--edge);padding-left:16px;margin:0}
+small,.meta,footer,output,.caption{font-size:13px;color:var(--muted)}
+.meta{margin-left:auto}.controls{padding:18px 0 12px;gap:10px}
+label{display:inline-flex;align-items:center;gap:10px}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,select{background:white;border:1px solid var(--edge);border-radius:6px;padding:6px 12px;min-height:36px;font-size:14px}
+button:hover:enabled,select:hover{color:var(--blue);border-color:var(--blue)}
+button:disabled{opacity:.5;cursor:default}button.primary:enabled{background:var(--blue);border-color:var(--blue);color:white}
+:focus-visible{outline:2px solid #1659ee;outline-offset:-2px}
+[hidden]{display:none!important}#status{font-size:14px;color:var(--blue);font-weight:600}#status.draft{color:#925000}
+.actions{margin-left:auto;gap:8px}
+#facts{display:grid;grid-template-columns:1.35fr 1.15fr 1fr 1fr;gap:16px;padding:14px 0 20px}
+#facts div{padding-left:18px;border-left:1px solid var(--line)}
+#facts div:first-child{padding:0;border:0}
+#facts b{display:block;font-size:clamp(23px,2.55vw,42px);font-weight:600;line-height:1.34;letter-spacing:-.02em}
+#facts span{font-size:13px;color:var(--muted)}
+nav{border-radius:8px;background:#f2f4f8;padding:3px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+nav button{background:transparent;border:0;display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 13px}
+nav button:before{content:"";width:3px;height:16px;flex:none;background:#bfc4cd}
+nav button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #162a4b24;font-weight:600}
+nav button[aria-pressed=true]:before{background:var(--blue)}
+.area{overflow:auto;scrollbar-width:thin}
+section{margin-top:13px;border-block:1px solid var(--edge)}
+table{width:100%;white-space:nowrap;text-align:right;border-collapse:separate;border-spacing:0}
+td,th{height:clamp(42px,6.45vh,61px);font-weight:400;padding:0 11px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;color:var(--muted);height:39px;border-color:var(--edge)}
+tbody tr:first-child>*{border-color:var(--edge)}tbody tr:last-child>*{border:0}
+th:first-child{text-align:left;position:sticky;left:0;background:white;z-index:1}tbody th{min-width:174px}
+#rank th:first-child,#rank td:first-child{text-align:center;position:sticky;left:0;background:white;min-width:53px;width:53px}
+#rank th:nth-child(2){text-align:left;position:sticky;left:53px;background:white}
+#rank tr.trial td:first-child{box-shadow:inset 3px 0 var(--blue)}
+#rank .trial td:nth-child(4){font-weight:600;color:var(--blue)}
+input[type=radio]{width:16px;height:16px;accent-color:var(--blue);margin:0;vertical-align:middle}
+.pick{width:100%;min-height:34px;justify-content:center;cursor:pointer}
+.model{display:flex;align-items:center;gap:8px;padding:0;background:white;border:0;width:100%;text-align:left;font-size:14px}
+.model:before{content:"";width:15px;height:10px;border:1px solid #8592a7;border-radius:2px}
+.model[aria-pressed=true]{font-weight:600}.model[aria-pressed=true]:before{border:none;border-radius:0;height:0;border-top:3px var(--style) var(--ink)}
+.peak{color:#9e3525;font-weight:650}
+#monthly :is(th,td):nth-child(3){border-right:1px solid var(--line);padding-right:18px}
+#monthly td button{width:100%;color:inherit;font:inherit;text-align:right;border:0;padding:0}
+#monthly td button:hover{text-decoration:underline;text-underline-offset:5px}
+#rank td:nth-child(4),#monthly td:nth-child(3){font-weight:600}
+#plot{display:block;width:100%;height:clamp(185px,35vh,390px);touch-action:pan-y;cursor:crosshair}
+svg text{font:13px "Segoe UI",sans-serif;fill:#40506a}
+.legend{padding:11px 4px;gap:18px}.legend span{display:inline-flex;gap:7px;align-items:center}.legend i{display:block;width:20px;border-top:3px solid}
+output{display:block;min-height:38px;padding:10px 0}footer{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:980px){body{font-size:14px}#facts{gap:6px}#facts div{padding-left:10px}.row .meta{margin-left:0}td,th{padding:0 7px}.legend{gap:10px}}
+@media(max-height:740px){header{padding:10px 0}.controls{padding:10px 0 0}#facts{padding:9px 0 12px}td,th{height:36px}section{margin-top:9px}.row{gap:7px}footer{margin-top:6px}}
+@media(max-width:680px){#facts{grid-template-columns:1fr 1fr;row-gap:12px}#facts div:nth-child(3){padding:0;border:0}.meta,.actions{margin-left:0}nav button{padding:4px;font-size:13px}#rank tbody th,tbody th{min-width:136px}header{gap:6px 12px}.controls{font-size:13px}button,select{font-size:13px}.model{font-size:13px}}
+@media(forced-colors:active){button[aria-pressed=true]{text-decoration:underline}}
+</style>
+<header><b>HIRO D</b><h1>Exhibition catalogue · Print plan</h1><span class="meta">Synthetic study　 /　 Six months</span></header>
+<div class="controls">
+<label>Try a model <select id="picker"></select></label><span id="status" role="status"></span>
+<div class="row actions"><button id="cancel">Cancel trial</button><button id="apply" class="primary">Apply to my plan</button></div>
+</div>
+<div id="facts" aria-live="polite"></div>
+<div class="row"><nav aria-label="Compare models">
+<button data-view="rank">Rankings</button><button data-view="monthly">Monthly error</button><button data-view="chart">Forecasts vs actuals</button>
+</nav><span class="meta" id="scope"></span></div>
+<section id="rank" class="area" aria-label="Rankings"></section>
+<section id="monthly" class="area" aria-label="Error by month" hidden></section>
+<section id="chart" aria-label="Historical forecasts and actual sales" hidden>
+<div id="legend" class="legend"></div>
+<svg id="plot" tabindex="0" role="slider" aria-label="Observation date" aria-valuemin="1" aria-valuemax="12"></svg>
+</section>
+<output id="note"></output>
+<footer>This example changes only the plan on this page. It sends no order. Reload to reset.</footer>
+<script>
+const $=id=>document.getElementById(id)
+const months=['Jan','Feb','Mar','Apr','May','Jun']
+const actual=[80,120,105,95,85,115,110,90,125,75,90,110]
+const series=[
+ {name:'Studio blend',qty:800,ink:'#002fa7',dash:'',values:[82,116,113,91,78,110,125,105,114,76,94,102]},
+ {name:'Seasonal',qty:960,ink:'#007563',dash:'7 4',values:[84,115,108,92,82,113,130,105,119,80,92,113]},
+ {name:'Trailing mean',qty:720,ink:'#985106',dash:'2 4',values:[96,104,94,92,90,108,126,98,111,83,109,97]},
+ {name:'Trend',qty:880,ink:'#704a8b',dash:'9 3 2 3',values:[75,110,117,87,82,114,122,98,121,77,81,105]},
+ {name:'Adaptive',qty:840,ink:'#a43e46',dash:'5 5',values:[null,null,108,92,100,107,117,98,116,84,90,110]}
+]
+const dates=actual.map((v,i)=>i)
+const valid=(s,i)=>s.values[i]!=null&&actual[i]!=null
+const shared=dates.filter(i=>series.every(s=>valid(s,i)))
+const sum=(ids,f)=>ids.reduce((n,i)=>n+f(i),0)
+function error(s,ids,signed=false){
+ const base=sum(ids,i=>actual[i])
+ return base?100*sum(ids,i=>signed?s.values[i]-actual[i]:Math.abs(s.values[i]-actual[i]))/base:null
+}
+const percent=v=>v==null?'—':v.toFixed(2)+'%'
+const signed=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0'
+let applied=0,trial=0,view='rank',cursor=7
+const curves=new Set([0,1])
+function modelButton(s,i){
+ return '<button class="model" data-line="'+i+'" aria-label="Show curve for '+s.name+'" aria-pressed="'+curves.has(i)+'" style="--ink:'+s.ink+';--style:'+(s.dash?'dashed':'solid')+'">'+s.name+'</button>'
+}
+const table=(title,fields,rows)=>'<table aria-label="'+title+'"><thead><tr>'+fields.map(f=>'<th scope="col">'+f+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'
+function tables(){
+ const scores=series.map(s=>error(s,shared))
+ const ranked=[0,...[1,2,3,4].sort((a,b)=>scores[a]-scores[b])]
+ $('rank').innerHTML=table('Common sample comparison',['Trial','Model · curve','Rank','Copies','vs system','WAPE ↓','Bias','Samples'],ranked.map((i,n)=>{
+  const s=series[i],bias=error(s,shared,true)
+  const rank=n===0?'Reference':1+scores.slice(1).filter(score=>score<scores[i]).length
+  return '<tr><td><label class="pick"><input type="radio" name="trial" value="'+i+'" aria-label="Try '+s.name+'"></label></td><th scope="row">'+modelButton(s,i)+'</th><td>'+rank+'</td><td>'+s.qty+'</td><td>'+signed(s.qty-series[0].qty)+'</td><td>'+percent(scores[i])+'</td><td>'+(bias>0?'+':'')+percent(bias)+'</td><td>'+shared.length+'</td></tr>'
+ }))
+ $('monthly').innerHTML=table('Errors by start month',['Model · curve','Samples','Own WAPE',...months],ranked.map(i=>{
+  const s=series[i],own=dates.filter(j=>valid(s,j))
+  const values=months.map((m,k)=>error(s,own.filter(j=>Math.floor(j/2)===k)))
+  const validValues=values.filter(v=>v!=null)
+  const peak=Math.max(...validValues)
+  return '<tr><th scope="row">'+modelButton(s,i)+'</th><td>'+own.length+'</td><td>'+percent(error(s,own))+'</td>'+values.map((v,k)=>{
+   const flagged=v===peak&&Math.min(...validValues)<peak
+   const n=own.filter(j=>Math.floor(j/2)===k).length
+   const info=s.name+' · '+months[k]+' · '+n+' valid observations · '+(v==null?'Unavailable':'WAPE '+percent(v))+(flagged?' · Row peak':'')
+   return '<td class="'+(flagged?'peak':'')+'"><button data-info="'+info+'" aria-label="'+info+'">'+percent(v)+'</button></td>'
+  }).join('')+'</tr>'
+ }))
+}
+function decision(){
+ const dirty=trial!==applied,s=series[trial],a=series[applied]
+ $('picker').value=trial
+ $('status').textContent=dirty?'Unsaved trial':'✓ Applied to my plan'
+ $('status').classList.toggle('draft',dirty)
+ $('cancel').disabled=$('apply').disabled=!dirty
+ $('apply').textContent=dirty&&trial===0?'Restore recommendation':'Apply to my plan'
+ const fact=(title,n,caption)=>'<div><small>'+title+'</small><b>'+n+'</b><span>'+caption+'</span></div>'
+ $('facts').innerHTML=fact(dirty?'Trial · copies':'Current · copies',s.qty,s.name)+
+ fact('✓ Applied',a.qty,a.name)+fact('Recommended',series[0].qty,series[0].name)+
+ fact('Change vs system',signed(s.qty-series[0].qty),signed(s.qty-a.qty)+' vs applied')
+ document.querySelectorAll('[name=trial]').forEach(r=>{
+  r.checked=Number(r.value)===trial
+  r.closest('tr').classList.toggle('trial',r.checked)
+ })
+}
+function switchView(next){
+ view=next
+ for(const b of document.querySelectorAll('[data-view]')){
+  b.setAttribute('aria-pressed',b.dataset.view===next)
+  $(b.dataset.view).hidden=b.dataset.view!==next
+ }
+ $('scope').textContent={rank:shared.length+' shared observations',monthly:'Each model uses its own observations',chart:'Copies sold · Two readings per month'}[view]
+ explain()
+ if(next==='chart')draw()
+}
+function explain(){
+ $('note').textContent={rank:'Choose a radio button to try a model. Select a model name to toggle its curve. Lower error ranks higher.',
+ monthly:'Bold numbers mark each row’s highest error. Select a value for its sample count.',
+ chart:'Move across the chart or use ← and → to inspect each date. Gaps indicate missing readings.'}[view]
+}
+const plot=$('plot')
+function draw(){
+ if(view!=='chart')return
+ const width=plot.clientWidth,height=plot.clientHeight
+ const x=i=>42+(width-64)*i/11,y=v=>14+(height-50)*(140-v)/80
+ const lines=[{name:'Actual',values:actual,ink:'#111317',dash:''},...series.filter((s,i)=>curves.has(i))]
+ const date=months[Math.floor(cursor/2)]+(cursor%2?' 19':' 05')
+ const info=lines.map(s=>s.name+' '+(s.values[cursor]??'—')).join(', ')
+ plot.setAttribute('aria-valuenow',cursor+1)
+ plot.setAttribute('aria-valuetext',date+', '+info)
+ $('legend').innerHTML='<b>'+date+'</b>'+lines.map(s=>'<span><i style="border-color:'+s.ink+';border-top-style:'+(s.dash?'dashed':'solid')+'"></i>'+s.name+' <b>'+(s.values[cursor]??'—')+'</b></span>').join('')
+ let body=''
+ for(let v=60;v<=140;v+=20)body+='<path stroke="#dfe5ef" d="M42 '+y(v)+'H'+(width-22)+'"/><text text-anchor="end" x="33" y="'+(y(v)+4)+'">'+v+'</text>'
+ months.forEach((m,i)=>body+='<text text-anchor="middle" x="'+x(i*2+.5)+'" y="'+(height-10)+'">'+m+'</text>')
+ body+='<path d="M'+x(cursor)+' 10V'+(height-28)+'" stroke="#68748a" stroke-dasharray="3 4"/>'
+ for(const s of lines){
+  const d=s.values.map((v,i)=>v==null?'':(s.values[i-1]==null?'M':'L')+x(i)+' '+y(v)).join(' ')
+  body+='<path stroke="'+s.ink+'" stroke-width="2.3" stroke-dasharray="'+s.dash+'" fill="none" d="'+d+'"/>'
+  if(s.values[cursor]!=null)body+='<circle fill="'+s.ink+'" stroke="white" stroke-width="1.6" r="4.6" cx="'+x(cursor)+'" cy="'+y(s.values[cursor])+'"/>'
+ }
+ plot.innerHTML=body
+}
+function move(i){cursor=Math.max(0,Math.min(i,11));draw()}
+plot.onpointerdown=plot.onpointermove=e=>move(Math.round((e.clientX-plot.getBoundingClientRect().left-42)*11/(plot.clientWidth-64)))
+plot.onkeydown=e=>{
+ const position={ArrowLeft:cursor-1,ArrowRight:cursor+1,Home:0,End:11}[e.key]
+ if(position!=null){e.preventDefault();move(position)}
+}
+window.addEventListener('resize',draw)
+$('picker').innerHTML=series.map((s,i)=>'<option value="'+i+'">'+s.name+'</option>').join('')
+$('picker').onchange=e=>{trial=Number(e.target.value);decision()}
+$('rank').onchange=e=>{if(e.target.name==='trial'){trial=Number(e.target.value);decision()}}
+$('cancel').onclick=()=>{trial=applied;decision();$('picker').focus()}
+$('apply').onclick=()=>{applied=trial;decision();$('picker').focus()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.view)switchView(b.dataset.view)
+ if(b.dataset.info)$('note').textContent=b.dataset.info
+ if(b.dataset.line!=null){
+  const i=Number(b.dataset.line)
+  if(curves.has(i))curves.delete(i)
+  else curves.add(i)
+  document.querySelectorAll('[data-line="'+i+'"]').forEach(el=>el.setAttribute('aria-pressed',curves.has(i)))
+ }
+})
+$('monthly').onfocusin=$('monthly').onpointerover=e=>{
+ if(e.target.dataset.info)$('note').textContent=e.target.dataset.info
+}
+$('monthly').onpointerleave=explain
+tables()
+decision()
+switchView('rank')
+</script>
+</html>
