@@ -13,6 +13,7 @@
 | 从清单进入全屏明细再返回 | [15 全屏明细](standards/15.md) · [打开首条图录](lab/workspace.html) | PM-CONFIRMED · 图形入口与双出口回到原记录。市场、日期与指标的收合方式为 PROVISIONAL |
 | 比较模型、试算并确认个人计划 | [13 决策视图](standards/13.md) · [图录加印试算](lab/decision-views.html) | PM-CONFIRMED · 排行榜、月度误差、历史预测与实销各占一个平级视图。合成试样只在当前页面演示确认与恢复 |
 | 编排密集数据、微型图与分析图表 | [12 数据美学](standards/12.md) · [展览图录发行表](lab/data-reading.html) | PM-CONFIRMED · 视觉方向。合成试样展示比较轴、缺值及可核对的分组汇总。具体尺寸与交互待验证 |
+| 从对话列表找回收藏与未读结果 | [11 圣光金与收藏](standards/11.md) · [对话侧栏](lab/conversation-status.html) | PM-CONFIRMED · 收藏、当前项与工作状态分别呈现。浅色试样使用合成内容 |
 | 切换同组视图 | [10 等宽竖标按钮](standards/10.md) · [白瓷展导览](lab/marker-tabs.html) | PM-CONFIRMED · 每项保留竖标，灰蓝原地切换，整组等宽。仅用于互斥视图 |
 | 从列表选择记录 | [10 多行竖标](standards/10.md) · [白瓷展作品目录](lab/marker-list.html) | PM-CONFIRMED · 整行可点，竖标随整组文字伸展，当前项白底蓝标，悬停保留选择 |
 | 检查分组与垂直节奏 | [09 判断与反例](standards/09.md) · [可调书页](lab/space-book.html) | PM-CONFIRMED · 10、26、10 px 仅适用于这两组图说 |

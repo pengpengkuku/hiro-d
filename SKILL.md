@@ -19,6 +19,12 @@ Follow the current brief, approved prototype, platform conventions and accessibi
 
 Respond in the user's language. Give a clear recommendation, point to the visible detail that supports it and say what would change your mind. Distinguish observed behavior, user preference and inference. A screenshot cannot establish timing, hit testing or error rates. If an original is unavailable, say what evidence remains.
 
+## Audit actions before restyling a control
+
+Open the existing control, including its overflow menu. Trace each task from its trigger through confirmation, cancellation and return focus. Compare that inventory with the proposed UI. Keep each required task reachable. Justify any new action with a distinct user need. A collapsed screenshot cannot tell you what the menu does.
+
+In the [conversation example](standards/11.md#conversation-actions), the first draft lost Rename and Delete while duplicating row activation and inventing Copy title. Test the corrected menu with the pointer and keyboard. When a design is approved, check the bundled specimen against the latest approval before handing it to another agent.
+
 ## Choose the right vocabulary
 
 Open the relevant section of the [visual vocabulary](references/visual-vocabulary.md) when designing or diagnosing a problem. Use the term to select a test. Explain the consequence in everyday language. All file links resolve from this folder. External reading is optional.
@@ -84,6 +90,7 @@ Show the recommendation, applied plan and unsaved trial together when they diffe
 - **06 · [Awake](standards/06.md).** Try the [key](gallery/awake.html). At rest the face is silver-white with black type. The lower light is centered, spans 82% and stops before the corners with flat ends. Approach gives a hint, hover or keyboard focus brings up blue, press deepens it in place. Reverse from the current intensity. The 270 ms rise and 220 ms fall belong to this key. Keep dense toolbars quiet.
 - **10 · [Leading selection markers](standards/10.md).** Match the marker to what the user selects. For [single-level view switches](lab/marker-tabs.html), use equal widths based on the widest label and a 3 × 16 px marker. For [multiline records](lab/marker-list.html), stretch one 3 px bar beside the entire text group, from the first visible line’s top to the last line’s bottom. Let wrapping, text size and disclosure determine its height. Leave the row padding clear and the ends straight. Keep a 7 px gap and align all text starts.
 - **Whole-row selection.** Keep an inactive gray #BFC4CD marker on each flat row. The current row has a blue #002FA7 marker, a white face, a near-black title and a subtle shadow. The marker, text and padding form one target. Change colors and shadow in place over 95 ms ease-out, immediately for reduced motion. Hover and keyboard focus never select a record. Preserve geometry and update the accessible current state and detail together. Test a wrapped title, collapsed details and grayscale. Use ordinary buttons for download and submit.
+- **11 · [Saved conversations and Holy Light Gold](standards/11.md).** In the [conversation sidebar](lab/conversation-status.html), a saved row keeps its still, notched gold bookmark even when open. Keep work status separate. Use equal icon-and-count filters for running, completed unread and saved. The [vertical ⋮ menu](standards/11.md#conversation-actions) offers bookmark, rename and delete. Reading a completed result clears only its unread state.
 - Map the pointer journey from the last frequent action. Combine icon, label and padding into one hit target. Separate neighboring targets. Provide keyboard focus, touch without hover and a non-drag alternative. Distinguish a momentary comparison from a pinned reference. Keep details attached to the exact version opened. Let someone copying a value dismiss it themselves.
 - Separate feedback from outcome. An active light acknowledges input. A receipt belongs to the submitted revision. Preserve it through later edits. If the outcome is unknown, verify before retrying. Keep consequential changes, errors and recovery instructions available to reread.
 
