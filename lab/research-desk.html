@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白瓷展 · 研究工作台 | HIRO D</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#002fa7;--ink:#151c2c;--muted:#515e75;--line:#dfe2ec;--mono:Consolas,monospace;font:100%/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+body{margin:0;background:#f3f3f7;display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;min-height:490px;font-size:.8125rem}
+*{scrollbar-width:thin;scrollbar-color:#c7ccda transparent}
+[hidden]{display:none!important}
+button,input,textarea{color:inherit;font:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+button:hover,summary:hover{color:var(--blue);background:#eef1fa}
+button:disabled{color:var(--muted);cursor:default;background:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:white;border-bottom:1px solid #d2d7e0;min-height:47px;padding:0 16px}
+.brand,.bar,.line,.actions,summary,.legend{display:flex;gap:8px;align-items:center}
+.brand b{font-size:1.125rem;letter-spacing:.04em}
+.brand svg{width:28px;height:28px;stroke:white;stroke-width:2.4;background:#143c79;padding:4px;border-radius:6px}
+.brand small{border-left:1px solid var(--line);padding-left:12px;margin-left:4px}
+small,.legend{font-size:.75rem;color:var(--muted)}
+h1{font-size:.96rem;align-self:stretch;margin:0;display:grid;align-items:center;padding:3px 0 0;border-bottom:3px solid #143c79}
+header>small{justify-self:end}
+main{min-height:0;display:grid;gap:8px;padding:8px;grid-template-columns:clamp(205px,17.5%,265px) repeat(2,minmax(0,1fr))}
+main:has(#inspector[hidden]){grid-template-columns:clamp(205px,17.5%,265px) minmax(0,1fr)}
+nav,article,#inspector,.pane{min-height:0;min-width:0}
+nav{padding:0 5px;overflow:auto}
+.line{justify-content:space-between;min-height:38px}
+.line button,.actions button,.bar button,.link{min-height:30px;padding:2px 7px;border-radius:5px;display:inline-flex;align-items:center;gap:6px}
+.lights{display:flex;gap:7px;padding-left:6px}
+.lights i{background:#ff675f;border-radius:50%;width:11px;height:11px}
+.lights i+i{background:#f8be4a}.lights i:last-child{background:#43bf74}
+.legend{margin:12px 8px 7px}
+.legend small{margin-left:auto}
+h2{font-size:.8125rem;margin:0}
+#tasks button{width:100%;text-align:left;border:1px solid transparent;border-radius:12px;padding:9px 8px;margin:3px 0;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
+#tasks [aria-current=true]{background:#fff;box-shadow:0 1px 3px #2023400d;border-color:#e3e4ea}
+.taskLabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.tile{background:linear-gradient(#76b6ff,#4571dc);box-shadow:inset 0 1px 2px #fff8,0 1px 2px #151c2c22;display:grid;place-items:center;width:22px;height:19px;color:white;font:600 .83rem var(--mono);border-radius:5px;flex:none}
+.tile.warm{background:linear-gradient(#ff995b,#df5729)}
+.tile.note{background:#56647e}
+article,.pane,dialog{border:1px solid var(--line);border-radius:10px;background:white;display:flex;flex-direction:column;overflow:hidden}
+.bar{min-height:41px;padding:4px 10px;flex:none}
+.bar small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar button{margin-left:auto;flex:none}
+#context{padding:1px 14px 10px}
+#feed,#programs,#events,#bigBody{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain}
+#feed{padding:6px 16px 22px;line-height:1.82;overflow-wrap:anywhere}
+#question{margin:6px 0 20px;display:flex;gap:8px;color:#354762}
+#question::before{content:'›';font:bold 16px/1.45 var(--mono)}
+.record{padding-left:16px;position:relative;margin:0 0 20px;max-width:76ch}
+.record b{font-size:.78rem}
+.record b:before{content:'';width:7px;height:7px;position:absolute;left:0;top:8px;border-radius:50%;background:#238055}
+.record.warn b:before{background:#d66522}
+.record time{margin-left:10px;font: .75rem var(--mono);color:var(--muted)}
+.record p{margin:6px 0;white-space:pre-line}
+.record .data{font: .75rem/1.7 var(--mono);color:#425473;padding-left:10px;border-left:1px solid #cbd3e2;margin:5px 0}
+.link,.actions button{color:#5640bd;font-weight:500}
+.link{padding:0}
+form{padding:10px 12px 8px}
+textarea{display:block;margin-top:5px;padding:8px 10px;min-height:40px;max-height:110px;width:100%;resize:vertical;background:white;border:1px solid #b7bed0;border-radius:5px}
+.actions{justify-content:space-between;padding-top:3px}
+#inspector{display:grid;grid-template-rows:minmax(0,var(--ratio,61%)) 8px minmax(0,1fr)}
+.pane{background:#fcfcfe}
+#divider{cursor:row-resize;touch-action:none;display:grid;place-items:center}
+#divider:before{content:'';width:30px;height:2px;border-radius:1px;background:#bac1d1}
+#divider:hover:before,#divider:focus:before{background:var(--blue)}
+#programs,#bigBody{padding:3px 10px 12px}
+details{border:1px solid var(--line);border-radius:7px;background:white}
+details+details{margin-top:7px}
+summary{padding:9px 12px;cursor:pointer;list-style:none;border-radius:7px}
+summary:before{content:'›';font:18px/1 var(--mono);color:var(--muted);width:10px}
+details[open] summary:before{transform:rotate(90deg)}
+summary small{display:block}
+pre,#events{font:.78rem/1.6 var(--mono);margin:0}
+pre{counter-reset:row;padding:3px 2px 12px;color:#173263;tab-size:2}
+pre span{display:block;padding-left:30px;position:relative;white-space:pre-wrap;overflow-wrap:anywhere}
+pre span:before{position:absolute;left:0;color:#687589;content:counter(row);counter-increment:row;width:20px;text-align:right}
+pre em{font-style:normal;color:#7232bf}
+pre i{color:#006d80;font-style:normal}
+#events{padding:4px 14px 14px}
+#events p{margin:0 0 8px}
+#events .ok{color:#19714c}
+#events .warn{color:#ac4620}
+#events .title{color:#006d80;margin-bottom:14px}
+dialog:not([open]){display:none}
+dialog{height:92dvh;width:94vw;padding:0;box-shadow:0 12px 55px #10132228}
+dialog::backdrop{background:#151c2c4d}
+#bigBody{padding:8px 20px 20px}
+#bigBody pre{font-size:.90625rem}
+@media(max-width:939px){
+ body{height:auto;min-height:100dvh}
+ main,main:has(#inspector[hidden]){grid-template-columns:1fr}
+ #tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+ article,#inspector{height:max(520px,80dvh)}
+ .brand small,.lights{display:none}
+ header{padding:0 8px;gap:4px}
+ .brand b{font-size:.8rem}
+ .brand svg{width:21px;height:21px}
+}
+@media(forced-colors:active){#tasks [aria-current=true]{outline:2px solid Highlight}#divider:before{background:ButtonText}}
+</style>
+<header>
+ <div class="brand"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16v-5m6 5V4m6 12V8"/></svg><b>HIRO D</b><small>白瓷展</small></div>
+ <h1>研究工作台</h1><small>合成数据 · 离线试样</small>
+</header>
+<main>
+ <nav aria-label="研究任务">
+  <div class="line"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><button id="newTask">＋ 新任务</button></div>
+  <div class="legend"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1"/><path d="M6 17h8m-4 0v-3"/></svg>Linux<small>本地演示</small></div>
+  <div class="legend">我的研究</div>
+  <div id="tasks"></div>
+ </nav>
+ <article aria-labelledby="subject">
+  <div class="bar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 5 5 5-5 5m7 0h7"/></svg><h2 id="subject"></h2><small id="edition"></small></div>
+  <small id="context"></small>
+  <div id="feed" tabindex="0" role="region" aria-label="研究对话和结论"></div>
+  <form><label for="memo"><small>研究笔记 · 仅保留至刷新页面</small></label>
+   <textarea id="memo" rows="1" placeholder="补充观察或记录下一步…"></textarea>
+   <div class="actions"><small id="notice" role="status"></small><button id="save">＋ 添加笔记</button></div>
+  </form>
+ </article>
+ <div id="inspector">
+  <section class="pane" aria-label="研究程序">
+   <div class="bar"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="6" width="16" height="11" rx="2"/><path d="M10 6V3M7 10v3m6-3v3"/></svg><h2>研究机器人</h2><small id="version"></small>
+    <button id="enlarge" aria-label="放大研究程序" title="放大研究程序"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg></button>
+   </div>
+   <div id="programs" tabindex="0" aria-label="程序源码" role="region"></div>
+  </section>
+  <div id="divider" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="程序区高度" aria-valuemin="30" aria-valuemax="75" aria-valuenow="61" aria-controls="programs events" title="拖动或用上下键调整分区"></div>
+  <section class="pane" aria-label="执行记录"><div class="bar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 5 5 5-5 5m7 0h7"/></svg><h2>Linux 执行记录</h2><small style="margin-left:auto">模拟回放</small></div>
+  <div id="events" tabindex="0" role="region" aria-label="当前任务的执行记录"></div></section>
+ </div>
+</main>
+<dialog aria-labelledby="bigTitle"><div class="bar"><h2 id="bigTitle"></h2><button id="close" autofocus>×　关闭</button></div><div id="bigBody" tabindex="0"></div></dialog>
+<script src="research-desk.js"></script>
+</html>

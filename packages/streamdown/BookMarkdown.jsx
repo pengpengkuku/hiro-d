@@ -70,7 +70,7 @@ export const BookMarkdown = memo(function BookMarkdown({
     }
   }, [text, streaming, pageId, print]);
   return (
-    <div className="chapter" ref={box}>
+    <div className="chapter hd-markdown" ref={box}>
       <Streamdown
         components={components}
         mode={streaming ? "streaming" : "static"}

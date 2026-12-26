@@ -7,6 +7,8 @@
 | 任务 | 最短入口 | 使用边界 |
 | --- | --- | --- |
 | 使用视觉总监技能 | [visual-director](SKILL.md) · [使用说明](README.md#使用视觉总监技能) | 下载完整仓库，保留目录结构 |
+| 排中文长文、混排英数、校准标题和换字 | [19 精密排版](standards/19.md) · [交互试样](lab/precision.html) · [并排比较](assets/precision-reading.png) · [共用 CSS](packages/markdown/precision.css) · [用法](references/markdown.md#precision-typography) | PM-CONFIRMED · 中文长文。两种阅读器默认沉浸，快速查阅切换紧凑。光学校准和换字位移须现场复测 |
+| 边阅读结论边核对研究程序和记录 | [18 桌面研究工作台](standards/18.md) · [离线试样](lab/research-desk.html) · [单程序](assets/research-single.png) · [多机器人](assets/research-multi.png) | PM-CONFIRMED · 仅用于频繁核对证据的桌面工作。单程序直读，多项按目的独立展开。尺寸和窄窗处理为试样值 |
 | 区分一级主题与二级视图 | [17 两级导览](standards/17.md) · [图录加印试样](lab/navigation.html) · [窄窗](assets/navigation-777.png) · [宽窗](assets/navigation-1366.png) | PM-CONFIRMED · 一级文字下划线，二级等宽竖标。切回时保留视图、试算与阅读位置。尺寸为试样值 |
 | 选择图表，联动日期与逐日明细 | [16 图表与逐日读数](standards/16.md) · [首印去向](packages/charts/index.html) · [构件说明](packages/charts/README.md) | PM-CONFIRMED · 按加入顺序一项一轨，日期与读数相随，跨页保持选定日。合成案例、布局参数和构件接口为复用候选 |
 | 设计窄栏导航 | [14 图文导航](standards/14.md) · [图录工作区](lab/workspace.html) | PM-CONFIRMED · 竖标覆盖图文，焦点和当前位置各自可辨。窄栏尺寸为试样值 |
@@ -46,7 +48,7 @@
 
 | 产品线 | 已有基础与下一处缺口 |
 | --- | --- |
-| 基础设计 | 01、05 与三版排版试样。字号、间距尚无全局定值 |
+| 基础设计 | 01、05、19 与三版排版试样。长文已定稿，密集界面另行判断 |
 | 材质 | 02、03 与原画取色。真实 HDR 未测 |
 | 动效 | 05、手感实验与 06 唤醒按键。亮灭时间只适用于这颗按键 |
 | 交互 | 01、03 的命中与反馈。磁吸仍是研究题 |

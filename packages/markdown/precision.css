@@ -1,0 +1,107 @@
+/* HIRO D 19. The article or chapter defaults to immersive reading. */
+@media screen {
+  .hd-precision[data-density="compact"] {
+    --hd-measure: 750px;
+    --hd-type: 1em;
+    --hd-paragraph-gap: 0.625rem;
+  }
+
+  .hd-precision.hd-markdown,
+  .hd-precision.chapter,
+  .hd-precision > .chapter {
+    max-inline-size: var(--hd-reading-width, var(--hd-measure, 680px));
+    margin-inline: auto;
+  }
+
+  :is(.hd-precision.hd-markdown, .hd-precision.chapter, .hd-precision > .chapter) p:where(:not(blockquote *, li *, td *, th *, figure *)) {
+    font-size: var(--hd-prose-size, var(--hd-type, 1.0625em));
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    margin-block: var(--hd-paragraph-gap, 0.75rem);
+    text-wrap: pretty;
+  }
+
+  /* Half the article's heading margins in both densities. Keep prose leading intact. */
+  .hd-precision h1 { margin-block-end: 0.335em; }
+  .hd-precision :is(h2, h3, h4, h5, h6) { margin-block: 1em 0.375em; }
+  .hd-precision :is(h2, h3) { margin-block-start: 1.25em; }
+  .hd-precision :is(h1, h2, h3, h4, h5) + :is(h2, h3, h4, h5, h6) {
+    margin-block-start: 0.5em;
+  }
+  /* A following paragraph's top margin would otherwise win on margin collapse. */
+  .hd-precision :is(h1, h2, h3, h4, h5, h6) + :is(p, ul, ol, dl, pre, blockquote, table, .table-wrap) {
+    margin-block-start: 0;
+  }
+  @media (max-width: 38rem) {
+    .hd-precision h2 { margin-block-start: 1em; }
+  }
+
+  .hd-precision.hd-markdown > p:first-child { margin-block-start: 0; }
+  .hd-precision.hd-markdown > p:last-child { margin-block-end: 0; }
+
+  :is(.hd-precision.hd-markdown, .hd-precision.chapter, .hd-precision > .chapter) p :where(.hd-latin, .hd-quantity, .hd-identifier) {
+    margin-inline: 0.2em;
+    font-family: Arial, sans-serif;
+    font-size: 1em;
+    line-height: 1;
+  }
+
+  :is(.hd-precision.hd-markdown, .hd-precision.chapter, .hd-precision > .chapter) p .hd-identifier {
+    font-family: Consolas, monospace;
+    font-size: 1.07em;
+    overflow-wrap: anywhere;
+  }
+
+  :is(.hd-precision.hd-markdown, .hd-precision.chapter, .hd-precision > .chapter) p .hd-quantity {
+    white-space: nowrap;
+  }
+}
+
+/* Equal targets stay still when changing density. Colors follow the reader. */
+.hd-density {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-self: center;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  padding: 3px;
+  border-radius: 8px;
+  flex: none;
+}
+.hd-density button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  border-radius: 5px;
+  height: 32px;
+  padding: 0 10px;
+  gap: 6px;
+  color: inherit;
+  white-space: nowrap;
+  font: 13px/1 system-ui, sans-serif;
+}
+.hd-density button::before {
+  content: "";
+  width: 3px;
+  height: 15px;
+  background: #bfc4cd;
+}
+.hd-density [aria-pressed="true"] {
+  color: var(--ink, CanvasText);
+  background: var(--paper, Canvas);
+  font-weight: 700;
+  box-shadow: 0 1px 3px #0002;
+}
+.hd-density [aria-pressed="true"]::before {
+  background: var(--tint, var(--link, #002fa7));
+}
+.hd-density button:hover,
+.hd-density button:focus-visible {
+  color: var(--tint, var(--link, #002fa7));
+}
+@media (max-width: 420px) {
+  .hd-density button { padding-inline: 6px; gap: 4px; }
+}
+@media (forced-colors: active) {
+  .hd-density [aria-pressed="true"] { outline: 2px solid Highlight; }
+}

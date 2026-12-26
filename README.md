@@ -19,6 +19,10 @@ HIRO 是第一个重要的应用场景。这套能力也将服务于其他软件
 
 ## 使用视觉总监技能
 
+[精密排版](standards/19.md)　·　[四项试读](lab/precision.html)　·　[并排比较](assets/precision-reading.png)　·　[接入 Markdown 和 Streamdown](references/markdown.md#precision-typography)
+
+[桌面研究工作台](standards/18.md)　·　[交互试样](lab/research-desk.html)　·　[单个程序](assets/research-single.png)　·　[多项研究](assets/research-multi.png)
+
 [两级导览规范](standards/17.md)　·　[图录加印试样](lab/navigation.html)　·　[窄窗预览](assets/navigation-777.png)
 
 [图表设计规范](standards/16.md)　·　[首印去向试样](packages/charts/index.html)　·　[构件与核对方法](packages/charts/README.md)

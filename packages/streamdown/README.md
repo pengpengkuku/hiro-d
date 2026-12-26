@@ -2,7 +2,9 @@
 
 [打开设计指南](../../gallery/streamdown.html) · [直接回放](../../gallery/streamdown.html?play) · [首篇原稿](intro.md)
 
-**PROVISIONAL**　按[数学建模指南](https://ashuigordon.github.io/Mathematical-Modeling-Guide/chapter01/intro.html)的整页格式制作。以 HIRO D 自有文本呈现，保留原有的 [Markdown 阅读定稿](../markdown/README.md)。直接打开本地 HTML，旁边的 JS、CSS、字体一起使用。试样仅在本地运行。
+中文阅读默认使用[第 19 章精密排版](../../standards/19.md)。按[接入示例](../../references/markdown.md#precision-typography)在当前样式之后加载[共用 CSS](../markdown/precision.css)，默认沉浸，快速查阅时在同一元素上加 `data-density="compact"`，保留 `hd-precision` 类名。
+
+**PROVISIONAL**　按[数学建模指南](https://ashuigordon.github.io/Mathematical-Modeling-Guide/chapter01/intro.html)的整页格式制作。以 HIRO D 自有文本呈现，保留原有的 [Markdown 阅读定稿](../markdown/README.md)。直接打开本地 HTML，保留 JS 和字体。依次加载共用 markdown.css、书架 reader.css 和共用 precision.css。试样仅在本地运行。
 
 ## 读一遍，再打断它
 
@@ -33,7 +35,7 @@
 
 ## 复用范围
 
-[BookMarkdown.jsx](BookMarkdown.jsx) 处理文章与标题锚点。[reader.jsx](reader.jsx) 处理导航、阅读状态、搜索、打印和回放。[reader.css](reader.css) 包含整页样式和全局选择器，只在独立阅读页使用。只需正文时取 .chapter 相关规则与颜色变量，保留宿主的安全处理和自定义组件。
+[BookMarkdown.jsx](BookMarkdown.jsx) 处理文章与标题锚点。[reader.jsx](reader.jsx) 处理导航、阅读状态、搜索、打印和回放。[reader.css](reader.css) 包含整页样式和全局选择器，只在独立阅读页使用。只需正文时使用共用 markdown.css 和 precision.css。章节沿用 hd-markdown，外层使用 hd-precision。应用保留自己的安全处理和自定义组件。
 
 [build.mjs](build.mjs) 按清单读取仓库内 23 篇文章并生成离线脚本与授权清单。源稿改变后需重建。构建时分别传入已有模块目录与 esbuild 目录，无需在仓库安装依赖。
 

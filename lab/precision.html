@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>精密排版 · 選定版 · 第 19 章 · HIRO D</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#000;--bl:#002fa7;--sub:#535764;--hair:#e0e1e4;--paper:#fbfaf6;--text:"Open Sans",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--ui:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;--pad:clamp(18px,2.1vw,40px);font:100%/1.55 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)}
+body,h1,h2,h3,p,figure{margin:0}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit;accent-color:var(--bl)}
+button,select{cursor:pointer}
+button{border:0;background:none;min-height:36px;padding:0 9px}
+button:hover{color:var(--bl)}
+:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:white;border-bottom:1px solid var(--hair);padding:0 var(--pad);font-size:14px}
+#identity,.tools,header button,.row,.tabs,.hold,.axes{display:flex;align-items:center}
+#identity{gap:14px;white-space:nowrap}
+#identity b{font-size:17px;letter-spacing:.075em}
+#identity span{border-left:1px solid #d3d5db;padding-left:14px;color:#3f4148}
+.tabs{align-self:stretch;gap:clamp(18px,2vw,36px)}
+.tabs button{padding:3px 1px 0;position:relative;min-height:62px;border-bottom:3px solid transparent;font-weight:500;color:#363941;display:grid;justify-items:center;white-space:nowrap}
+.tabs button:before{content:attr(data-label);font-weight:700;visibility:hidden;height:0}
+.tabs button span{grid-area:1/1}
+.tabs button:before{grid-area:1/1}
+.tabs [aria-selected=true]{font-weight:700;border-bottom-color:var(--bl);color:black}
+.tools{justify-self:end;gap:10px}
+.tools button{gap:7px;border-radius:6px;font-size:13px}
+.tools button:last-child{padding-right:0}
+.tools [aria-pressed=true]{color:var(--bl)}
+#frame{display:grid;height:100dvh;grid-template-rows:auto minmax(0,1fr)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,24vw,364px)}
+aside,#page{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c6c8cc transparent;min-height:0}
+#page{padding:clamp(26px,4.6vh,64px) var(--pad) 60px;outline-offset:-2px}
+article{max-width:750px;margin-inline:auto;overflow-wrap:anywhere}
+.kicker,.meta,.eyebrow,figcaption,small{font-size:13px;color:var(--sub)}
+.kicker,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kicker{color:#3d434e;letter-spacing:.055em}
+.kicker span:first-child{color:var(--bl);font-weight:600}
+.kicker span:last-child{font:12px var(--ui);letter-spacing:.12em}
+h1{font-size:clamp(1.8rem,2.45vw,2.4rem);line-height:1.35;letter-spacing:.012em;margin:12px 0 24px;font-weight:700;text-wrap:balance}
+h2{font-size:1.2rem;line-height:1.45;margin-bottom:10px}
+#plate{width:100%;height:auto;aspect-ratio:2.5;object-fit:cover;object-position:50% 58%;display:block}
+figcaption{font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 24px}
+article:has(#reading:not([hidden])) :is(h1,.kicker,figcaption,#compareRow){max-width:var(--measure,680px);margin-inline:auto}
+#text{overflow-wrap:anywhere;font-family:var(--text);margin-inline:auto}
+#text p{margin:0 0 var(--gap,16px);position:relative}
+#text h2{font-family:var(--text);font-size:1.25em;margin-top:1.75em}
+#text .sample{margin:0}
+#text textarea{width:100%;resize:vertical;background:transparent;line-height:inherit;min-height:12em;padding:0;border:0;font:inherit;display:block}
+#text .sample p{white-space:pre-wrap;text-wrap-style:inherit}
+#text p:last-child{margin-bottom:0}
+.guide #text p,.guide .testSentence,.guide .afterline{outline:1px dashed #9bb2dc;background:repeating-linear-gradient(to bottom,transparent 0 calc(1lh - 1px),#002fa72a calc(1lh - 1px) 1lh)}
+.guide #text p+p:before{content:attr(data-gap);display:flex;align-items:center;position:absolute;bottom:100%;height:var(--gap);left:0;right:0;background:#002fa70a;font:10px var(--ui);color:var(--bl);letter-spacing:0;pointer-events:none}
+aside{background:#fff;border-left:1px solid var(--hair);font-size:14px;display:flex;flex-direction:column}
+.panel{padding:24px clamp(18px,1.8vw,30px) 18px}
+.panel h2{font-size:16px;margin:0}
+#reset{font-size:13px;padding:0;display:flex;align-items:center;gap:4px;color:var(--sub)}
+#reset svg{width:15px;height:15px}
+#reset:hover{color:var(--bl)}
+.hold{gap:6px;justify-content:center;color:white;background:var(--bl);width:100%;min-height:42px;border-radius:7px;margin:14px 0 22px;font-weight:600;user-select:none;touch-action:none}
+.hold:hover{color:white;background:#00288a}
+.hold[aria-pressed=true]{background:#161a22}
+kbd{font:12px var(--ui);color:white;border:1px solid #ffffff85;padding:0 5px;border-radius:4px;margin-left:4px}
+#hint{font-size:13px;line-height:1.7;color:var(--sub);margin:5px 0 12px}
+#knobs{display:grid;gap:17px}
+.control{display:block}
+.control output,.control strong{color:var(--bl);font-size:13px;font-weight:600}
+input[type=range]{display:block;width:100%;height:20px;margin:5px 0 0;cursor:pointer;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--bl) var(--fill),#dde0e7 var(--fill));border-radius:3px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:white;border:2px solid var(--bl);border-radius:50%;margin-top:-5.5px;box-shadow:0 1px 2px #0002}
+input[type=range]::-moz-range-track{height:3px;background:#dde0e7}
+input[type=range]::-moz-range-progress{background:var(--bl)}
+input[type=range]::-moz-range-thumb{background:white;border:2px solid var(--bl)}
+input[type=checkbox]{width:17px;height:17px;margin:0;cursor:pointer}
+select{background:white;border:1px solid #c8ccd5;padding:5px 8px;border-radius:5px;min-height:34px;max-width:66%}
+#readout{margin-top:20px;border-top:1px solid var(--hair);padding-top:18px;font-size:13px}
+#readout b{display:block;font-weight:650;margin-bottom:7px}
+#readout .row{color:var(--sub);line-height:2.05}
+#readout .row span:last-child{color:black;text-align:right}
+#foot{margin-top:auto;padding:14px clamp(18px,1.8vw,30px);border-top:1px solid var(--hair);font-size:12px;color:var(--sub)}
+#copy{color:var(--bl);padding:0;font-size:13px;display:flex;align-items:center;gap:5px}
+#fallback{width:100%;height:110px;font:13px/1.5 var(--ui)}
+#status{margin:0}
+.note{font-size:14px;color:var(--sub);line-height:1.8;margin:14px 0 0}
+.sheet{border-block:1px solid #c9cbd1;padding:32px 0}
+.sheet p{margin:0 0 16px}
+.testSentence{font-family:var(--text);line-height:1.85}
+#mixed b{color:#000;font-weight:600}
+#mixed .pair,#combined .pair{font-family:Arial,sans-serif}
+#mixed .pair.code,#combined .pair.code{font-family:Consolas,monospace}
+#mixed .tagline{margin:0 0 20px}
+#mixed .data{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:24px;line-height:1.5}
+#mixed .data .pair{white-space:nowrap;font-variant-numeric:tabular-nums}
+#mixed .data .unit{font:inherit}
+#stamp{grid-template-columns:minmax(0,1fr);position:relative;display:grid;place-items:center;height:clamp(155px,26vh,225px);border-block:1px solid #bcbfc4}
+#signature{justify-self:center;min-width:max-content;font:500 clamp(2.2rem,5.8vw,5rem)/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif;white-space:nowrap}
+.guide #stamp:after{content:'';position:absolute;background:#002fa7a0;width:1px;left:50%;top:0;bottom:0}
+#ink{position:absolute;display:none;border-inline:1px solid #a26328;border-bottom:1px solid #a26328;pointer-events:none}
+#ink:before{content:'';position:absolute;bottom:0;left:50%;height:12px;width:1px;background:#a26328}
+.guide #ink{display:block}
+.legend{display:flex;justify-content:center;gap:22px;color:var(--sub);font-size:13px;margin:16px 0 38px}
+.legend span:before{content:'';display:inline-block;width:9px;height:9px;background:var(--bl);margin-right:6px}
+.legend span+span:before{background:#a26328}
+.legend:not(.visible){visibility:hidden}
+#motto{font-size:18px;text-align:center;letter-spacing:.02em}
+.edit{margin:24px 0 0;display:flex;gap:14px;align-items:center}
+.edit input{background:transparent;border:0;border-bottom:1px solid #959999;flex:1;min-width:0;padding:6px;font:inherit}
+#delivery{margin:20px 0;display:grid;gap:14px}
+#replay,.modify{background:white;border:1px solid #c6cbd5;color:var(--bl);font-size:14px;display:inline-flex;align-items:center;gap:6px;padding-inline:14px;border-radius:6px}
+#replay:hover,.modify:hover{background:#eff3ff}
+#window{width:100%;background:white;margin:20px auto;padding:24px;position:relative;border:1px solid var(--hair);min-height:236px}
+#booktitle{font:32px/40px Georgia,serif;margin-bottom:16px}
+#landmark{position:absolute;left:24px;right:24px;border-top:1px dashed var(--bl);pointer-events:none}
+.afterline{font:16px/1.75 var(--text)}
+#booktitle,#window{text-wrap:wrap}
+#phase{color:var(--sub);font-size:13px}
+#shift{font-size:1.65rem;font-weight:650;letter-spacing:-.02em}
+#compareRow{margin-top:26px}
+#compareRow button{font-size:13px;color:var(--bl);display:flex;padding:0;align-items:center;gap:6px}
+#compareRow small{font-size:12px}
+body.focus main{grid-template-columns:1fr}
+body.focus aside{display:none}
+@media(max-width:1040px){
+ #identity{gap:9px}#identity span{padding-left:9px}.tools{gap:2px}.tabs{gap:15px}
+ main{grid-template-columns:minmax(0,1fr) 272px}
+ .panel{padding:16px}.tools button{padding:4px}
+}
+@media(max-width:880px){
+ header{grid-template-columns:1fr 1fr}
+ #identity,.tools{height:46px}
+ .tabs{grid-row:2;grid-column:1/3;gap:0;justify-content:space-between}
+ .tabs button{min-height:42px}
+ #frame{display:block;height:auto;min-height:100dvh}
+ header{position:sticky;top:0;z-index:5}
+ main{display:flex;flex-direction:column}
+ #page{padding-top:22px;padding-bottom:30px;overflow:visible}
+ aside{border:0;border-top:1px solid var(--hair);overflow:visible}
+ #knobs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+ #foot{margin-top:0}
+ #compareRow{display:flex}
+
+ #mobile{display:flex!important;position:sticky;bottom:0;background:white;border-top:1px solid var(--hair);padding:7px var(--pad);gap:20px;align-items:center;z-index:4}
+ #mobile button{font-size:13px;margin:0}
+ #mobile .hold{max-width:250px;min-height:36px}
+ #jump{margin-left:auto;white-space:nowrap;color:var(--bl)}
+ .tools button{font-size:12px}
+ #hold{display:none}
+ main>*{width:100%;min-width:0}
+ #hint{margin-bottom:16px}
+ #signature{font-size:clamp(1.4rem,9vw,4rem)}
+ @media(max-width:650px){#booktitle{font-size:24px;line-height:32px}}
+ body.focus #mobile{justify-content:center}body.focus #jump{display:none}
+}
+@media(max-width:560px){.tools span{display:none}.tools button{width:36px;justify-content:center}#identity{font-size:12px}#knobs{grid-template-columns:1fr}.tabs{font-size:13px}#identity b{font-size:15px}#window{padding:15px}#landmark{left:15px;right:15px}#page{padding-inline:16px}}
+@media(forced-colors:active){button{border:1px solid ButtonText}input[type=range]{appearance:auto}.tabs [aria-selected=true]{border-color:Highlight}}
+dialog{background:var(--paper);width:min(620px,94vw);border:1px solid var(--hair);border-radius:10px;padding:24px;color:#000}
+dialog::backdrop{background:#20263750}
+dialog textarea{width:100%;padding:14px;resize:vertical;font:16px/1.75 var(--text);border:1px solid #bbb;border-radius:4px;margin:16px 0}
+#apply{background:var(--bl);color:white;border-radius:6px;padding:0 22px}
+#restore{color:var(--bl);font-size:14px}
+#text .sample h2{margin-top:1.85em}
+#text .sample p{margin-bottom:var(--gap)}
+#mixed .testSentence{line-height:30px}
+#mixed .testSentence span{line-height:1}
+#combined{margin:16px 0 0;font-family:var(--text)}
+#combined p+p{margin-top:var(--para)}
+#combined .pair{line-height:1}
+.guide #combined p{outline:1px dashed #9bb2dc}
+</style>
+</head>
+<body>
+<div id="frame">
+<header>
+<div id="identity"><b>HIRO D</b><span>19　精密排版</span></div>
+<nav class="tabs" role="tablist" aria-label="排版實驗"></nav>
+<div class="tools">
+<button id="guides" title="輔助線 G" aria-label="輔助線" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M5 2v16M15 2v16M2 5h16M2 15h16"/></svg><span>輔助線</span></button>
+<button id="focus" aria-pressed="false" aria-label="專注閱讀" title="專注閱讀 F"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5M8 17H3v-5"/></svg><span>專注閱讀</span></button>
+</div></header>
+<main>
+<div id="page" tabindex="0" role="tabpanel">
+<article>
+<div class="kicker"><span>白瓷展　/　<span id="genre"></span></span><span id="folio"></span></div>
+<h1 id="title"></h1>
+<section id="reading">
+<figure><img id="plate" src="../assets/space-level.png" alt="天光從灰色展牆上方灑落，白瓷碗安放在一座石台上"><figcaption><span>圖一　北展廳，開館前</span><span>HIRO D　·　空間研究</span></figcaption></figure>
+<div id="text">
+<div class="sample">
+<p>我第一次走進北展廳，先看見牆上的光。它從天花板和牆面之間那道窄縫裡漏下來，越往下走，光就越淡。走到展廳中央，才發現那只白瓷碗已經在光裡了。</p>
+<p>站得遠一點，碗口只剩下一條細線。向前走兩步，細線慢慢張開，露出碗裡一小片溫潤的白。走近些，連釉面上幾個細小的氣泡也看得清了。</p>
+<h2>退後半步</h2>
+<p>布展那天，我們把石台往前挪了幾次。每挪一次，就有一個人回到門口，等眼睛適應了展廳裡的光線，再從觀眾走進來的方向重新看一遍。</p>
+<p>最後決定位置的，是碗底下那一小片影子。原來它和石台的後緣疊在一起，從遠處看，碗像是要滑下去。等到兩者之間露出一線白，碗就穩穩地坐在那裡了。</p>
+<h2>第二天清晨</h2>
+<p>第二天我帶著捲尺回去。展廳還沒開燈，一位清潔員正站在昨天做記號的地方。他看了一會兒，朝旁邊讓了半步，把那束光留給了碗。</p>
+</div></div>
+<div id="compareRow" class="row"><small>展覽手記　·　排版試文</small><button id="editText">換成自己的文字 ↗</button></div>
+</section>
+<section id="mix" hidden>
+<p class="note">先讀一遍展品說明。留意英文有沒有突然變重，數字與單位是否仍然靠在一起。</p>
+<div class="sheet" style="margin:28px 0">
+<div id="mixed">
+<p class="testSentence">這只白瓷碗收錄於<span class="pair">Quiet Objects</span>系列，館藏編號<span class="pair code">HD-019</span>。展櫃的照明從左上方落下，光源色溫為<span class="amount"><span class="pair">3200</span> <span class="pair">K</span></span>，碗沿的厚度只有<span class="amount"><span class="pair">1.8</span> <span class="pair">mm</span></span>。</p>
+<p class="testSentence">館方把原始照片另存為<span class="pair">TIFF</span>檔，並將<span class="pair code">plate-019.png</span>放進導覽手冊。若要在頁面上看清釉色，可以將預覽比例調到<span class="pair">125%</span>。</p>
+<div class="data">口徑<span class="pair">18.6 cm</span> 高<span class="pair">7.2 cm</span></div>
+</div></div>
+<h2>放進展覽手記</h2>
+<p id="combinedInfo" class="note"></p>
+<div id="combined"></div>
+
+</section>
+<section id="optical" hidden>
+<p class="note">眼睛看著中線，按住看原稿。加上句號，再試一次。</p>
+<div style="margin-top:28px" id="stamp"><span id="signature"></span><span id="ink"></span></div>
+<div class="legend"><span>版心中線</span><span>墨跡邊界與中點</span></div>
+<div id="motto">標點佔了一格，墨跡只佔一角。</div>
+<label class="edit">試排文字<input id="caption" maxlength="8" value="白瓷展" autocomplete="off"></label>
+<p class="note">藍線固定在版心。琥珀色刻度取自字形外框，提供幾何參照。請關掉輔助線再看一次，你的眼睛可能會選擇另一個位置。</p>
+</section>
+<section id="loading" hidden>
+<p class="note">先看第一行中文的位置。按「重播換字」，英文標題會先用替代字體排版，再換成目標字體。</p>
+<div id="delivery">
+<div class="row"><button id="replay">↻　重播換字</button><span id="phase" role="status"></span></div>
+<div id="window">
+<div id="booktitle">White Porcelain in the Morning Light</div>
+<div class="afterline">清晨的展廳裡，白瓷碗的影子輕輕落在石台上。沿著碗口向右看，最亮的那一點離中心還有一段距離。</div>
+<div hidden id="landmark"></div>
+</div>
+<div class="row"><small>正文首行的垂直位移</small><span id="shift"></span></div>
+</div>
+<h2>換字時，讓人留在原來那行</h2>
+<p class="note">固定標題行高，依另一段英文字母的平均寬度縮放替代字體。試著調整欄寬，觀察何時兩套字體仍會落在不同的行數。藍色虛線標示目標位置。</p>
+</section>
+</article>
+</div>
+<aside aria-label="排版調整">
+<div class="panel">
+<div class="row"><h2 id="labTitle"></h2><button id="reset"><svg viewBox="0 0 20 20"><path d="M4 8a6.5 6.5 0 1 1 1 6M4 3v5h5"/></svg>重設</button></div>
+<p id="hint"></p>
+<button id="hold" class="hold" aria-pressed="false"><span>按住看原稿</span><kbd>M</kbd></button>
+<div id="knobs"></div>
+<div id="readout"></div>
+</div>
+<div id="foot"><div class="row"><span>第 19 章　/　選定版</span><button id="copy"><svg viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M12 4V2H3v11h1"/></svg>複製參數</button></div><textarea hidden readonly id="fallback" aria-label="參數文字"></textarea><p id="status" role="status"></p></div>
+</aside>
+</main>
+<div id="mobile" hidden><button class="hold" aria-pressed="false"><span>按住看原稿</span></button><button id="jump">調整參數 ↓</button></div></div>
+<dialog id="editor" aria-labelledby="dialogLabel">
+<h2 id="dialogLabel">用自己的文字試讀</h2>
+<p class="note">以空行分段。文字僅留在本頁，重新整理即清除。</p>
+<textarea id="own" aria-label="試讀文字" rows="9" placeholder="貼入一段中文或中英文混合內容"></textarea>
+<div class="row"><button id="restore">還原展覽手記</button><div><button id="cancel">取消</button><button id="apply">試讀</button></div></div>
+</dialog>
+<script src="precision.js"></script>
+</body></html>

@@ -37,13 +37,16 @@ Use **08 · Optical alignment** and **09 · Grouping** with guides off, on and o
 
 ## Typography
 
-Use **01 · Decision hierarchy** and **05 · Visual continuity**. Compare a short and a long amount in the actual typeface.
+Use **01 · Decision hierarchy**, **05 · Visual continuity** and [19 · Precision typography](../standards/19.md). Compare a short and a long amount in the actual typeface.
 
 | Term | What to inspect or change |
 | --- | --- |
 | Type hierarchy · type scale · font size · font weight | Assign roles to headline, value, unit, label and annotation. A short alternate entry path still deserves equal prominence if it serves the same task. |
 | Glyph · ink bounds · line box · baseline | The painted glyph, its line box and the baseline answer different questions. Measure the line box for layout. Judge alignment from the visible text. |
 | Cap height · x-height · CJK em box · font fallback | Compare uppercase, lowercase, numerals and ideographs on the target platform. Equal CSS sizes can produce different apparent sizes. Check fallback fonts before adding offsets. |
+| Typographic color · rag | Compare stroke density across the paragraph and the shape of its uneven edge. Keep ink color fixed while tuning type size, line height and measure. |
+| Optical centering · ink bounds | A centered advance box can leave the visible title off axis. Test punctuation, measure the painted edges and check with guides hidden. |
+| Fallback metrics · font swap · layout shift | Compare line counts and the next paragraph’s position before and after the font changes. Try a width near a wrap boundary. |
 | Tracking · kerning · sidebearings | Tracking changes spacing across a run. Kerning adjusts pairs. Sidebearings affect space beside a glyph. Inspect the ends of a button label before centering it by eye. |
 | Measure · line height · paragraph spacing | Measure is line length. Check whether the reader finds the next line and whether a paragraph break is distinguishable from a line wrap. |
 | Tabular figures · proportional figures · monospace | Use tabular figures for changing amounts when the font supports them. Reserve space for the widest full value including sign and unit. Use monospace for character-by-character identifiers where helpful. |

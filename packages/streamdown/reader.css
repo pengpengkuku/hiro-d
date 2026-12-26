@@ -319,88 +319,47 @@ main,
   max-width: 750px;
   margin: 0 auto;
 }
-.chapter {
-  font-size: 16px;
-  line-height: normal;
-  overflow-wrap: anywhere;
+/* The book owns the theme and navigation. Article layout comes from Markdown. */
+.chapter.hd-markdown {
+  --hd-reading-offset: 56px;
+  padding-block-start: 0.67rem;
 }
-.chapter h1 {
-  font-size: 2em;
-  margin: 0.67em 0;
+@media screen {
+  .chapter.hd-markdown {
+    color-scheme: inherit;
+    --hd-paper: var(--paper);
+    --hd-ink: var(--ink);
+    --hd-link: var(--link);
+    --hd-rule: var(--edge);
+    --hd-wash: var(--quote);
+    --hd-code: var(--stripe);
+  }
 }
-.chapter h2 {
-  font-size: 1.5em;
+.chapter > :first-child > :first-child {
+  margin-block-start: 0;
 }
-.chapter h3 {
-  font-size: 1.17em;
+@media screen and (max-width: 38rem) {
+  /* Count full-width spaces at line ends when wrapping narrow linked passages. */
+  .chapter :is(p, li):has(a) { white-space-collapse: break-spaces; }
 }
-.chapter :is(h2, h3) {
-  margin-top: 2.5em;
-}
-.chapter :is(h4, h5, h6) {
-  margin-top: 2em;
-}
-.chapter :is(h1, h2, h3, h4, h5, h6) {
-  scroll-margin-top: 56px;
-}
-.chapter :is(p, ul, ol) {
-  line-height: 1.45em;
-}
-.chapter blockquote {
-  margin: 20px 0;
-  padding: 0 20px;
-  background: var(--quote);
-  border-block: 0.1em solid var(--edge);
-}
-.chapter a:hover,
-.search a:hover {
-  text-decoration: underline;
-  color: var(--link);
-}
-.chapter .anchor,
-.chapter .anchor:hover {
+.chapter .anchor {
   color: inherit;
+  text-decoration: none;
 }
-.chapter .anchor:hover {
+.chapter .anchor:hover,
+.search a:hover {
+  color: var(--link);
   text-decoration: underline;
 }
 .search li {
   scroll-margin-top: 56px;
 }
-.chapter table {
-  border-collapse: collapse;
-  margin: auto;
-}
-.chapter :is(td, th) {
-  padding: 3px 20px;
-  border: 1px solid var(--rule);
-}
-.chapter th {
-  background: var(--head);
-}
-.chapter tr:nth-child(even) {
-  background: var(--stripe);
-}
-.chapter img {
-  max-width: 100%;
-}
-.chapter code {
-  font:
-    14px/1.55 Consolas,
-    monospace;
-  background: var(--stripe);
-  padding: 0.1em 0.3em;
-}
-.chapter pre {
-  padding: 12px;
-  background: var(--stripe);
-  overflow: auto;
-}
-.chapter pre code {
-  padding: 0;
-}
 .table-wrap {
+  margin-block: 1em;
   overflow: auto;
+}
+.table-wrap > table {
+  margin-block: 0;
 }
 .search {
   padding-top: 10px;
@@ -531,9 +490,14 @@ kbd {
     margin-left: 0;
     transform: translateX(calc(var(--sidebar) + 8px));
   }
-  .chapter :is(td, th) {
-    padding-inline: 10px;
-  }
+}
+@media (min-width: 511px) {
+  .menu-bar .tools { min-width: 168px; }
+}
+@media (max-width: 510px) {
+  .menu-title { font-size: 0; min-width: 30px; }
+  .menu-title::after { content: "↑"; font-size: 18px; }
+  .print { margin-inline: 6px; }
 }
 @media (max-width: 420px) {
   .tools button {
@@ -563,9 +527,6 @@ kbd {
   }
   .chapter:not(:first-child) {
     break-before: page;
-  }
-  .chapter pre {
-    white-space: pre-wrap;
   }
   html,
   body {

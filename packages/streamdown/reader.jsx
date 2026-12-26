@@ -91,6 +91,15 @@ function App() {
   const page = pages[index];
   const [open, setOpen] = useState(() => wide.matches && read("sidebar") !== "closed");
   const [theme, setTheme] = useState(() => themes.find((t) => t === read("theme")) || "Auto");
+  const [density, setDensity] = useState("immersive");
+  function changeDensity(mode) {
+    if (density === mode) return;
+    const blocks = main.current.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li,pre,table");
+    const target = [...blocks].find(el => el.getBoundingClientRect().bottom > 50);
+    const top = target?.getBoundingClientRect().top;
+    flushSync(() => setDensity(mode));
+    if (target) window.scrollBy(0, target.getBoundingClientRect().top - top);
+  }
   const [palette, setPalette] = useState(false);
   const [search, setSearch] = useState(false);
   const [query, setQuery] = useState("");
@@ -513,6 +522,7 @@ function App() {
           <button
             className="menu-title"
             title="回到顶部"
+            aria-label="HIRO D 设计指南 · 回到顶部"
             onClick={() =>
               window.scrollTo({
                 top: 0,
@@ -524,6 +534,14 @@ function App() {
           >
             HIRO D 设计指南
           </button>
+          <div className="hd-density" role="group" aria-label="阅读密度">
+            <button aria-pressed={density === "compact"} onClick={() => changeDensity("compact")}>
+              紧凑
+            </button>
+            <button aria-pressed={density === "immersive"} onClick={() => changeDensity("immersive")}>
+              沉浸
+            </button>
+          </div>
           <button
             className="print"
             title="打印全书"
@@ -575,7 +593,7 @@ function App() {
             )}
           </section>
         )}
-        <main ref={main}>
+        <main ref={main} className="hd-precision" data-density={density}>
           {printing ? (
             pages.map((item) => (
               <BookMarkdown key={item.id} pageId={item.id} text={item.body} print />
