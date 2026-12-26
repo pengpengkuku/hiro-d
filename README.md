@@ -19,6 +19,8 @@ HIRO 是第一个重要的应用场景。这套能力也将服务于其他软件
 
 ## 使用视觉总监技能
 
+[对话进展](standards/20.md)　·　[逐行追加试样](lab/conversation-progress.html)　·　[观看两条路径](assets/conversation-progress.gif)
+
 [精密排版](standards/19.md)　·　[四项试读](lab/precision.html)　·　[并排比较](assets/precision-reading.png)　·　[接入 Markdown 和 Streamdown](references/markdown.md#precision-typography)
 
 [桌面研究工作台](standards/18.md)　·　[交互试样](lab/research-desk.html)　·　[单个程序](assets/research-single.png)　·　[多项研究](assets/research-multi.png)

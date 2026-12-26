@@ -107,7 +107,7 @@ Use **01 · Decision hierarchy** and **06 · Awake**. Put the pointer where the 
 
 ## Controls
 
-Use **10 · Marker tabs**. Choose a control by the consequence of activation.
+Use [10 · Marker tabs](../standards/10.md) for peer views and [17 · Topics and views](../standards/17.md) for two levels. Keep [11 · Saved conversations](../standards/11.md) independent of the active row. Choose a control by the consequence of activation.
 
 | Term | What to inspect or change |
 | --- | --- |
@@ -130,6 +130,7 @@ Use **05 · Visual continuity**. Watch the result, then the control, then both t
 
 | Term | What to inspect or change |
 | --- | --- |
+| Incremental rendering · DOM identity · scroll anchoring | In [conversation progress](../standards/20.md), append new evidence below the active line. Update a count without replacing its row. Check selection and focus while the preceding text changes. Compare node churn, layout and paint separately. |
 | Visual continuity · spatial constancy · layout shift | Hold a fixed point over a digit or the next button. Compare coordinates and visible ink before, during and after a change. A fixed container may still contain shifting text. |
 | Duration · delay · easing · ease-out | Duration sets how long, delay sets when and easing sets progress through time. The marker uses a 95 ms ease-out for color. The panel switches immediately. |
 | Keyframe · transition · choreography | Inspect endpoints and intermediate frames, then play continuously. In a reveal, order changes by what the person must understand first. Avoid replaying a sequence for every routine click. |

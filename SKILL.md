@@ -1,6 +1,6 @@
 ---
 name: visual-director
-description: Design and review HIRO D interfaces, brand imagery, typography and motion. Use for dense data tables, analytical charts, visual hierarchy, alignment, color, light, accessible interaction, Markdown reading and Streamdown layouts. Skip backend-only tasks and copy edits without a visual brief.
+description: Design and review HIRO D interfaces, brand imagery, typography and motion. Use for conversation progress, dense data tables, analytical charts, visual hierarchy, alignment, color, light, accessible interaction, Markdown reading and Streamdown layouts. Skip backend-only tasks and copy edits without a visual brief.
 ---
 
 # HIRO D · Visual Director
@@ -40,6 +40,14 @@ Open the relevant section of the [visual vocabulary](references/visual-vocabular
 | A control looks selected before activation | [Controls](references/visual-vocabulary.md#controls) · signifiers, selection, focus, activation |
 | A transition steals attention or loses work | [Motion](references/visual-vocabulary.md#motion) · easing, interruption, continuity, state identity |
 | A layout fails under real conditions | [Verification](references/visual-vocabulary.md#verification) · reflow, input modalities, controlled comparison |
+
+## Resolve overlapping rules
+
+Use the latest confirmed decision for the same task, surface and state. Keep unrelated constraints in force. Older specimens and research explain tradeoffs. When a sample conflicts with a confirmed correction, follow the correction and flag the sample. The [scope table](CATALOG.md#规则重叠时) identifies the controlling chapter.
+
+- In conversation, **11** owns sidebar identity and unread status, **20** owns live progress, **19** owns answer typography and **05** protects the reading position throughout. A verified result may still be unread. A pending decision cannot be complete.
+- Use **10** for flat peer views and **17** for two-level navigation. Reserve the selected weight before switching. Keep a chart inside the view selected by **13** and apply **16** within it. A saved bookmark in **11** replaces the generic leading mark.
+- Carry **08** alignment and **09** proximity into the target layout. Keep sample distances, colors and timings local. Use **06** for Awake and **03** for crystal controls. Keep **04** swatches tied to the named variant.
 
 ## Apply the approved decisions
 
@@ -89,6 +97,7 @@ Show the recommendation, applied plan and unsaved trial together when they diffe
 
 ### Interaction and continuity
 
+- **20 · [Conversation progress](standards/20.md).** In a long reply, set *Prelude*, *Loop* and *Coda* on their own lines, flush left with the text below. Keep the work in the reader’s language. Append new findings, patch counts in place, then shorten the previous line without displacing the current one. Preserve reading position and focus. Explain a verified correction inline. Pause for a missing rule with unselected choices, consequences and explicit confirmation. Fold verified work into one expandable record and use [19](standards/19.md) for the answer. Try [both paths](lab/conversation-progress.html) and the [animation](assets/conversation-progress.gif). Check node identity and layout separately.
 - **05 · [Visual continuity](standards/05.md)** supersedes the earlier daily readout transition in 01. Reserve space for the longest value. Update changed glyphs in place with a subtle fade or direct replacement. Use direct feedback for typing, dragging and reduced motion. Avoid rolling digits, white flashes and animated swatches. Keep value, quantity, currency and explanation in sync. A deliberate navigation may move. Preserve the return target, selected record, caret, text selection, input composition, draft, scroll position and media time as applicable.
 - **06 · [Awake](standards/06.md).** Try the [key](gallery/awake.html). At rest the face is silver-white with black type. The lower light is centered, spans 82% and stops before the corners with flat ends. Approach gives a hint, hover or keyboard focus brings up blue, press deepens it in place. Reverse from the current intensity. The 270 ms rise and 220 ms fall belong to this key. Keep dense toolbars quiet.
 - **10 · [Leading selection markers](standards/10.md).** Match the marker to what the user selects. For [single-level view switches](lab/marker-tabs.html), use equal widths based on the widest label and a 3 × 16 px marker. For [multiline records](lab/marker-list.html), stretch one 3 px bar beside the entire text group, from the first visible line’s top to the last line’s bottom. Let wrapping, text size and disclosure determine its height. Leave the row padding clear and the ends straight. Keep a 7 px gap and align all text starts.
@@ -101,8 +110,8 @@ Show the recommendation, applied plan and unsaved trial together when they diffe
 
 Choose the layer the user needs. The [reader guide](references/markdown.md) includes setup, boundaries and interaction checks.
 
-- For rendered prose, use the [scoped CSS](packages/markdown/markdown.css) and compare with the [static reader](gallery/reading.html).
-- For Chinese reading in both renderers, load [markdown.css](packages/markdown/markdown.css) before the precision layer. Keep `hd-precision` in both modes. Set `data-density="compact"` for lookup. Apply [precision.css](packages/markdown/precision.css) using the [integration examples](references/markdown.md#precision-typography). Preserve the host's size controls and reading position.
+- Use the [base CSS](packages/markdown/markdown.css) with the [precision layer](packages/markdown/precision.css) for Chinese prose in both readers. Compare with the [static reader](gallery/reading.html).
+- Load the base first and the book shell, if needed, before the precision layer. Keep `hd-precision` in both modes. Set `data-density="compact"` for lookup. Apply [precision.css](packages/markdown/precision.css) using the [integration examples](references/markdown.md#precision-typography). Preserve the host's size controls and reading position.
 - For manuscript reading, add the [paper layer](packages/markdown/reading-mask.css). Check the [paper and grayscale study](lab/manuscript.html#gray).
 - For streaming and whole-book navigation, use the [rendering component](packages/streamdown/BookMarkdown.jsx) and [reader shell](packages/streamdown/reader.jsx). Run the [offline replay](gallery/streamdown.html?play) before changing the host. Keep its parsing and trust boundaries intact.
 

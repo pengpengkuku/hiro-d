@@ -7,13 +7,15 @@ Choose the smallest layer that preserves the requested reading experience. All l
 Open the [reading specimen](../gallery/reading.html). Keep the host parser, sanitization, link handling, code highlighting, math and component mappings. Apply [markdown.css](../packages/markdown/markdown.css) to the element containing the **rendered** headings, paragraphs, lists, blockquotes, code and tables.
 
 ```html
-<article class="hd-markdown">
+<link rel="stylesheet" href="packages/markdown/markdown.css">
+<link rel="stylesheet" href="packages/markdown/precision.css">
+<article class="hd-markdown hd-precision">
   <h1>White Porcelain</h1>
   <p>A line of light follows the rim.</p>
 </article>
 ```
 
-The base stylesheet alone uses 750 CSS px, with 1rem type and a 1.65 line-height. Keep the host responsible for outside gutters. Use `--hd-reading-width` for the text measure and `--hd-reading-offset` for fixed header clearance. Set `--hd-reading-scheme` to `light` or `dark` for an explicit theme. Remove the override for Auto. The theme uses CSS `light-dark()`. The sample's outline, theme switcher and download control live in the HTML. If the source article changes, regenerate or update the static specimen separately.
+The first example assumes paths relative to the skill root. For [conversation progress](../standards/20.md), apply the article layer to the answer only. The base stylesheet alone uses 750 CSS px, with 1rem type and a 1.65 line-height. Keep the host responsible for outside gutters. Use `--hd-reading-width` for the text measure and `--hd-reading-offset` for fixed header clearance. Set `--hd-reading-scheme` to `light` or `dark` for an explicit theme. Remove the override for Auto. The theme uses CSS `light-dark()`. The sample's outline, theme switcher and download control live in the HTML. If the source article changes, regenerate or update the static specimen separately.
 
 ## Precision typography
 

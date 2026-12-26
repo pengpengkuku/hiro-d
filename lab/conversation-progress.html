@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hiro · 逐行追加</title>
+<link rel="stylesheet" href="../packages/markdown/precision.css">
+<style>
+:root{font:16px/1.65 "Segoe UI",system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;--blue:#002fa7;--sub:#4f5562;--line:#e3e6ed;--flag:#ac381b;--left:104px;--slot:26px;--pad:clamp(16px,4vw,36px);color:#000;background:white;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,p,ol,fieldset{margin:0;padding:0;border:0}
+button,input{color:inherit;font:inherit;accent-color:var(--blue);cursor:pointer}
+button{border:0;background:transparent;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible,label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+button:enabled:hover,summary:hover,a:hover{color:var(--blue)}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,footer{flex:none}
+header{border-bottom:1px solid var(--line)}
+.top,.content,.transport{width:min(100%,854px);margin:auto;padding-inline:var(--pad)}
+.top{height:65px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.top b{font-size:16px;letter-spacing:.09em;white-space:nowrap}
+.top small{justify-self:end;color:var(--sub);font-size:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:9px;padding:3px;background:#f2f4f8}
+.tabs button{font-weight:550;gap:8px;font-size:14px;min-height:36px;border-radius:6px;padding:0 15px}
+.tabs button:before{content:'';height:16px;width:3px;background:#bfc4cd}
+.tabs [aria-pressed=true]{background:white;box-shadow:0 1px 4px #24345125}
+.tabs [aria-pressed=true]:before{background:var(--blue)}
+main{min-height:0;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#c2c7d2 transparent;scrollbar-gutter:stable both-edges}
+.content{padding-block:clamp(20px,5vh,56px) 30px}
+.question{margin-left:auto;width:fit-content;max-width:84%;padding:10px 16px;line-height:1.7;background:#edf2fa;border-radius:13px;text-wrap:pretty}
+details>summary{list-style:none;cursor:pointer;width:fit-content;max-width:100%;display:flex;align-items:center;min-height:34px;gap:6px;font-size:14px}
+summary::-webkit-details-marker{display:none}
+summary>svg{width:14px;height:14px}
+details[open]>summary>svg{transform:rotate(90deg)}
+.symbol{height:30px;display:flex;align-items:center}
+.symbol svg{height:18px;width:18px}
+.symbol.alert{color:var(--flag)}
+.symbol.ok,.symbol.run{color:var(--blue)}
+.symbol.ask:before{content:'';margin-left:7px;width:3px;height:21px;background:var(--blue)}
+.run svg{animation:turn 1.6s linear infinite}
+.still .run svg{animation:none}
+@keyframes turn{to{transform:rotate(360deg)}}
+#meter{margin-left:10px;white-space:nowrap;font:500 15px/1.6 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#choices{margin:14px 0 0 var(--slot);max-width:480px;min-width:0}
+.options{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.option{min-height:52px;display:grid;grid-template-columns:19px 1fr auto auto;align-items:center;gap:12px;cursor:pointer;font-size:15px}
+.option+.option{border-top:1px solid var(--line)}
+.option:hover,.option:has(:checked){color:var(--blue)}
+.option input{width:17px;height:17px;margin:0}
+.option span:nth-last-child(2){font-size:14px}
+.option strong{font-weight:600;font-size:18px;min-width:5ch;text-align:right}
+.option:has(:checked) span:first-of-type{font-weight:700}
+.submit{margin-top:15px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#confirm{min-height:40px;padding:0 18px;border-radius:7px;font-size:14px;font-weight:650;color:white;background:var(--blue)}
+#confirm:disabled{color:#52596a;background:#eef1f7}
+#confirm:enabled:hover{background:#002486}
+#confirm:active{background:#001d74}
+#hint{font-size:13px;color:var(--sub)}
+#evidence{padding-left:var(--slot);margin-top:14px;font-size:14px}
+#evidence summary{font-size:13px;min-height:34px}
+#evidence details>div{font-size:14px;margin:4px 0 10px 6px;padding:1px 0 1px 14px;border-left:1px solid #b9c4dc}
+#evidence p+p{margin-top:5px}
+#answer{margin-top:14px}
+#answer b{font-size:1.09em}
+#answer a,#revise{font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px;color:#000;text-decoration:underline;text-underline-offset:4px}
+#answer a:hover,#revise:hover{color:var(--blue)}
+#revise{margin-left:18px}
+footer{padding-bottom:env(safe-area-inset-bottom)}
+.transport>div{display:flex;align-items:center;gap:15px;border-top:1px solid var(--line);min-height:64px;font-size:13px}
+.transport button{height:40px;min-width:32px}
+#play{min-width:70px}
+#jump{color:var(--blue);font-weight:600}
+#status{color:var(--sub);white-space:nowrap}
+#track{display:flex;flex:1;gap:5px;align-items:center}
+#track span{flex:1;background:#e4e8ef;height:3px;border-radius:1px}
+#track span.lit{background:var(--blue)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:620px){
+ :root{--left:70px;--slot:22px;--pad:16px}
+ .top{height:58px;display:flex;justify-content:space-between;gap:6px}
+ .top small{display:none}.top b{font-size:14px}
+ .tabs button{font-size:13px;padding:0 9px;gap:5px;min-height:34px}
+ main{scrollbar-gutter:auto}
+ .content{padding-top:20px}
+ .question{font-size:15px;padding:9px 13px;max-width:91%}
+
+ .symbol{height:27px}.symbol svg{width:16px;height:16px}
+
+ #history>summary{font-size:13px}
+ .option{font-size:14px;gap:7px;min-height:48px;grid-template-columns:17px 1fr auto auto}
+ .option span:nth-last-child(2){font-size:12px}.option strong{font-size:16px}
+ #choices{margin-top:10px}.submit{gap:6px 10px;margin-top:10px}#hint{font-size:12px}
+ .transport>div{min-height:54px;gap:7px;font-size:12px}
+ #play{min-width:53px}#track{gap:2px}
+
+ #evidence{margin-top:9px}
+}
+@media(max-width:480px){
+
+ #status{display:none}
+}
+@media(max-width:365px){.tabs button{padding-inline:6px}.top b{font-size:12px}.option{gap:5px}#hint{font-size:11px}}
+@media(prefers-reduced-motion: reduce){.run svg{animation:none}}
+@media(forced-colors:active){.symbol.ask:before,.tabs [aria-pressed=true]:before,#track span.lit{background:Highlight}.tabs [aria-pressed=true]{outline:1px solid Highlight}#confirm{border:1px solid ButtonText}}
+@media(max-height:630px){
+ .top{height:52px}.content{padding-top:12px}
+ #history>summary{min-height:32px}
+ #choices{margin-top:8px}.option{min-height:43px}.submit{margin-top:9px}
+ .transport>div{min-height:50px}.tabs button{min-height:32px}
+ #evidence{margin-top:8px}
+}
+
+#play:disabled{min-width:0;display:none}
+
+:root{--measure:680px;--indent:clamp(31px,6vw,60px);--section:clamp(20px,3.4vh,34px);--gap:7px}
+.top,.transport,.content{width:min(100%,calc(var(--measure) + 2 * var(--indent)));padding-inline:var(--indent)}
+main{scrollbar-gutter:stable both-edges}
+.content{padding-block:clamp(16px,4vh,38px) 22px}
+.phase{font:italic 24px/31px Georgia,"Times New Roman",serif;display:flex;align-items:center;gap:11px;margin:0 0 var(--gap);letter-spacing:-.015em}
+
+.symbol{position:absolute;right:100%;width:var(--slot);top:0}
+.symbol.ask:before{margin-left:8px}
+#choices{margin-left:0}
+
+#choices{margin-top:10px;max-width:30em}
+
+#evidence{padding:0;display:flex;align-items:flex-start;gap:0 22px;flex-wrap:wrap;margin-top:18px}
+#evidence:has(>details[open]){display:block}
+#evidence>details[open]{margin-block:4px}
+@supports selector(details::details-content){
+ #evidence:has(>details[open]){display:flex}
+ #evidence>details{display:contents}
+ #evidence>details::details-content{order:1;width:100%}
+ #evidence>details[open] summary{color:var(--blue)}
+ #evidence>details:not([open])::details-content{display:none}
+}
+#evidence summary{font-size:14px;min-height:36px}
+@media(max-height:745px){
+ :root{--section:18px;--gap:4px}
+ .content{padding-block:18px 12px}
+ #evidence{margin-top:12px}
+
+ .submit{margin-top:12px}
+ .option{min-height:47px}
+}
+@media(max-width:620px){
+ :root{--indent:30px;--section:18px;--gap:4px}
+ .top,.transport{padding-inline:14px}
+ .content{padding-top:16px;padding-right:16px}
+ .phase{font-size:21px;line-height:27px}
+ #music p{font-size:15px}
+ #evidence{gap:0 12px;margin-top:10px}
+ #evidence summary{font-size:12px;gap:2px}
+
+ .question{max-width:100%}
+}
+@media(max-height:630px){
+ :root{--section:12px;--gap:2px}
+ .phase{font-size:20px;line-height:25px}
+ .content{padding-block:10px}
+ #choices,#evidence,.submit{margin-top:7px}
+ .option{min-height:41px}
+
+ .body{margin-top:1px}
+ .question{padding-block:7px}
+}
+@media(max-width:820px){main{scrollbar-gutter:auto}}
+@media(max-width:620px) and (max-height:680px){
+ :root{--section:13px;--gap:3px}
+ .question{padding-block:6px}
+ .option{min-height:44px}
+
+ #music p{line-height:1.55}
+ .submit{margin-top:8px}
+}
+
+#history{margin:var(--section) 0 0}
+#music>section+section{margin-top:var(--section)}
+.beat{position:relative;font-size:16px;line-height:1.75;letter-spacing:.01em;text-wrap:pretty}
+.beat+.beat{margin-top:13px}
+.beat strong{font-weight:650}
+.beat .symbol{height:1.75em}
+.beat.settled strong{font-weight:400}
+.beat.settled .symbol{display:none}
+.beat .sub{margin-top:2px}
+.beat .measure{font-variant-numeric:tabular-nums}
+#meter{display:inline-block;min-width:6ch;color:var(--blue)}
+#history>summary{height:36px}
+#history>summary:not([hidden])+#music{margin-top:12px}
+#history:has(>summary:not([hidden]))[open]{border-bottom:1px solid var(--line);padding-bottom:12px}
+#evidence details>div{max-width:620px}
+#evidence b{font-weight:650}
+#evidence p+p{margin-top:8px}
+#choices{margin-top:12px}
+@media(max-width:620px),(max-height:630px){
+ .beat{font-size:15px;line-height:1.65}
+ .beat+.beat{margin-top:9px}
+ #meter{font-size:14px;margin-left:6px}
+ .beat .symbol{height:1.65em}
+}
+@media(prefers-reduced-motion:no-preference){
+ .beat.new{animation:arrive .14s ease-out}
+ .beat.settled strong{display:inline-block;animation:soften .25s ease-out}
+}
+@keyframes arrive{from{opacity:.75}}
+@keyframes soften{from{opacity:.86}}
+@media(max-height:750px){
+ .beat+.beat{margin-top:9px}
+ #evidence{margin-top:8px}
+ .content{padding-bottom:16px}
+}
+@media(max-width:620px){
+ #music .beat>.sub{line-height:1.65}
+ .beat .sub{margin-top:1px}
+}
+</style>
+<body>
+<header><div class="top"><b>HIRO D</b>
+<div class="tabs" role="group" aria-label="切換試樣情境">
+<button id="auto" aria-pressed="true">Hiro 自行處理</button><button id="manual" aria-pressed="false">需要我決定</button>
+</div><small>對話試樣　·　合成資料</small></div></header>
+<main id="reader" aria-label="對話">
+<div class="content">
+<p class="question">美國站 11 月最後 15 天的退貨率是多少？請保留 11 家店整月的明細。</p>
+<details id="history" open>
+<summary id="histLabel" hidden>工作紀錄　·　6 次進展</summary>
+<div id="music"></div>
+<form id="choices" hidden>
+<fieldset aria-label="換貨是否計入退貨率">
+<div class="options">
+<label class="option"><input type="radio" name="rule" value="refund"><span>只計退款</span><span>31 筆</span><strong>2.07%</strong></label>
+<label class="option"><input type="radio" name="rule" value="both"><span>退款與換貨</span><span>32 筆</span><strong>2.13%</strong></label>
+</div>
+<div class="submit"><button id="confirm" type="submit" disabled>確認並重算</button><span id="hint">本次採用</span></div>
+</fieldset>
+</form>
+<div id="evidence">
+<details id="method"><summary>計算方法</summary><div></div></details>
+<details id="ops"><summary>操作紀錄</summary><div></div></details>
+</div>
+</details>
+<section id="answer" class="hd-precision hd-markdown" hidden>
+<p>美國站 11 月 16–30 日的退貨率為 <b id="result"></b>，共 1,500 筆訂單，計入 <span id="count"></span> 筆退貨。</p>
+<p id="explain"></p>
+<a id="download" download="美國站-11月-合成資料.csv">下載整月明細 · 模擬 CSV</a><button id="revise">改選口徑</button>
+</section>
+<div id="live" class="sr" role="status" aria-atomic="true"></div>
+</div></main>
+<footer><div class="transport"><div>
+<button id="restart" aria-label="從頭播放" title="從頭播放"></button>
+<button id="play"></button><span id="status"></span>
+<div id="track" aria-hidden="true"></div><button id="jump"></button>
+</div></div></footer>
+<script>
+const $=id=>document.getElementById(id)
+const paths={
+ alert:'M10 2 19 18H1Z M10 7.5v4 M10 14.5v.2',
+ ok:'M3 10.5 8 15 17 5',
+ run:'M18 10a8 8 0 1 1-8-8',
+ note:'M4 4h12v12H4z M7 8h6 M7 12h4',
+ arrow:'m7 4 6 6-6 6',
+ play:'M6 3 17 10 6 17Z',
+ pause:'M7 4v12 M13 4v12',
+ restart:'M3 4v6h6 M3 10a7.5 7.5 0 1 1 2 5',
+ download:'M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4'
+}
+const icon=name=>paths[name]?'<svg aria-hidden="true" viewBox="0 0 20 20"><path d="'+paths[name]+'"></path></svg>':''
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const times=[3100,3900,3550,4700,3500,3300,0]
+let manual=false,frame=0,rule='',playing=false,timer,deadline=0,left=0,read=0
+const waiting=()=>manual&&frame===3
+const rate=n=>(100*n/1500).toFixed(2)+'%'
+const counted=()=>rule==='refund'?31:32
+const ruleName=()=>rule==='refund'?'只計退款':'退款與換貨都計入'
+const text=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s}
+$('restart').innerHTML=icon('restart')
+$('download').insertAdjacentHTML('afterbegin',icon('download'))
+$('track').innerHTML='<span></span>'.repeat(7)
+function buildCSV(){
+ const records=['店鋪,11月日期,訂單數,退款數,換貨數,納入統計期間,計入退貨筆數']
+ let total=0,orders=0
+ for(let d=1;d<=30;d++)for(let i=0;i<11;i++){
+   const shop=i===0?'海灣店':'門市 '+String(i).padStart(2,'0'),n=i===0?10:9
+   const special=i===0&&d===23
+   const refunds=special?(manual?1:2):Number(i===d%11||i===(d+1)%11)
+   const exchange=Number(special&&manual)
+   const count=d<16?0:refunds+(rule==='both'?exchange:0)
+   if(d>=16)orders+=n
+   total+=count
+   records.push([shop,d,n,refunds,exchange,d<16?'否':'是',count].join(','))
+ }
+ if(total!==counted()||orders!==1500)throw Error('試算資料不一致')
+ $('download').href='data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+records.join('\r\n'))
+}
+const reader=$('reader'),music=$('music')
+const timeline=[], chapters=['Prelude','Loop','Loop','Loop','Loop','Coda']
+let settleTimer=0, pendingStep=null, scrollFrame=0
+function descriptions(){
+ return [
+  ['run','核對美國站的店鋪','退貨率只算 11 月 16–30 日，明細保留整月。',
+   '美國站共 11 家店。','統計期內的退貨總數除以同期訂單總數，不能直接平均各店退貨率。','查詢美國站店鋪清單。'],
+  ['run','逐店核對日期','','11 家店，共 330 行明細。','以店鋪和日期配對。整月應有 330 組，後 15 天應有 165 組。','逐店比對 11 月的 30 個日期。'],
+  ['alert','海灣店 22 日重複，少了 23 日。','回查 23 日的原始訂單。','海灣店 22 日重複，少了 23 日。','去重後只有 329 組，少的那天在統計期內，不能當作零銷量。','核對重複的兩行，回查 23 日的原始訂單。','已找回 23 日的 10 筆訂單。'],
+  manual?
+   ['ask','這 1 筆換貨，也算退貨嗎？','23 日有 1 筆退款、1 筆換貨。等你決定。','你已選擇'+ruleName()+'。','兩種算法都以 1,500 筆訂單為分母。只計退款是 31 筆，加上換貨是 32 筆。','比對退款與換貨紀錄，分別試算兩種口徑。','23 日有 1 筆退款、1 筆換貨。']:
+   ['run','補回 23 日的明細','兩天的訂單和退款紀錄吻合。','已用 23 日明細替換重複紀錄。','兩天各有 10 筆訂單。退款紀錄與原始訂單一致，可以沿用原口徑。','在本次明細中替換重複紀錄。','22 日退了 1 筆，23 日退了 2 筆。'],
+  ['run','重算 11 月 16–30 日的退貨率','', '共 1,500 筆訂單，計入 '+counted()+' 筆退貨。','訂單總數不變，'+(counted()===32?'退貨多了 1 筆。':'退貨筆數不變。'),'補齊日期後重新加總 11 家店的訂單與退貨。'],
+  ['run','重算後的退貨率為 '+rate(counted()),'正在逐店核對整月明細。','退貨率為 '+rate(counted())+'。','用統計期的 165 組明細複算，'+counted()+' ÷ 1,500 ＝ '+rate(counted())+'。','複核 330 組日期與店鋪，生成整月明細。','11 家店的 30 天明細已核對。']
+ ]
+}
+for(const summary of document.querySelectorAll('summary'))summary.insertAdjacentHTML('afterbegin',icon('arrow'))
+function el(tag,cls,value){
+ const node=document.createElement(tag)
+ if(cls)node.className=cls
+ if(value)node.textContent=value
+ return node
+}
+function write(node,value){
+ if(node.firstChild.data!==value)node.firstChild.data=value
+}
+function appendStep(i,settled=false){
+ const [sign,title,detail,summary,,,rest]=descriptions()[i]
+ const row=el('div',settled?'beat settled':'beat new')
+ const heading=el('strong','',settled?summary:title)
+ const mark=el('span','symbol '+sign)
+ if(!settled)mark.innerHTML=icon(sign)
+ row.append(mark,heading)
+ if(i===1&&!settled){
+   const meter=el('span','measure',read+' / 11')
+   meter.id='meter'
+   row.append(meter)
+ }
+ if(detail)row.append(el('p','sub',settled&&rest?rest:detail))
+ if(chapters[i]!==chapters[i-1]){
+   const group=el('section')
+   const phase=el('div','phase',chapters[i])
+   phase.lang='en'
+   group.append(phase,row)
+   music.append(group)
+ }else music.lastElementChild.append(row)
+ timeline.push(row)
+ return row
+}
+function settle(){
+ clearTimeout(settleTimer)
+ if(pendingStep===null)return
+ const index=pendingStep,row=timeline[index]
+ pendingStep=null
+ const [,,,summary,,,rest]=descriptions()[index]
+ write(row.querySelector('strong'),summary)
+ if(rest)write(row.querySelector('.sub'),rest)
+ if(index===1)$('meter').hidden=true
+ row.className='beat settled'
+}
+function resolveStep(index){
+ const row=timeline[index]
+ const mark=row.firstElementChild
+ mark.className='symbol ok'
+ mark.firstElementChild?.querySelector('path').setAttribute('d',paths.ok)
+ pendingStep=index
+ // Never leave a question awaiting confirmation once the user answered.
+ if(index===3&&manual){settle();return}
+ settleTimer=setTimeout(settle,1050)
+}
+function follow(){
+ cancelAnimationFrame(scrollFrame)
+ scrollFrame=requestAnimationFrame(()=>{
+   const target=frame===6?$('answer'):$('evidence')
+   const overflow=target.getBoundingClientRect().bottom-reader.getBoundingClientRect().bottom+12
+   if(overflow<=0)return
+   const top=reader.getBoundingClientRect().top
+   const stops=music.querySelectorAll('.phase,.beat')
+   const boundary=Array.from(stops,node=>node.getBoundingClientRect().top-top-12).find(y=>y>=overflow)
+   const distance=Math.min(boundary??overflow,overflow+58)
+   reader.scrollBy({top:Math.ceil(distance),behavior:reduce.matches?'instant':'smooth'})
+ })
+}
+function finish(){
+ $('histLabel').hidden=false
+ $('history').open=false
+ text('result',rate(counted()));text('count',counted())
+ text('explain',(manual?'依你的選擇，'+ruleName()+'。':'補回海灣店 23 日的紀錄後，退貨多了 1 筆。')+'11 家店的整月明細已核對。')
+ $('revise').hidden=!manual
+ buildCSV()
+ $('answer').hidden=false
+ text('live','工作完成，退貨率為 '+rate(counted()))
+}
+function enter(n,play){
+ clearTimeout(timer)
+ cancelAnimationFrame(scrollFrame)
+ settle()
+ const forward=timeline.length===n&&n>0&&frame===n-1
+ frame=n;read=2
+ playing=play&&!waiting()&&frame<6
+ left=frame===1?850:0
+ for(const id of ['auto','manual'])$(id).setAttribute('aria-pressed',String(id===(manual?'manual':'auto')))
+ if(!forward){
+   // Only an explicit replay or a switch of example may rebuild the score.
+   timeline.length=0
+   music.replaceChildren()
+   $('answer').hidden=true
+   $('histLabel').hidden=true
+   $('history').open=true
+   reader.scrollTop=0
+   for(let i=0;i<n;i++)appendStep(i,true)
+ }
+ const hideChoices=!waiting()
+ if($('choices').hidden!==hideChoices)$('choices').hidden=hideChoices
+ for(const id of ['method','ops'])if($(id).open)$(id).open=false
+ if(n===6){
+   pendingStep=5
+   settle()
+   finish()
+ }else{
+   const row=appendStep(n)
+   if(forward)resolveStep(n-1)
+   if(waiting()){
+     $('choices').reset();$('confirm').disabled=true;text('hint','預估結果，尚未套用')
+   }
+   text('live',row.querySelector('strong').textContent+'。'+(row.querySelector('p')?.textContent??''))
+ }
+ controls()
+ follow()
+ schedule()
+}
+for(const [id,column] of [['method',4],['ops',5]]){
+ const disclosure=$(id)
+ disclosure.addEventListener('toggle',()=>{
+   if(!disclosure.open)return
+   pause()
+   const content=disclosure.querySelector('div')
+   const all=descriptions()
+   content.replaceChildren(...timeline.map((_,i)=>el('p','',all[i][column])))
+   const box=disclosure.querySelector('summary').getBoundingClientRect()
+   if(box.bottom>reader.getBoundingClientRect().bottom-60)disclosure.querySelector('summary').scrollIntoView({block:'center'})
+ })
+}
+function controls(){
+ const blocked=waiting()
+ $('play').disabled=blocked
+ const playLabel=blocked?'等你決定':frame===6?icon('restart')+'重播':playing?icon('pause')+'暫停':icon('play')+'播放'
+ if($('play').innerHTML!==playLabel)$('play').innerHTML=playLabel
+ $('restart').hidden=frame===6
+ $('restart').disabled=frame===0&&playing
+ text('status',blocked?'已暫停，等你確認':frame===6?'已完成':playing?'模擬回放':'已暫停')
+ const jumpLabel=frame<3?'直達分岔'+icon('arrow'):manual?'看自行處理'+icon('arrow'):'看需要決定'+icon('arrow')
+ if($('jump').innerHTML!==jumpLabel)$('jump').innerHTML=jumpLabel
+ Array.from($('track').children).forEach((el,i)=>el.classList.toggle('lit',i<=frame))
+ document.body.classList.toggle('still',!playing)
+}
+function schedule(){
+ clearTimeout(timer)
+ if(!playing)return
+ const delay=left||times[frame];left=0;deadline=performance.now()+delay
+ timer=setTimeout(()=>{
+   if(frame===1&&read<11){read=Math.min(11,read+3);write($('meter'),read+' / 11');left=850;schedule();return}
+   enter(frame+1,true)
+ },delay)
+}
+function pause(){
+ if(!playing)return
+ cancelAnimationFrame(scrollFrame)
+ clearTimeout(settleTimer)
+ left=Math.max(100,deadline-performance.now());playing=false;clearTimeout(timer);controls()
+}
+function selectScene(isManual){
+ if(isManual===manual&&frame===3)return
+ manual=isManual;rule=''
+ enter(3,!manual&&!reduce.matches)
+}
+$('auto').onclick=()=>selectScene(false)
+$('manual').onclick=()=>selectScene(true)
+$('jump').onclick=()=>{if(frame<3)enter(3,!reduce.matches);else selectScene(!manual)}
+$('play').onclick=()=>{
+ if(frame===6){rule='';enter(0,true);return}
+ if(playing){pause();return}
+ if(waiting())return
+ if(pendingStep!==null)settleTimer=setTimeout(settle,650)
+ playing=true;controls();schedule()
+}
+$('restart').onclick=()=>{rule='';enter(0,true)}
+$('choices').onchange=()=>{
+ $('confirm').disabled=false
+ text('hint','只套用於本次')
+}
+$('choices').onsubmit=e=>{
+ e.preventDefault()
+ if(!waiting()||!$('choices').elements.rule.value)return
+ rule=$('choices').elements.rule.value
+ enter(4,true)
+ timeline[4].tabIndex=-1;timeline[4].focus({preventScroll:true})
+}
+$('revise').onclick=()=>{rule='';enter(3,false);$('choices').querySelector('input').focus({preventScroll:true})}
+reader.addEventListener('wheel',e=>{if(e.deltaY<0)pause()},{passive:true})
+reader.addEventListener('touchmove',pause,{passive:true})
+reader.addEventListener('keydown',e=>{if(['Home','PageUp','ArrowUp'].includes(e.key))pause()})
+reader.addEventListener('pointerdown',e=>{if(e.target===reader||e.target.closest('.beat'))pause()})
+$('reader').addEventListener('focusin',e=>{if(e.target.matches('summary'))pause()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pause()})
+if(location.hash==='#decide'){manual=true;enter(3,false)}
+else if(location.hash==='#coda')enter(5,false)
+else if(location.hash==='#auto')enter(3,false)
+else enter(0,!reduce.matches&&!document.hidden)
+</script></body></html>
