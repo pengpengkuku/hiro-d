@@ -65,6 +65,10 @@ Use the latest confirmed decision for the same task, surface and state. Keep unr
 
 Use progressive disclosure for occasional adjustments. Try the [closed](assets/workspace-detail.png) and [open](assets/workspace-metrics.png) states. Combine repeated representations of one choice. Keep distinct effects such as saving defaults, copying a selection and exporting a report separate. The particular groups in the sample are **PROVISIONAL**. Restore direct access when disclosure hides a condition or slows repeated comparison.
 
+### Choosing how to answer
+
+**21 · [Answer and interaction](standards/21.md).** Ask what the reader could no longer judge without interaction. Give a single fact directly. Let the authorized original handle routine inspection without generating another view. Choose a specific comparison when the period or ranking matters. In the [ticket study](lab/north-proof.html), move from 7 to 8 mm and watch the third row disappear. Check the control stays under the pointer. Keep design review separate from the [short Pi guide](packages/pi/README.md).
+
 ### Data tables and analytical charts
 
 **16 · [Charts and daily readings](standards/16.md).** Open the [offline study](packages/charts/index.html) and [component guide](packages/charts/README.md). Compare magnitudes with zero-based bars, time with lines and sparse events with discrete marks. A pie or ring requires mutually exclusive parts and an independently known whole. Draw a Sankey only from verified flows that reconcile at both ends. Keep labels, units, missing observations and required watermarks legible in grayscale.

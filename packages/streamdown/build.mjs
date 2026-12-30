@@ -36,6 +36,7 @@ const chapters = [
   ["workbench", "18", "桌面研究工作台", "standards/18.md"],
   ["precision", "19", "精密排版", "standards/19.md"],
   ["progress", "20", "对话进展", "standards/20.md"],
+  ["expression", "21", "如何选择回答的形式", "standards/21.md"],
   ["crystal", "A", "水晶按钮", "packages/sapphire/README.md"],
   ["proof", "A.1", "首件验收", "verification/sapphire.md"],
   ["reading", "B", "设计审美选读", "research/reading.md"],

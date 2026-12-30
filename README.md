@@ -19,6 +19,8 @@ HIRO 是第一个重要的应用场景。这套能力也将服务于其他软件
 
 ## 使用视觉总监技能
 
+[回答的形式](standards/21.md)　·　[北岸书展试算](lab/north-proof.html)　·　[查看校样](assets/north-proof.png)　·　[给 Pi 的精简指引](packages/pi/README.md)
+
 [对话进展](standards/20.md)　·　[逐行追加试样](lab/conversation-progress.html)　·　[观看两条路径](assets/conversation-progress.gif)
 
 [精密排版](standards/19.md)　·　[四项试读](lab/precision.html)　·　[并排比较](assets/precision-reading.png)　·　[接入 Markdown 和 Streamdown](references/markdown.md#precision-typography)
